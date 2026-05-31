@@ -1,0 +1,179 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-bridge-adapters-fixtures",
+  "required_native_local_confirmation_runtime_package_status": "native_local_confirmation_runtime_package_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_surfaces": [
+    "runtime_package_import",
+    "platform_ui_module_binding",
+    "readonly_challenge_loader_bridge",
+    "platform_local_auth_bridge",
+    "screen_event_bridge",
+    "sdk_event_bridge",
+    "local_only_signed_envelope_preview_bridge",
+    "encrypted_delivery_preview_bridge",
+    "rollback_bridge"
+  ],
+  "required_bridge_callbacks": [
+    "load_challenge_readonly_bridge",
+    "start_platform_local_auth_bridge",
+    "reduce_screen_event_bridge",
+    "reduce_sdk_event_bridge",
+    "build_signed_envelope_local_only_bridge",
+    "prepare_encrypted_delivery_preview_bridge",
+    "rollback_to_disabled_bridge"
+  ],
+  "forbidden_bridge_callbacks": [
+    "issue_challenge_bridge",
+    "submit_signed_envelope_bridge",
+    "issue_lifecycle_token_bridge",
+    "rotate_lifecycle_token_bridge",
+    "persist_lifecycle_token_bridge",
+    "network_request_bridge",
+    "background_signing_bridge",
+    "auto_approve_bridge"
+  ],
+  "required_source_files": [
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationRuntimePackage.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs"
+  ],
+  "required_bridge_adapter_markers": [
+    "native_local_confirmation_bridge_adapter",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_ADAPTER",
+    "loadTokenBootstrapNativeLocalConfirmationBridgeAdapter",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_RUNTIME_PACKAGE",
+    "TOKEN_BOOTSTRAP_ANDROID_LOCAL_CONFIRMATION_UI_MODULE",
+    "TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_UI_MODULE",
+    "TOKEN_BOOTSTRAP_DESKTOP_LOCAL_CONFIRMATION_UI_MODULE",
+    "local_in_process_native_bridge",
+    "challenge_submit_public/disabled",
+    "load_challenge_readonly_bridge",
+    "start_platform_local_auth_bridge",
+    "reduce_screen_event_bridge",
+    "reduce_sdk_event_bridge",
+    "build_signed_envelope_local_only_bridge",
+    "prepare_encrypted_delivery_preview_bridge",
+    "rollback_to_disabled_bridge"
+  ],
+  "forbidden_bridge_adapter_markers": [
+    "submitSignedEnvelope",
+    "issueLifecycleToken",
+    "rotateLifecycleToken",
+    "persistLifecycleToken",
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket",
+    "axios",
+    "net.request",
+    "BrowserWindow",
+    "ipcMain.handle",
+    "localStorage",
+    "sessionStorage",
+    "indexedDB",
+    "writeFile",
+    "writeFileSync",
+    "mkdirSync",
+    "keytar.setPassword",
+    "safeStorage.encryptString"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_bridge_adapter",
+    "native runtime bridge adapter contract",
+    "shared native local-confirmation runtime package",
+    "Android/iOS/desktop bridge adapters",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance",
+    "no submit action"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_bridge_adapter",
+    "npm run check:token-bootstrap-native-local-confirmation-bridge-adapters",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_ADAPTERS=0",
+    "native runtime bridge adapter contract",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "runtime-package-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_runtime_package_not_ready"
+      ]
+    },
+    {
+      "name": "missing-desktop-bridge-adapter",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-runtime-package-drift",
+      "expected_issue_statuses": [
+        "runtime_package_mismatch"
+      ]
+    },
+    {
+      "name": "ios-public-issuance-enabled",
+      "expected_issue_statuses": [
+        "public_issuance_enabled"
+      ]
+    },
+    {
+      "name": "desktop-network-allowed",
+      "expected_issue_statuses": [
+        "network_or_mutation_allowed"
+      ]
+    },
+    {
+      "name": "missing-local-auth-bridge-callback",
+      "expected_issue_statuses": [
+        "bridge_callback_missing"
+      ]
+    },
+    {
+      "name": "forbidden-submit-bridge-callback",
+      "expected_issue_statuses": [
+        "forbidden_bridge_callback_present"
+      ]
+    },
+    {
+      "name": "missing-bridge-source-marker",
+      "expected_issue_statuses": [
+        "bridge_adapter_marker_missing"
+      ]
+    },
+    {
+      "name": "forbidden-bridge-source-network-client",
+      "expected_issue_statuses": [
+        "bridge_adapter_forbidden_marker"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "fixture_version": 1,
+  "contract": "device_lifecycle_contact_warning_actions",
+  "account_id": "acct_alice_vector",
+  "target_device_id": "dev_bob_laptop",
+  "required_action_statuses": [
+    "verification_required",
+    "confirmation_required",
+    "resolved",
+    "unchanged",
+    "blocked"
+  ],
+  "action_plans": [
+    {
+      "name": "verify_new_device",
+      "plan": {
+        "kind": "open_verification",
+        "action": "verify_new_device",
+        "account_id": "acct_alice_vector",
+        "target_device_id": "dev_bob_laptop",
+        "requires_confirmation": false
+      }
+    },
+    {
+      "name": "stop_using_revoked_device",
+      "plan": {
+        "kind": "remove_local_trust",
+        "action": "stop_using_revoked_device",
+        "account_id": "acct_alice_vector",
+        "target_device_id": "dev_bob_laptop",
+        "requires_confirmation": true,
+        "confirmation": "revoked_device",
+        "resolution": "removed_revoked_device"
+      }
+    },
+    {
+      "name": "review_lost_device",
+      "plan": {
+        "kind": "remove_local_trust",
+        "action": "review_lost_device",
+        "account_id": "acct_alice_vector",
+        "target_device_id": "dev_bob_laptop",
+        "requires_confirmation": true,
+        "confirmation": "lost_device",
+        "resolution": "reviewed_lost_device"
+      }
+    },
+    {
+      "name": "reverify_account",
+      "plan": {
+        "kind": "open_verification",
+        "action": "reverify_account",
+        "account_id": "acct_alice_vector",
+        "target_device_id": "dev_bob_laptop",
+        "requires_confirmation": false
+      }
+    }
+  ],
+  "scenario_traces": [
+    {
+      "name": "verify_new_device_seen_only",
+      "result": {
+        "status": "verification_required",
+        "trust_exists_after": false,
+        "active_warnings_after": 1
+      }
+    },
+    {
+      "name": "reverify_account_seen_only",
+      "result": {
+        "status": "verification_required",
+        "trust_exists_after": false,
+        "active_warnings_after": 1
+      }
+    },
+    {
+      "name": "revoked_device_requires_confirmation",
+      "result": {
+        "status": "confirmation_required",
+        "trust_exists_after": true,
+        "active_warnings_after": 1,
+        "reason": "confirmation_missing"
+      }
+    },
+    {
+      "name": "revoked_device_confirmed_removes_trust",
+      "result": {
+        "status": "resolved",
+        "trust_exists_after": false,
+        "active_warnings_after": 0,
+        "trust_removal": "removed",
+        "resolved_count": 1,
+        "first_item_resolution": "removed_revoked_device",
+        "first_item_resolved_at": 1400
+      }
+    },
+    {
+      "name": "lost_device_confirmed_missing_trust_resolves",
+      "result": {
+        "status": "resolved",
+        "trust_exists_after": false,
+        "active_warnings_after": 0,
+        "trust_removal": "missing",
+        "resolved_count": 1,
+        "first_item_resolution": "reviewed_lost_device",
+        "first_item_resolved_at": 1500
+      }
+    },
+    {
+      "name": "revoked_device_storage_failure_blocks",
+      "result": {
+        "status": "blocked",
+        "trust_exists_after": true,
+        "active_warnings_after": 1,
+        "reason": "trust_removal_failed",
+        "trust_removal": "storage_unavailable"
+      }
+    }
+  ]
+}

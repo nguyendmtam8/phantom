@@ -1,0 +1,175 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-ux-artifact-set-fixtures",
+  "current_public_mount_state": "challenge_submit_public",
+  "current_issuance_mode": "disabled",
+  "target_future_issuance_mode": "enabled",
+  "required_native_ux_evidence_plan_status": "native_ux_evidence_plan_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_categories": [
+    "local_confirmation_ux",
+    "linked_device_decrypt_ux",
+    "recovery_rollback_ux",
+    "release_artifacts"
+  ],
+  "platform_artifact_refs": [
+    {
+      "platform": "android",
+      "design_ref": "native/android/token-bootstrap/UX_ARTIFACTS.md",
+      "implementation_ref": "native/android/token-bootstrap/tokenBootstrapUxArtifacts.ts",
+      "test_ref": "native/android/token-bootstrap/__tests__/tokenBootstrapUxArtifacts.test.ts",
+      "categories": [
+        "local_confirmation_ux",
+        "linked_device_decrypt_ux",
+        "recovery_rollback_ux",
+        "release_artifacts"
+      ]
+    },
+    {
+      "platform": "ios",
+      "design_ref": "native/ios/token-bootstrap/UX_ARTIFACTS.md",
+      "implementation_ref": "native/ios/token-bootstrap/tokenBootstrapUxArtifacts.ts",
+      "test_ref": "native/ios/token-bootstrap/__tests__/tokenBootstrapUxArtifacts.test.ts",
+      "categories": [
+        "local_confirmation_ux",
+        "linked_device_decrypt_ux",
+        "recovery_rollback_ux",
+        "release_artifacts"
+      ]
+    },
+    {
+      "platform": "desktop",
+      "design_ref": "native/desktop/token-bootstrap/UX_ARTIFACTS.md",
+      "implementation_ref": "native/desktop/token-bootstrap/tokenBootstrapUxArtifacts.ts",
+      "test_ref": "native/desktop/token-bootstrap/__tests__/tokenBootstrapUxArtifacts.test.ts",
+      "categories": [
+        "local_confirmation_ux",
+        "linked_device_decrypt_ux",
+        "recovery_rollback_ux",
+        "release_artifacts"
+      ]
+    }
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_ux_artifact_set",
+    "native_token_bootstrap_ux_artifact_set",
+    "Android/iOS/desktop UX artifact files",
+    "challenge_submit_public/disabled",
+    "no public token issuance",
+    "no silent signing",
+    "no background approval",
+    "no requester plaintext exposure",
+    "rollback to challenge_submit_public/disabled",
+    "no debug token export"
+  ],
+  "required_operations_markers": [
+    "native_ux_artifact_set",
+    "npm run check:token-bootstrap-native-ux-artifacts",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_UX_ARTIFACTS=0",
+    "native_token_bootstrap_ux_artifact_set",
+    "challenge_submit_public/disabled"
+  ],
+  "required_design_markers": [
+    "native_token_bootstrap_ux_artifact_set",
+    "local_confirmation_ux",
+    "linked_device_decrypt_ux",
+    "recovery_rollback_ux",
+    "release_artifacts",
+    "challenge_submit_public/disabled",
+    "no public token issuance",
+    "no silent signing",
+    "no background approval",
+    "local user presence",
+    "no requester plaintext exposure",
+    "rollback to challenge_submit_public/disabled",
+    "no debug token export"
+  ],
+  "required_implementation_markers": [
+    "native_token_bootstrap_ux_artifact_set",
+    "TOKEN_BOOTSTRAP_NATIVE_UX_ARTIFACT",
+    "local_confirmation_ux",
+    "linked_device_decrypt_ux",
+    "recovery_rollback_ux",
+    "release_artifacts",
+    "currentServerState: \"challenge_submit_public/disabled\"",
+    "requiresLocalUserPresence: true",
+    "signOnlyAfterLocalConfirmation: true",
+    "requesterPlaintextToken: \"forbidden\"",
+    "storeOnlyAfterAadValidation: true",
+    "debugTokenExport: \"forbidden\""
+  ],
+  "required_test_markers": [
+    "native_token_bootstrap_ux_artifact_set",
+    "assertNoSilentSigning",
+    "assertNoBackgroundApproval",
+    "assertRequesterNeverSeesPlaintextToken",
+    "assertRollbackToDisabledState",
+    "assertNoDebugTokenExport",
+    "assertReleaseArtifactEvidence"
+  ],
+  "required_platform_markers": {
+    "android": [
+      "Android Keystore",
+      "BiometricPrompt",
+      "native-local-auth"
+    ],
+    "ios": [
+      "iOS Keychain",
+      "LAContext",
+      "Secure Enclave when available"
+    ],
+    "desktop": [
+      "desktop OS credential vault",
+      "Windows Hello",
+      "macOS LocalAuthentication",
+      "Linux explicit local confirmation"
+    ]
+  },
+  "negative_fixture_cases": [
+    {
+      "name": "missing-desktop-test-artifact-source",
+      "expected_issue_statuses": [
+        "artifact_source_missing"
+      ]
+    },
+    {
+      "name": "android-design-missing-marker",
+      "expected_issue_statuses": [
+        "artifact_marker_missing"
+      ]
+    },
+    {
+      "name": "ios-bad-artifact-path",
+      "expected_issue_statuses": [
+        "artifact_path_invalid"
+      ]
+    },
+    {
+      "name": "missing-native-ux-evidence-plan",
+      "expected_issue_statuses": [
+        "native_ux_evidence_plan_missing"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

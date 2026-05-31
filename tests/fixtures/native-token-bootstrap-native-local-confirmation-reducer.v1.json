@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-reducer-fixtures",
+  "required_native_local_confirmation_state_machine_status": "native_local_confirmation_state_machine_ready",
+  "required_scenario_names": [
+    "happy-path-preview-then-rollback",
+    "local-auth-failure-rollback",
+    "challenge-review-cancel-rollback",
+    "signed-envelope-discard-rollback"
+  ],
+  "required_terminal_rollback_state": "rollback_to_disabled",
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_reducer_harness",
+    "shared native token-bootstrap local-confirmation reducer/scenario harness",
+    "runs deterministic screen/SDK scenario traces",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_reducer_harness",
+    "npm run check:token-bootstrap-native-local-confirmation-reducer",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_REDUCER=0",
+    "shared native token-bootstrap local-confirmation reducer/scenario harness",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-happy-path-scenario",
+      "expected_issue_statuses": [
+        "scenario_missing"
+      ]
+    },
+    {
+      "name": "forbidden-sdk-bypass-step",
+      "expected_issue_statuses": [
+        "scenario_step_not_allowed"
+      ]
+    },
+    {
+      "name": "scenario-final-not-rollback",
+      "expected_issue_statuses": [
+        "scenario_final_state_not_rollback"
+      ]
+    },
+    {
+      "name": "state-machine-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_state_machine_not_ready"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    },
+    {
+      "name": "submit-step-forbidden",
+      "expected_issue_statuses": [
+        "submit_step_forbidden"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,460 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-bridge-api-adapter-facade-fixtures",
+  "required_native_local_confirmation_bridge_api_payload_fixtures_status": "native_local_confirmation_bridge_api_payload_fixtures_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_callback_bindings": [
+    {
+      "index": 1,
+      "callback": "load_challenge_readonly_bridge",
+      "phase": "challenge_read",
+      "facadeMethod": "loadChallengeReadonly",
+      "requestPayloadKind": "load_challenge_readonly_request",
+      "responsePayloadKind": "challenge_readonly_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "request_id",
+        "challenge_id",
+        "account_id",
+        "requester_device_id",
+        "target_device_id"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "request_id",
+        "challenge",
+        "mutable"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 2,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_review_challenge",
+      "facadeMethod": "reduceScreenReviewChallenge",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "challenge_id",
+        "visible_context_fields"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "allowed_next_callbacks"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 3,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_load_challenge",
+      "facadeMethod": "reduceSdkLoadChallenge",
+      "requestPayloadKind": "sdk_event_request",
+      "responsePayloadKind": "sdk_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "challenge_id",
+        "readonly_challenge_ref"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "challenge_loaded"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 4,
+      "callback": "start_platform_local_auth_bridge",
+      "phase": "platform_local_auth",
+      "facadeMethod": "startPlatformLocalAuth",
+      "requestPayloadKind": "platform_local_auth_request",
+      "responsePayloadKind": "platform_local_auth_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "reason",
+        "fresh_per_use",
+        "challenge_id"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "prompt_owner",
+        "reusable"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 5,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_local_auth_success",
+      "facadeMethod": "reduceScreenLocalAuthSuccess",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "local_auth_result_ref",
+        "confirmation_nonce_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "allowed_next_callbacks"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 6,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_local_auth_success",
+      "facadeMethod": "reduceSdkLocalAuthSuccess",
+      "requestPayloadKind": "sdk_event_request",
+      "responsePayloadKind": "sdk_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "local_auth_result_ref",
+        "challenge_id"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "local_confirmation_approved"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 7,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_explicit_approval",
+      "facadeMethod": "reduceScreenExplicitApproval",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "approved",
+        "confirmation_nonce_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "allowed_next_callbacks"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 8,
+      "callback": "build_signed_envelope_local_only_bridge",
+      "phase": "local_only_signing_preview",
+      "facadeMethod": "buildSignedEnvelopeLocalOnlyPreview",
+      "requestPayloadKind": "local_only_signing_preview_request",
+      "responsePayloadKind": "local_only_signed_envelope_preview_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "challenge_id",
+        "signing_key_ref",
+        "signing_material_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "envelope_preview",
+        "signature_algorithm"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 9,
+      "callback": "prepare_encrypted_delivery_preview_bridge",
+      "phase": "encrypted_delivery_preview",
+      "facadeMethod": "prepareEncryptedDeliveryPreview",
+      "requestPayloadKind": "encrypted_delivery_preview_request",
+      "responsePayloadKind": "encrypted_delivery_preview_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "target_device_public_key_fingerprint",
+        "delivery_aad_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "delivery_preview",
+        "plaintext_token_visible"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 10,
+      "callback": "rollback_to_disabled_bridge",
+      "phase": "rollback_to_disabled",
+      "facadeMethod": "rollbackToDisabled",
+      "requestPayloadKind": "rollback_to_disabled_request",
+      "responsePayloadKind": "rollback_to_disabled_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "reason",
+        "clear_refs"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "public_token_issuance"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    }
+  ],
+  "forbidden_facade_actions": [
+    "issue_challenge",
+    "submit_signed_envelope",
+    "issue_lifecycle_token",
+    "rotate_lifecycle_token",
+    "persist_lifecycle_token",
+    "network_request",
+    "background_signing",
+    "auto_approve"
+  ],
+  "required_source_files": [
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiPayloadFixtures.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiPayloadFixtures.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiPayloadFixtures.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiPayloadFixtures.mjs"
+  ],
+  "required_adapter_facade_source_markers": [
+    "native_local_confirmation_bridge_api_adapter_facade",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_API_ADAPTER_FACADE",
+    "typed_bridge_api_adapter_facade",
+    "facade_callback_bindings",
+    "typed_payload_fixture_trace",
+    "adapter_facade_consumes_payload_fixtures",
+    "challenge_submit_public/disabled",
+    "load_challenge_readonly_bridge",
+    "start_platform_local_auth_bridge",
+    "reduce_screen_event_bridge",
+    "reduce_sdk_event_bridge",
+    "build_signed_envelope_local_only_bridge",
+    "prepare_encrypted_delivery_preview_bridge",
+    "rollback_to_disabled_bridge",
+    "no_plaintext_lifecycle_token",
+    "no_private_key_material",
+    "no_telegram_bridge_auth",
+    "no_network_access",
+    "no_production_mutation",
+    "no_public_token_issuance"
+  ],
+  "forbidden_adapter_facade_source_markers": [
+    "submitSignedEnvelope",
+    "issueLifecycleToken",
+    "rotateLifecycleToken",
+    "persistLifecycleToken",
+    "issueChallenge",
+    "plaintextLifecycleToken",
+    "lifecycleAuthToken",
+    "signingPrivateKey",
+    "devicePrivateKey",
+    "telegramInitData",
+    "X-Init-Data",
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket(",
+    "axios.",
+    "localStorage",
+    "sessionStorage",
+    "IndexedDB",
+    "writeFileSync",
+    "AsyncStorage",
+    "SharedPreferences",
+    "UserDefaults"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_bridge_api_adapter_facade",
+    "typed platform bridge API adapter facade",
+    "adapter facade callback bindings",
+    "checked payload fixtures",
+    "challenge_submit_public/disabled",
+    "no plaintext lifecycle token",
+    "no private key material",
+    "no Telegram bridge auth",
+    "no network access",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_bridge_api_adapter_facade",
+    "npm run check:token-bootstrap-native-local-confirmation-bridge-api-adapter-facade",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_API_ADAPTER_FACADE=0",
+    "typed platform bridge API adapter facade",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "payload-fixtures-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_bridge_api_payload_fixtures_not_ready"
+      ]
+    },
+    {
+      "name": "missing-desktop-adapter-facade",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-callback-order-drift",
+      "expected_issue_statuses": [
+        "callback_binding_order_mismatch"
+      ]
+    },
+    {
+      "name": "ios-payload-kind-drift",
+      "expected_issue_statuses": [
+        "callback_payload_kind_mismatch",
+        "callback_binding_order_mismatch"
+      ]
+    },
+    {
+      "name": "desktop-submit-facade-action",
+      "expected_issue_statuses": [
+        "forbidden_facade_action_present"
+      ]
+    },
+    {
+      "name": "missing-adapter-source-marker",
+      "expected_issue_statuses": [
+        "adapter_facade_source_marker_missing"
+      ]
+    },
+    {
+      "name": "forbidden-adapter-source-network",
+      "expected_issue_statuses": [
+        "adapter_facade_source_forbidden_marker"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

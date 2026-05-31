@@ -1,0 +1,170 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-android-local-confirmation-ui-module-fixtures",
+  "required_native_local_confirmation_sdk_boundary_status": "native_local_confirmation_sdk_boundary_ready",
+  "required_android_local_confirmation_screen_status": "android_local_confirmation_screen_prototype_ready",
+  "required_source_files": [
+    "native/android/token-bootstrap/TokenBootstrapLocalConfirmationModule.kt",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationSdkBoundary.mjs"
+  ],
+  "required_ui_surfaces": [
+    {
+      "screenState": "challenge_context_review",
+      "androidClass": "TokenBootstrapChallengeReviewFragment",
+      "sdkActions": [
+        "load_challenge_readonly",
+        "reduce_screen_event"
+      ],
+      "localOnly": true
+    },
+    {
+      "screenState": "platform_local_auth_prompt",
+      "androidClass": "BiometricPromptController",
+      "sdkActions": [
+        "start_platform_local_auth",
+        "reduce_screen_event"
+      ],
+      "localOnly": true
+    },
+    {
+      "screenState": "explicit_approve_or_cancel",
+      "androidClass": "TokenBootstrapExplicitApprovalBottomSheet",
+      "sdkActions": [
+        "reduce_screen_event"
+      ],
+      "localOnly": true
+    },
+    {
+      "screenState": "signed_envelope_ready_local_only",
+      "androidClass": "TokenBootstrapSignedEnvelopePreviewViewModel",
+      "sdkActions": [
+        "build_signed_envelope_local_only",
+        "reduce_sdk_event"
+      ],
+      "localOnly": true
+    },
+    {
+      "screenState": "encrypted_delivery_preview",
+      "androidClass": "TokenBootstrapEncryptedDeliveryPreviewViewModel",
+      "sdkActions": [
+        "prepare_encrypted_delivery_preview",
+        "reduce_sdk_event"
+      ],
+      "localOnly": true
+    },
+    {
+      "screenState": "rollback_to_disabled",
+      "androidClass": "TokenBootstrapRollbackController",
+      "sdkActions": [
+        "rollback_to_disabled"
+      ],
+      "localOnly": true
+    }
+  ],
+  "required_android_module_markers": [
+    "android_local_confirmation_ui_module_stub",
+    "TokenBootstrapLocalConfirmationModule",
+    "NativeLocalConfirmationSdkBoundary",
+    "TokenBootstrapChallengeReviewFragment",
+    "BiometricPromptController",
+    "TokenBootstrapExplicitApprovalBottomSheet",
+    "TokenBootstrapSignedEnvelopePreviewViewModel",
+    "TokenBootstrapEncryptedDeliveryPreviewViewModel",
+    "TokenBootstrapRollbackController",
+    "challenge_submit_public/disabled",
+    "load_challenge_readonly",
+    "start_platform_local_auth",
+    "reduce_screen_event",
+    "reduce_sdk_event",
+    "build_signed_envelope_local_only",
+    "prepare_encrypted_delivery_preview",
+    "rollback_to_disabled"
+  ],
+  "forbidden_android_module_markers": [
+    "submitSignedEnvelope",
+    "issueLifecycleToken",
+    "rotateLifecycleToken",
+    "persistLifecycleToken",
+    "OkHttpClient",
+    "Retrofit",
+    "HttpURLConnection",
+    "SharedPreferences",
+    "DataStore",
+    "RoomDatabase"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "android_local_confirmation_ui_module_stub",
+    "Android native local-confirmation UI module stub",
+    "NativeLocalConfirmationSdkBoundary",
+    "TokenBootstrapLocalConfirmationModule",
+    "BiometricPromptController",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance",
+    "no submit action"
+  ],
+  "required_operations_markers": [
+    "android_local_confirmation_ui_module_stub",
+    "npm run check:token-bootstrap-android-local-confirmation-ui-module",
+    "CHECK_TOKEN_BOOTSTRAP_ANDROID_LOCAL_CONFIRMATION_UI_MODULE=0",
+    "Android native local-confirmation UI module stub",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "sdk-boundary-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_sdk_boundary_not_ready"
+      ]
+    },
+    {
+      "name": "android-screen-not-ready",
+      "expected_issue_statuses": [
+        "android_local_confirmation_screen_not_ready"
+      ]
+    },
+    {
+      "name": "missing-biometric-controller",
+      "expected_issue_statuses": [
+        "ui_surface_missing"
+      ]
+    },
+    {
+      "name": "forbidden-submit-sdk-action",
+      "expected_issue_statuses": [
+        "forbidden_sdk_action_present"
+      ]
+    },
+    {
+      "name": "missing-kotlin-marker",
+      "expected_issue_statuses": [
+        "android_module_marker_missing"
+      ]
+    },
+    {
+      "name": "forbidden-kotlin-network-client",
+      "expected_issue_statuses": [
+        "android_module_forbidden_marker"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

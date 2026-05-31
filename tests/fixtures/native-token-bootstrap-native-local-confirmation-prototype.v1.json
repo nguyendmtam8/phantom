@@ -1,0 +1,92 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-prototype-fixtures",
+  "required_native_protocol_adapters_status": "native_protocol_adapters_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_screen_states": [
+    "challenge_context_review",
+    "platform_local_auth_prompt",
+    "explicit_approve_or_cancel",
+    "signed_envelope_ready_local_only",
+    "encrypted_delivery_preview",
+    "rollback_to_disabled"
+  ],
+  "required_sdk_states": [
+    "idle_disabled",
+    "challenge_loaded_readonly",
+    "awaiting_local_confirmation",
+    "local_confirmation_approved",
+    "signing_envelope_local_only",
+    "awaiting_encrypted_delivery",
+    "rollback_to_disabled"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_prototype",
+    "platform-local native token-bootstrap prototype screen/SDK harness",
+    "local confirmation flow",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_prototype",
+    "npm run check:token-bootstrap-native-local-confirmation-prototype",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_PROTOTYPE=0",
+    "platform-local native token-bootstrap prototype screen/SDK harness",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-ios-prototype",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-background-signing",
+      "expected_issue_statuses": [
+        "signing_gate_missing"
+      ]
+    },
+    {
+      "name": "ios-public-issuance-enabled",
+      "expected_issue_statuses": [
+        "public_issuance_enabled"
+      ]
+    },
+    {
+      "name": "desktop-telemetry-leak",
+      "expected_issue_statuses": [
+        "telemetry_redaction_missing"
+      ]
+    },
+    {
+      "name": "native-protocol-adapters-not-ready",
+      "expected_issue_statuses": [
+        "native_protocol_adapters_not_ready"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

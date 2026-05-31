@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-issuance-state-fixtures",
+  "current_public_mount_state": "challenge_submit_public",
+  "current_issuance_mode": "disabled",
+  "route_prefix": "/api/me/device-lifecycle/token-bootstrap",
+  "challenge_path": "/api/me/device-lifecycle/token-bootstrap/challenges",
+  "submit_path": "/api/me/device-lifecycle/token-bootstrap",
+  "valid_state_combinations": [
+    "absent:not_available",
+    "auth_preflight_only:disabled",
+    "challenge_submit_public:disabled",
+    "challenge_submit_public:enabled"
+  ],
+  "required_disabled_review_items": [
+    "implementation_evidence_reviewed",
+    "native_secure_storage_release_reviewed",
+    "native_local_auth_release_reviewed",
+    "linked_device_delivery_reviewed",
+    "challenge_submit_public_reviewed",
+    "issuance_disabled_kill_switch_reviewed",
+    "production_disabled_smoke_planned",
+    "logging_redaction_reviewed",
+    "rollback_plan_documented"
+  ],
+  "required_enabled_review_items": [
+    "implementation_evidence_reviewed",
+    "native_secure_storage_release_reviewed",
+    "native_local_auth_release_reviewed",
+    "linked_device_delivery_reviewed",
+    "challenge_submit_public_reviewed",
+    "issuance_disabled_kill_switch_reviewed",
+    "production_disabled_smoke_planned",
+    "logging_redaction_reviewed",
+    "rollback_plan_documented",
+    "token_issue_transaction_reviewed",
+    "production_issuance_smoke_planned"
+  ],
+  "forbidden_absent_public_references": [
+    "deviceLifecycleTokenBootstrapRoutes",
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "deviceLifecycleTokenBootstrapAuthPreflightRoutes",
+    "createDeviceLifecycleTokenBootstrapRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapAuthPreflightRouter",
+    "/api/me/device-lifecycle/token-bootstrap/challenges",
+    "/api/me/device-lifecycle/token-bootstrap",
+    "/api/me/device-lifecycle/token-bootstrap"
+  ],
+  "forbidden_public_issuance_references": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransaction",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUserWithPool",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_auth_preflight_public_markers": [
+    "deviceLifecycleTokenBootstrapAuthPreflightRoutes",
+    "createDeviceLifecycleTokenBootstrapAuthPreflightRouter",
+    "/api/me/device-lifecycle/token-bootstrap"
+  ],
+  "required_disabled_public_markers": [
+    "/api/me/device-lifecycle/token-bootstrap",
+    "bootstrap_not_enabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "mounted-server-without-state",
+      "expected_issue_statuses": [
+        "public_mount_marker_forbidden"
+      ]
+    },
+    {
+      "name": "transaction-marker-in-public-source",
+      "expected_issue_statuses": [
+        "issuance_marker_forbidden"
+      ]
+    },
+    {
+      "name": "issuance-disabled-without-implementation-evidence",
+      "expected_issue_statuses": [
+        "implementation_evidence_missing"
+      ]
+    },
+    {
+      "name": "issuance-enabled-without-transition",
+      "expected_issue_statuses": [
+        "transition_evidence_missing"
+      ]
+    }
+  ]
+}

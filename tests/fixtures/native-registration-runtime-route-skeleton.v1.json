@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "kind": "phantom-native-registration-runtime-route-skeleton-fixture",
+  "declaration": {
+    "v": 1,
+    "kind": "phantom-native-registration-runtime-route-skeleton",
+    "phase": "native_phase_a_protocol_compatible_app_shells",
+    "status": "disabled_runtime_route_skeleton",
+    "currentRuntimeState": "unmounted_disabled",
+    "futureEndpoint": "POST /api/native/identity-devices/register",
+    "routeFactoryPolicy": "factory_shape_only_no_mount",
+    "handlerPolicy": "fail_closed_before_registration_mutation",
+    "responsePolicy": "disabled_503_without_token_or_mutation",
+    "diagnosticsPolicy": "redacted_metadata_only",
+    "runtimeNetworkAccess": "forbidden",
+    "nativeRegistrationRouteMount": "forbidden",
+    "serverRegistrationMutation": "forbidden",
+    "telegramAuthDependency": "forbidden",
+    "tokenIssuance": "disabled",
+    "plaintextTokenReturn": "forbidden",
+    "plaintextTokenStorage": "forbidden",
+    "privateMaterialAccess": "forbidden",
+    "privateKeyExport": "forbidden",
+    "rawIdentifierDiagnostics": "forbidden",
+    "persistentRegistrationLogs": "forbidden",
+    "productionMutation": "forbidden",
+    "requiredDependencyStatuses": {
+      "nativePhaseAReadiness": "planning_gate_ready",
+      "requestResponseContract": "disabled_request_response_contract",
+      "enablementGate": "disabled_enablement_gate",
+      "appOwnedAuthRuntimeCandidate": "disabled_app_owned_auth_runtime_candidate",
+      "localConfirmationRuntimeCandidate": "disabled_local_confirmation_runtime_candidate",
+      "rateLimitOperationsPlan": "disabled_rate_limit_operations_plan"
+    },
+    "requiredHandlerStages": [
+      "reject_when_runtime_disabled",
+      "validate_request_envelope_before_auth",
+      "reject_telegram_auth_artifacts",
+      "resolve_app_owned_auth_context_hash_only",
+      "verify_local_confirmation_ref",
+      "check_rate_limit_scopes_fail_closed",
+      "check_enablement_gate_before_mutation",
+      "perform_no_registration_mutation",
+      "return_disabled_response_without_tokens",
+      "emit_redacted_diagnostics_only"
+    ],
+    "requiredFailureMappings": [
+      "native_registration_disabled",
+      "invalid_registration_request",
+      "telegram_auth_rejected",
+      "auth_context_rejected",
+      "local_confirmation_required",
+      "rate_limited_retryable",
+      "enablement_gate_not_ready",
+      "mutation_adapter_absent"
+    ],
+    "protocolRefs": [
+      "docs/NATIVE_REGISTRATION_RUNTIME_ROUTE_SKELETON.md",
+      "docs/NATIVE_REGISTRATION_REQUEST_RESPONSE_CONTRACT.md",
+      "docs/NATIVE_REGISTRATION_ENABLEMENT_GATE.md",
+      "docs/NATIVE_REGISTRATION_APP_OWNED_AUTH_RUNTIME_CANDIDATE.md",
+      "docs/NATIVE_REGISTRATION_LOCAL_CONFIRMATION_RUNTIME_CANDIDATE.md",
+      "docs/NATIVE_REGISTRATION_RATE_LIMIT_OPERATIONS_PLAN.md",
+      "native/shared/app-shell/nativeRegistrationRuntimeRouteSkeleton.mjs",
+      "tests/fixtures/native-registration-runtime-route-skeleton.v1.json"
+    ],
+    "forbiddenRuntimeMarkers": [
+      "createNativeRegistrationRuntimeRouter(",
+      "mountNativeRegistrationRoute(",
+      "nativeRegistrationRuntimeNetworkAccess: enabled",
+      "nativeRegistrationRouteMount: mounted",
+      "POST /api/native/identity-devices/register mounted"
+    ]
+  },
+  "dependencyStatusSnapshot": {
+    "nativePhaseAReadiness": "planning_gate_ready",
+    "requestResponseContract": "disabled_request_response_contract",
+    "enablementGate": "disabled_enablement_gate",
+    "appOwnedAuthRuntimeCandidate": "disabled_app_owned_auth_runtime_candidate",
+    "localConfirmationRuntimeCandidate": "disabled_local_confirmation_runtime_candidate",
+    "rateLimitOperationsPlan": "disabled_rate_limit_operations_plan"
+  },
+  "routeSkeleton": {
+    "method": "POST",
+    "path": "/api/native/identity-devices/register",
+    "mount_state": "unmounted_disabled",
+    "route_factory": "native_registration_runtime_route_skeleton_only",
+    "handler": "disabled_fail_closed_handler_shape",
+    "mutation_adapter": null,
+    "token_issuer": null
+  },
+  "handlerStageTrace": [
+    "reject_when_runtime_disabled",
+    "validate_request_envelope_before_auth",
+    "reject_telegram_auth_artifacts",
+    "resolve_app_owned_auth_context_hash_only",
+    "verify_local_confirmation_ref",
+    "check_rate_limit_scopes_fail_closed",
+    "check_enablement_gate_before_mutation",
+    "perform_no_registration_mutation",
+    "return_disabled_response_without_tokens",
+    "emit_redacted_diagnostics_only"
+  ],
+  "disabledResponse": {
+    "ok": false,
+    "error": "native_registration_disabled",
+    "http_status": 503,
+    "retryable": false,
+    "token": null,
+    "plaintext_token": null,
+    "diagnostic_ref": "diag:nreg_runtime_route_skeleton_disabled"
+  },
+  "failureMappings": {
+    "native_registration_disabled": {
+      "http_status": 503,
+      "retryable": false,
+      "before_stage": "resolve_app_owned_auth_context_hash_only"
+    },
+    "invalid_registration_request": {
+      "http_status": 400,
+      "retryable": false,
+      "before_stage": "resolve_app_owned_auth_context_hash_only"
+    },
+    "telegram_auth_rejected": {
+      "http_status": 401,
+      "retryable": false,
+      "before_stage": "resolve_app_owned_auth_context_hash_only"
+    },
+    "auth_context_rejected": {
+      "http_status": 401,
+      "retryable": false,
+      "before_stage": "verify_local_confirmation_ref"
+    },
+    "local_confirmation_required": {
+      "http_status": 412,
+      "retryable": false,
+      "before_stage": "check_enablement_gate_before_mutation"
+    },
+    "rate_limited_retryable": {
+      "http_status": 429,
+      "retryable": true,
+      "retry_after_ms": 30000,
+      "before_stage": "check_enablement_gate_before_mutation"
+    },
+    "enablement_gate_not_ready": {
+      "http_status": 503,
+      "retryable": false,
+      "before_stage": "perform_no_registration_mutation"
+    },
+    "mutation_adapter_absent": {
+      "http_status": 503,
+      "retryable": false,
+      "before_stage": "perform_no_registration_mutation"
+    }
+  },
+  "rejectionVectors": {
+    "routeMounted": {
+      "sourceMarker": "mountNativeRegistrationRoute(app);"
+    },
+    "missingAuthStage": {
+      "removedStage": "resolve_app_owned_auth_context_hash_only"
+    },
+    "tokenReturnEnabled": {
+      "token": "plaintext-token-forbidden"
+    },
+    "mutationAdapterEnabled": {
+      "mutation_adapter": "identity-device-registration-writer"
+    },
+    "telegramDependencyEnabled": {
+      "auth": "telegram_init_data"
+    }
+  }
+}

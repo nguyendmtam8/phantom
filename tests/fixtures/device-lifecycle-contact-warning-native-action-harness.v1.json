@@ -1,0 +1,124 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-contact-warning-native-action-harness-fixtures",
+  "required_harness_status": "native_contact_warning_action_harness_ready",
+  "action_fixture_ref": "tests/fixtures/device-lifecycle-contact-warning-actions.v1.json",
+  "action_fixture_contract": "device_lifecycle_contact_warning_actions",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_action_statuses": [
+    "verification_required",
+    "confirmation_required",
+    "resolved",
+    "unchanged",
+    "blocked"
+  ],
+  "required_action_plans": {
+    "verify_new_device": {
+      "planKind": "open_verification",
+      "requiresConfirmation": false,
+      "seenOnly": true,
+      "resolvesWarning": false,
+      "localTrustRemovalBeforeResolution": false,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    },
+    "stop_using_revoked_device": {
+      "planKind": "remove_local_trust",
+      "requiresConfirmation": true,
+      "seenOnly": false,
+      "resolvesWarning": true,
+      "localTrustRemovalBeforeResolution": true,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden",
+      "confirmation": "revoked_device",
+      "resolution": "removed_revoked_device"
+    },
+    "review_lost_device": {
+      "planKind": "remove_local_trust",
+      "requiresConfirmation": true,
+      "seenOnly": false,
+      "resolvesWarning": true,
+      "localTrustRemovalBeforeResolution": true,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden",
+      "confirmation": "lost_device",
+      "resolution": "reviewed_lost_device"
+    },
+    "reverify_account": {
+      "planKind": "open_verification",
+      "requiresConfirmation": false,
+      "seenOnly": true,
+      "resolvesWarning": false,
+      "localTrustRemovalBeforeResolution": false,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    }
+  },
+  "required_scenario_traces": [
+    "verify_new_device_seen_only",
+    "reverify_account_seen_only",
+    "revoked_device_requires_confirmation",
+    "revoked_device_confirmed_removes_trust",
+    "lost_device_confirmed_missing_trust_resolves",
+    "revoked_device_storage_failure_blocks"
+  ],
+  "required_platform_signals": {
+    "android": [
+      "Android lifecycle warning UI",
+      "Android explicit confirmation dialog",
+      "Android local identity-trust storage"
+    ],
+    "ios": [
+      "iOS lifecycle warning UI",
+      "iOS explicit confirmation alert",
+      "iOS local identity-trust storage"
+    ],
+    "desktop": [
+      "desktop lifecycle warning UI",
+      "desktop explicit confirmation prompt",
+      "desktop local identity-trust storage"
+    ]
+  },
+  "negative_fixture_cases": [
+    {
+      "name": "missing-action-fixture",
+      "expected_issue_statuses": [
+        "action_fixture_missing"
+      ]
+    },
+    {
+      "name": "missing-desktop-harness",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "ios-network-access",
+      "expected_issue_statuses": [
+        "network_or_mutation_allowed"
+      ]
+    },
+    {
+      "name": "android-silent-trust",
+      "expected_issue_statuses": [
+        "silent_trust_allowed"
+      ]
+    },
+    {
+      "name": "revoked-without-confirmation",
+      "expected_issue_statuses": [
+        "confirmation_required_missing"
+      ]
+    },
+    {
+      "name": "action-fixture-plan-drift",
+      "expected_issue_statuses": [
+        "action_fixture_plan_mismatch"
+      ]
+    }
+  ]
+}

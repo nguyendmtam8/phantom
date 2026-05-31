@@ -1,0 +1,16 @@
+import {
+  createContactWarningNativeDiagnosticSinkPlatformAdapterPayloadRetentionBackpressureHarness,
+} from "../../shared/contact-warning/contactWarningNativeDiagnosticSinkPlatformAdapterPayloadRetentionBackpressureHarness.mjs";
+import {
+  CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_TELEMETRY_REDACTION_HARNESS,
+} from "./contactWarningNativeDiagnosticSinkPlatformAdapterPayloadTelemetryRedactionHarness.mjs";
+
+export const CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_RETENTION_BACKPRESSURE_HARNESS =
+  createContactWarningNativeDiagnosticSinkPlatformAdapterPayloadRetentionBackpressureHarness(
+    "desktop",
+    CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_TELEMETRY_REDACTION_HARNESS,
+  );
+
+export function runContactWarningNativeDiagnosticSinkPlatformAdapterPayloadRetentionBackpressureHarness() {
+  return CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_RETENTION_BACKPRESSURE_HARNESS;
+}

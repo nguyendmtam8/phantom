@@ -1,0 +1,286 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Tests, builds, audit, and artifact checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mini-app/package-lock.json
+            apps/mobile/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Install Mini App dependencies
+        working-directory: mini-app
+        run: npm ci
+
+      - name: Install mobile dependencies
+        working-directory: apps/mobile
+        run: npm ci
+
+      - name: Build backend for native bootstrap gate
+        run: npm run build
+
+      - name: Run shared identity protocol core preflight
+        run: npm run check:shared-identity-protocol-core
+
+      - name: Run shared contact-warning protocol core preflight
+        run: npm run check:shared-contact-warning-protocol-core
+
+      - name: Run shared device lifecycle protocol core preflight
+        run: npm run check:shared-device-lifecycle-protocol-core
+
+      - name: Run shared message envelope protocol core preflight
+        run: npm run check:shared-message-envelope-protocol-core
+
+      - name: Run shared call verification protocol core preflight
+        run: npm run check:shared-call-verification-protocol-core
+
+      - name: Run shared protocol conformance preflight
+        run: npm run check:shared-protocol-conformance
+
+      - name: Run canonical protocol vectors preflight
+        run: npm run check:protocol-vectors
+
+      - name: Run native Phase A readiness preflight
+        run: npm run check:native-phase-a-readiness
+
+      - name: Run native Android development-build readiness preflight
+        run: npm run check:native-android-development-build-readiness
+
+      - name: Run native Android EAS upload hygiene preflight
+        run: npm run check:native-android-eas-upload-hygiene
+
+      - name: Run native Android EAS build handoff preflight
+        run: npm run check:native-android-eas-build-handoff
+
+      - name: Run native Android build evidence template preflight
+        run: npm run check:native-android-build-evidence-template
+
+      - name: Run contact-warning native-action-harness preflight
+        run: npm run check:contact-warning-native-action-harness
+
+      - name: Run contact-warning native-ui-state-contract preflight
+        run: npm run check:contact-warning-native-ui-state-contract
+
+      - name: Run contact-warning native-scenario-reducer preflight
+        run: npm run check:contact-warning-native-scenario-reducer
+
+      - name: Run contact-warning native-screen-ux-harness preflight
+        run: npm run check:contact-warning-native-screen-ux-harness
+
+      - name: Run contact-warning native-platform-adapter-facade preflight
+        run: npm run check:contact-warning-native-platform-adapter-facade
+
+      - name: Run contact-warning native-platform-adapter-scenario-harness preflight
+        run: npm run check:contact-warning-native-platform-adapter-scenario-harness
+
+      - name: Run contact-warning native-platform-adapter-payload-fixtures preflight
+        run: npm run check:contact-warning-native-platform-adapter-payload-fixtures
+
+      - name: Run contact-warning native-platform-adapter-replay-idempotency-harness preflight
+        run: npm run check:contact-warning-native-platform-adapter-replay-idempotency-harness
+
+      - name: Run contact-warning native-platform-adapter-failure-rollback-harness preflight
+        run: npm run check:contact-warning-native-platform-adapter-failure-rollback-harness
+
+      - name: Run contact-warning native-platform-adapter-telemetry-redaction-harness preflight
+        run: npm run check:contact-warning-native-platform-adapter-telemetry-redaction-harness
+
+      - name: Run contact-warning native-diagnostic-sink-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-scenario-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-scenario-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-fixtures preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-fixtures
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-replay-idempotency-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-replay-idempotency-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-failure-rollback-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-failure-rollback-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-telemetry-redaction-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-telemetry-redaction-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-backpressure-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-backpressure-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-replay-overflow-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-replay-overflow-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-expiry-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-expiry-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-failure-rollback-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-failure-rollback-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-retry-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-retry-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-backoff-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-backoff-harness
+
+      - name: Run contact-warning native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-jitter-harness preflight
+        run: npm run check:contact-warning-native-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-jitter-harness
+
+      - name: Run native bootstrap gate preflight
+        run: npm run check:native-bootstrap-gate
+
+      - name: Run token bootstrap mount-readiness preflight
+        run: npm run check:token-bootstrap-mount-readiness
+
+      - name: Run token bootstrap implementation-evidence preflight
+        run: npm run check:token-bootstrap-implementation-evidence
+
+      - name: Run token bootstrap issuance-state preflight
+        run: npm run check:token-bootstrap-issuance-state
+
+      - name: Run token bootstrap disabled-public-state preflight
+        run: npm run check:token-bootstrap-disabled-public-state
+
+      - name: Run token bootstrap runtime-issuance-candidate preflight
+        run: npm run check:token-bootstrap-runtime-issuance-candidate
+
+      - name: Run token bootstrap production-issuance-smoke-plan preflight
+        run: npm run check:token-bootstrap-production-issuance-smoke-plan
+
+      - name: Run token bootstrap native-ux-evidence-plan preflight
+        run: npm run check:token-bootstrap-native-ux-evidence-plan
+
+      - name: Run token bootstrap native-ux-artifacts preflight
+        run: npm run check:token-bootstrap-native-ux-artifacts
+
+      - name: Run token bootstrap native-ux-harness preflight
+        run: npm run check:token-bootstrap-native-ux-harness
+
+      - name: Run token bootstrap native-protocol-package preflight
+        run: npm run check:token-bootstrap-native-protocol-package
+
+      - name: Run token bootstrap native-protocol-adapters preflight
+        run: npm run check:token-bootstrap-native-protocol-adapters
+
+      - name: Run token bootstrap native-local-confirmation-prototype preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-prototype
+
+      - name: Run token bootstrap native-local-confirmation-state-machine preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-state-machine
+
+      - name: Run token bootstrap native-local-confirmation-reducer preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-reducer
+
+      - name: Run token bootstrap android-local-confirmation-screen preflight
+        run: npm run check:token-bootstrap-android-local-confirmation-screen
+
+      - name: Run token bootstrap ios-local-confirmation-screen preflight
+        run: npm run check:token-bootstrap-ios-local-confirmation-screen
+
+      - name: Run token bootstrap desktop-local-confirmation-screen preflight
+        run: npm run check:token-bootstrap-desktop-local-confirmation-screen
+
+      - name: Run token bootstrap native-local-confirmation-sdk-boundary preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-sdk-boundary
+
+      - name: Run token bootstrap android-local-confirmation-ui-module preflight
+        run: npm run check:token-bootstrap-android-local-confirmation-ui-module
+
+      - name: Run token bootstrap ios-local-confirmation-ui-module preflight
+        run: npm run check:token-bootstrap-ios-local-confirmation-ui-module
+
+      - name: Run token bootstrap desktop-local-confirmation-ui-module preflight
+        run: npm run check:token-bootstrap-desktop-local-confirmation-ui-module
+
+      - name: Run token bootstrap native-local-confirmation-runtime-package preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-runtime-package
+
+      - name: Run token bootstrap native-local-confirmation-bridge-adapters preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-adapters
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-stubs preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-stubs
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-scenario-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-scenario-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-payload-fixtures preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-payload-fixtures
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-adapter-facade preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-adapter-facade
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-replay-idempotency-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-replay-idempotency-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-failure-rollback-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-failure-rollback-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-telemetry-redaction-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-telemetry-redaction-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-stubs preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-stubs
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-scenario-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-scenario-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-fixtures preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-fixtures
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-replay-idempotency-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-replay-idempotency-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-failure-rollback-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-failure-rollback-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-telemetry-redaction-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-telemetry-redaction-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-backpressure-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-backpressure-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-replay-overflow-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-replay-overflow-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-expiry-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-expiry-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-failure-rollback-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-failure-rollback-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-retry-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-retry-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-backoff-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-backoff-harness
+
+      - name: Run token bootstrap native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-jitter-harness preflight
+        run: npm run check:token-bootstrap-native-local-confirmation-bridge-api-diagnostic-sink-platform-adapter-payload-retention-ttl-cleanup-recovery-jitter-harness
+
+      - name: Run verification
+        run: npm run verify

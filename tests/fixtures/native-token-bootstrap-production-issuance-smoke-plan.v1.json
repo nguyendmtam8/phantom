@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-production-issuance-smoke-plan-fixtures",
+  "current_public_mount_state": "challenge_submit_public",
+  "current_issuance_mode": "disabled",
+  "target_future_issuance_mode": "enabled",
+  "required_runtime_candidate_status": "runtime_issuance_candidate_plan_ready",
+  "required_disabled_public_state_status": "current_disabled_public_mount_ready",
+  "required_current_issuance_state_status": "ready_for_challenge_submit_with_issuance_disabled",
+  "future_smoke_script_name": "smoke:token-bootstrap-issuance",
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransaction",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUserWithPool",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_disabled_smoke_markers": [
+    "PHANTOM_EXPECT_TOKEN_BOOTSTRAP_DISABLED",
+    "assertServerBundleHasNoTokenBootstrapRuntime",
+    "bootstrap_not_enabled",
+    "ok token bootstrap endpoint smoke passed (mounted disabled)"
+  ],
+  "required_smoke_contract_markers": [
+    "smoke:token-bootstrap-issuance",
+    "scripts/smoke-token-bootstrap-issuance-endpoint.js",
+    "challenge issue requires active app-owned auth and rate limit",
+    "submit consumes only a fresh signed challenge",
+    "same-device token issue returns a bounded response only to the authenticated device",
+    "linked-device token delivery is encrypted to the target device and validates AAD",
+    "replay and rollback are idempotent",
+    "cleanup removes smoke rows and Redis rate-limit keys",
+    "must not print plaintext token material",
+    "log redaction",
+    "rollback runtime issuance to challenge_submit_public/disabled"
+  ],
+  "required_operations_markers": [
+    "production_issuance_smoke_plan",
+    "npm run check:token-bootstrap-production-issuance-smoke-plan",
+    "CHECK_TOKEN_BOOTSTRAP_PRODUCTION_ISSUANCE_SMOKE_PLAN=0",
+    "smoke:token-bootstrap-issuance",
+    "PHANTOM_EXPECT_TOKEN_BOOTSTRAP_DISABLED=1 npm run smoke:token-bootstrap-endpoint",
+    "challenge_submit_public/disabled",
+    "plaintext token material"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    },
+    {
+      "name": "missing-runtime-candidate",
+      "expected_issue_statuses": [
+        "runtime_candidate_missing"
+      ]
+    },
+    {
+      "name": "runtime-candidate-not-ready",
+      "expected_issue_statuses": [
+        "runtime_candidate_not_ready"
+      ]
+    },
+    {
+      "name": "missing-disabled-smoke-marker",
+      "expected_issue_statuses": [
+        "disabled_smoke_marker_missing"
+      ]
+    },
+    {
+      "name": "missing-smoke-contract-marker",
+      "expected_issue_statuses": [
+        "smoke_contract_marker_missing"
+      ]
+    }
+  ]
+}

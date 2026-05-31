@@ -1,0 +1,186 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-runtime-package-fixtures",
+  "required_native_local_confirmation_sdk_boundary_status": "native_local_confirmation_sdk_boundary_ready",
+  "required_platform_ui_module_statuses": {
+    "android": "android_local_confirmation_ui_module_stub_ready",
+    "ios": "ios_local_confirmation_ui_module_stub_ready",
+    "desktop": "desktop_local_confirmation_ui_module_stub_ready"
+  },
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_sections": [
+    "shared_sdk_boundary",
+    "android_ui_module",
+    "ios_ui_module",
+    "desktop_ui_module",
+    "local_challenge_review",
+    "platform_local_auth",
+    "explicit_approval",
+    "local_only_signed_envelope_preview",
+    "encrypted_delivery_preview",
+    "rollback_to_disabled"
+  ],
+  "required_runtime_actions": [
+    "load_challenge_readonly",
+    "start_platform_local_auth",
+    "reduce_screen_event",
+    "reduce_sdk_event",
+    "build_signed_envelope_local_only",
+    "prepare_encrypted_delivery_preview",
+    "rollback_to_disabled"
+  ],
+  "forbidden_runtime_actions": [
+    "issue_challenge",
+    "submit_signed_envelope",
+    "issue_lifecycle_token",
+    "rotate_lifecycle_token",
+    "persist_lifecycle_token",
+    "network_request",
+    "background_signing",
+    "auto_approve"
+  ],
+  "required_source_files": [
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationRuntimePackage.mjs",
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationSdkBoundary.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/android/token-bootstrap/TokenBootstrapLocalConfirmationModule.kt",
+    "native/ios/token-bootstrap/TokenBootstrapLocalConfirmationModule.swift",
+    "native/desktop/token-bootstrap/TokenBootstrapLocalConfirmationModule.ts"
+  ],
+  "required_package_exports": [
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_RUNTIME_PACKAGE",
+    "loadTokenBootstrapNativeLocalConfirmationRuntimePackage"
+  ],
+  "required_runtime_package_markers": [
+    "native_local_confirmation_runtime_package",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_RUNTIME_PACKAGE",
+    "loadTokenBootstrapNativeLocalConfirmationRuntimePackage",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_SDK_BOUNDARY",
+    "TOKEN_BOOTSTRAP_ANDROID_LOCAL_CONFIRMATION_UI_MODULE",
+    "TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_UI_MODULE",
+    "TOKEN_BOOTSTRAP_DESKTOP_LOCAL_CONFIRMATION_UI_MODULE",
+    "android_local_confirmation_ui_module_stub",
+    "ios_local_confirmation_ui_module_stub",
+    "desktop_local_confirmation_ui_module_stub",
+    "challenge_submit_public/disabled",
+    "load_challenge_readonly",
+    "start_platform_local_auth",
+    "reduce_screen_event",
+    "reduce_sdk_event",
+    "build_signed_envelope_local_only",
+    "prepare_encrypted_delivery_preview",
+    "rollback_to_disabled"
+  ],
+  "forbidden_runtime_package_markers": [
+    "submitSignedEnvelope",
+    "issueLifecycleToken",
+    "rotateLifecycleToken",
+    "persistLifecycleToken",
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket",
+    "axios",
+    "net.request",
+    "BrowserWindow",
+    "ipcMain.handle",
+    "localStorage",
+    "sessionStorage",
+    "indexedDB",
+    "writeFile",
+    "writeFileSync",
+    "mkdirSync",
+    "keytar.setPassword",
+    "safeStorage.encryptString"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_runtime_package",
+    "shared native local-confirmation runtime package boundary",
+    "Android/iOS/desktop local-confirmation UI modules",
+    "NativeLocalConfirmationSdkBoundary",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance",
+    "no submit action"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_runtime_package",
+    "npm run check:token-bootstrap-native-local-confirmation-runtime-package",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_RUNTIME_PACKAGE=0",
+    "shared native local-confirmation runtime package boundary",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "sdk-boundary-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_sdk_boundary_not_ready"
+      ]
+    },
+    {
+      "name": "android-ui-module-not-ready",
+      "expected_issue_statuses": [
+        "platform_ui_module_not_ready"
+      ]
+    },
+    {
+      "name": "missing-ios-runtime-module",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "platform-ui-module-mismatch",
+      "expected_issue_statuses": [
+        "platform_ui_module_mismatch"
+      ]
+    },
+    {
+      "name": "missing-runtime-action",
+      "expected_issue_statuses": [
+        "runtime_action_missing"
+      ]
+    },
+    {
+      "name": "forbidden-runtime-action",
+      "expected_issue_statuses": [
+        "forbidden_runtime_action_present"
+      ]
+    },
+    {
+      "name": "missing-runtime-package-marker",
+      "expected_issue_statuses": [
+        "runtime_package_marker_missing"
+      ]
+    },
+    {
+      "name": "forbidden-runtime-package-network-client",
+      "expected_issue_statuses": [
+        "runtime_package_forbidden_marker"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = process.cwd();
+const fixtureFile = "tests/fixtures/native-token-bootstrap-ios-local-confirmation-screen.v1.json";
+const distScreenModule = "dist/services/deviceLifecycleTokenBootstrapIosLocalConfirmationScreen.js";
+const iosScreenModule = "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationScreen.mjs";
+
+function projectPath(relativePath) {
+  return path.join(root, relativePath);
+}
+
+function readText(relativePath) {
+  return fs.readFileSync(projectPath(relativePath), "utf8");
+}
+
+function readTextIfExists(relativePath) {
+  const fullPath = projectPath(relativePath);
+  return fs.existsSync(fullPath) ? fs.readFileSync(fullPath, "utf8") : "";
+}
+
+function fail(message, details = []) {
+  console.error(message);
+  for (const detail of details) {
+    console.error(`- ${detail}`);
+  }
+  process.exit(1);
+}
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function issueStatuses(evaluation) {
+  return evaluation.issues.map((issue) => issue.status);
+}
+
+function formatIssues(evaluation) {
+  return evaluation.issues.map((issue) => {
+    const scope = [
+      issue.component,
+      issue.ref,
+    ].filter(Boolean).join("/");
+    return `${scope}: ${issue.status}: ${issue.detail}`;
+  });
+}
+
+function assertStatus(evaluation, expectedStatus, message) {
+  if (evaluation.status !== expectedStatus) {
+    fail(message, formatIssues(evaluation));
+  }
+}
+
+function assertIncludesIssue(evaluation, expectedIssueStatus, message) {
+  if (!issueStatuses(evaluation).includes(expectedIssueStatus)) {
+    fail(message, [
+      `Expected ${expectedIssueStatus}`,
+      `Actual statuses: ${issueStatuses(evaluation).join(", ") || "none"}`,
+    ]);
+  }
+}
+
+const distModulePath = projectPath(distScreenModule);
+if (!fs.existsSync(distModulePath)) {
+  fail("Token-bootstrap iOS local-confirmation screen check requires compiled dist output.", [
+    `Missing ${distScreenModule}`,
+    "Run npm run build before npm run check:token-bootstrap-ios-local-confirmation-screen.",
+  ]);
+}
+
+const {
+  createDeviceLifecycleTokenBootstrapIosLocalConfirmationScreenDeclaration,
+  createDeviceLifecycleTokenBootstrapIosLocalConfirmationScreenFixtureSet,
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen,
+} = await import(pathToFileURL(distModulePath).href);
+
+const fixtureRaw = readText(fixtureFile);
+const expectedFixtureRaw = `${JSON.stringify(
+  createDeviceLifecycleTokenBootstrapIosLocalConfirmationScreenFixtureSet(),
+  null,
+  2,
+)}\n`;
+
+if (fixtureRaw !== expectedFixtureRaw) {
+  fail("Token-bootstrap iOS local-confirmation screen fixture is not canonical.", [
+    `${fixtureFile} must match createDeviceLifecycleTokenBootstrapIosLocalConfirmationScreenFixtureSet().`,
+  ]);
+}
+
+const iosModulePath = projectPath(iosScreenModule);
+if (!fs.existsSync(iosModulePath)) {
+  fail("Token-bootstrap iOS local-confirmation screen module is missing.", [iosScreenModule]);
+}
+const iosModule = await import(pathToFileURL(iosModulePath).href);
+if (typeof iosModule.loadTokenBootstrapIosLocalConfirmationScreen !== "function") {
+  fail("Token-bootstrap iOS local-confirmation screen module must export loadTokenBootstrapIosLocalConfirmationScreen().", [
+    iosScreenModule,
+  ]);
+}
+const declaration = iosModule.loadTokenBootstrapIosLocalConfirmationScreen();
+if (!declaration || declaration !== iosModule.TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_SCREEN) {
+  fail("Token-bootstrap iOS local-confirmation screen loader must return TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_SCREEN.", [
+    iosScreenModule,
+  ]);
+}
+
+if (JSON.stringify(declaration) !== JSON.stringify(createDeviceLifecycleTokenBootstrapIosLocalConfirmationScreenDeclaration())) {
+  fail("Token-bootstrap iOS local-confirmation screen declaration is not canonical.", [
+    "iOS module must match createDeviceLifecycleTokenBootstrapIosLocalConfirmationScreenDeclaration().",
+  ]);
+}
+
+const sourceSnapshot = {
+  current_public_server_source: [
+    readTextIfExists("src/api/server.ts"),
+    readTextIfExists("dist/api/server.js"),
+    readTextIfExists("src/api/deviceLifecycleTokenBootstrapAuthPreflightRuntimeWiring.ts"),
+    readTextIfExists("dist/api/deviceLifecycleTokenBootstrapAuthPreflightRuntimeWiring.js"),
+    readTextIfExists("src/api/deviceLifecycleTokenBootstrapAuthPreflightRoutes.ts"),
+    readTextIfExists("dist/api/deviceLifecycleTokenBootstrapAuthPreflightRoutes.js"),
+    readTextIfExists("src/services/deviceLifecycleTokenBootstrapApiContract.ts"),
+    readTextIfExists("dist/services/deviceLifecycleTokenBootstrapApiContract.js"),
+  ].join("\n"),
+  contract_document_source: readText("docs/NATIVE_TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_SCREEN.md"),
+  operations_runbook_source: readText("docs/OPERATIONS_RUNBOOK.md"),
+  verify_script_source: readText("scripts/verify.js"),
+  ci_workflow_source: readText(".github/workflows/verify.yml"),
+  deploy_script_source: readText("scripts/deploy.sh"),
+};
+
+const readyInput = {
+  declaration,
+  sources: sourceSnapshot,
+  native_local_confirmation_reducer_evaluation: {
+    status: "native_local_confirmation_reducer_harness_ready",
+    current_public_mount_state: "challenge_submit_public",
+    current_issuance_mode: "disabled",
+    target_future_issuance_mode: "enabled",
+    issues: [],
+  },
+};
+
+assertStatus(
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen(readyInput),
+  "ios_local_confirmation_screen_prototype_ready",
+  "Token-bootstrap iOS local-confirmation screen prototype is not ready while production remains disabled.",
+);
+
+const missingLaContext = clone(declaration);
+missingLaContext.localAuth.usesLAContext = false;
+assertIncludesIssue(
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen({
+    ...readyInput,
+    declaration: missingLaContext,
+  }),
+  "ios_la_context_missing",
+  "iOS local-confirmation screen must reject missing LAContext policy.",
+);
+
+const missingReviewScreen = clone(declaration);
+missingReviewScreen.screenBindings = missingReviewScreen.screenBindings.filter(
+  (binding) => binding.screenState !== "challenge_context_review",
+);
+assertIncludesIssue(
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen({
+    ...readyInput,
+    declaration: missingReviewScreen,
+  }),
+  "screen_binding_missing",
+  "iOS local-confirmation screen must reject missing challenge review screen.",
+);
+
+const submitAction = clone(declaration);
+submitAction.screenBindings[2].reducerEvents = [
+  ...submitAction.screenBindings[2].reducerEvents,
+  "submit_challenge",
+];
+assertIncludesIssue(
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen({
+    ...readyInput,
+    declaration: submitAction,
+  }),
+  "submit_action_forbidden",
+  "iOS local-confirmation screen must reject submit actions.",
+);
+
+assertIncludesIssue(
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen({
+    ...readyInput,
+    native_local_confirmation_reducer_evaluation: {
+      status: "not_ready",
+      current_public_mount_state: "challenge_submit_public",
+      current_issuance_mode: "disabled",
+      target_future_issuance_mode: "enabled",
+      issues: [{ component: "local-confirmation-reducer-harness", status: "reducer_guard_missing", detail: "test" }],
+    },
+  }),
+  "native_local_confirmation_reducer_not_ready",
+  "iOS local-confirmation screen must depend on native reducer readiness.",
+);
+
+assertIncludesIssue(
+  evaluateDeviceLifecycleTokenBootstrapIosLocalConfirmationScreen({
+    ...readyInput,
+    sources: {
+      ...sourceSnapshot,
+      current_public_server_source: `${sourceSnapshot.current_public_server_source}
+        createDeviceLifecycleTokenBootstrapRuntimeRouter({});
+      `,
+    },
+  }),
+  "current_public_issuance_marker_forbidden",
+  "iOS local-confirmation screen must reject runtime issuance markers in current public server source.",
+);
+
+console.log("Token-bootstrap ios-local-confirmation-screen check passed.");

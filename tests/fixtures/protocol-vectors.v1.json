@@ -1,0 +1,800 @@
+{
+  "version": "phantom-protocol-vectors-v1",
+  "note": "Public deterministic compatibility fixture only. Keys in this file are test vectors, not production secrets.",
+  "base64url": {
+    "sampleHex": "000102fafbfcfdfeff",
+    "encoded": "AAEC-vv8_f7_"
+  },
+  "ecdh": {
+    "curve": "P-256",
+    "hkdf": "HKDF-SHA-256",
+    "info": "phantom-e2e-v1",
+    "saltHex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "alicePrivateJwk": {
+      "key_ops": [
+        "deriveBits"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "ByHOMNVYdwZeYwoj_oqtbi83Wce2W70YhlQ6xL02Rus",
+      "y": "obS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+      "crv": "P-256",
+      "d": "ew2kP0meUCOKNe3r2UFQq6N2gNKwvaFpi6Rhwd34_GI"
+    },
+    "bobPrivateJwk": {
+      "key_ops": [
+        "deriveBits"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "slENmcLRYqbnxq8wuqMZxT4Ba5o8xN1e3uIbrwp1SDk",
+      "y": "DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+      "crv": "P-256",
+      "d": "IpRaJlNL7WUfrW_l31pV7TjZY6Asn-PBClFR7Lrq94o"
+    },
+    "alicePublicRaw": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+    "bobPublicRaw": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+    "aliceFingerprint": "D879 CF0E B487 92AD EC3C 7AF2 03EC 33DA",
+    "wrapKeyHex": "0c694d07430e72b717d5de953122c5cb03b8d4bdbd537e776bec1de085b53eb3"
+  },
+  "identityDevice": {
+    "version": 1,
+    "curve": "P-256",
+    "safetyNumberDigits": 60,
+    "alice": {
+      "accountId": "acct_alice_vector",
+      "deviceId": "dev_alice_phone",
+      "identityPublicKey": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+      "devicePublicKey": "BGY8DDcNg6NtYBSUMC7vFxfLbY-wiTwOU5bfvhETtXiAJOFVWi4LyZtt0imT-AJihRh9uAYyEcBo0rpt9dHhWIQ",
+      "identityFingerprint": "D879 CF0E B487 92AD EC3C 7AF2 03EC 33DA",
+      "deviceFingerprint": "D473 C8CE EA10 9A2A 3D5D B273 F75C 0956",
+      "identityPublicKeySha256": "d879cf0eb48792adec3c7af203ec33da6c0c9a15e356ba95638f6e0b3e5dcab4",
+      "devicePublicKeySha256": "d473c8ceea109a2a3d5db273f75c0956c9880fbe809df8c9bad512bdc301f1f2",
+      "signingPublicKey": "BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM",
+      "signingPublicKeySha256": "d310714e3a2366141a18c1a785c0a5fe1af7e634f01ed5011430e58006570bee"
+    },
+    "bob": {
+      "accountId": "acct_bob_vector",
+      "deviceId": "dev_bob_laptop",
+      "identityPublicKey": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+      "devicePublicKey": "BGI0PQ_vrvBpjCBPc0-fGUxisjErD_qOWUb4SVrnt-3oBeatpQXpp1YIbs6yBRC29gY1LY5GpAEmoKHsouM6YwM",
+      "identityFingerprint": "2A38 A4B8 8777 9E5C 726C 083F 8CB6 667A",
+      "deviceFingerprint": "47E2 9753 165E 3A47 70A5 68E2 0198 BBB1",
+      "identityPublicKeySha256": "2a38a4b887779e5c726c083f8cb6667a524eb955fc29118b46eea7a03fd7b20e",
+      "devicePublicKeySha256": "47e29753165e3a4770a568e20198bbb17c4b93e40b563e4340a883fda8adeb79",
+      "signingPublicKey": "BI3xqFTpOaXdxu0ywvSaa5zL6bZS1aF_e9O6uw_Ri8uYCepmz7eNo3uHjR6I5ITwBHuQqLS0guDga6krLKXcW40",
+      "signingPublicKeySha256": "094e91331679f182d206ef919125c691fa1065b8476ece8cb6bbb610a7423142"
+    },
+    "safetyMaterial": "{\"v\":1,\"kind\":\"identity-device-safety-number\",\"parties\":[{\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_alice_phone\",\"identity_public_key\":\"BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I\",\"device_public_key\":\"BGY8DDcNg6NtYBSUMC7vFxfLbY-wiTwOU5bfvhETtXiAJOFVWi4LyZtt0imT-AJihRh9uAYyEcBo0rpt9dHhWIQ\"},{\"account_id\":\"acct_bob_vector\",\"device_id\":\"dev_bob_laptop\",\"identity_public_key\":\"BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4\",\"device_public_key\":\"BGI0PQ_vrvBpjCBPc0-fGUxisjErD_qOWUb4SVrnt-3oBeatpQXpp1YIbs6yBRC29gY1LY5GpAEmoKHsouM6YwM\"}]}",
+    "safetyHashHex": "d673bd004849e04788058a9a945fc818ab86278612fa0f75ddb5286b9bba27f0",
+    "safetyDigits": "587787882400567792927760318147315788664618203478011068164080",
+    "safetyDisplay": "58778 78824 00567 79292 77603 18147 31578 86646 18203 47801 10681 64080",
+    "verificationQrPrefix": "phantom-idv1:",
+    "aliceVerificationPayloadJson": "{\"v\":1,\"kind\":\"identity-device-verification\",\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_alice_phone\",\"identity_public_key\":\"BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I\",\"device_public_key\":\"BGY8DDcNg6NtYBSUMC7vFxfLbY-wiTwOU5bfvhETtXiAJOFVWi4LyZtt0imT-AJihRh9uAYyEcBo0rpt9dHhWIQ\",\"identity_fingerprint\":\"D879 CF0E B487 92AD EC3C 7AF2 03EC 33DA\",\"device_fingerprint\":\"D473 C8CE EA10 9A2A 3D5D B273 F75C 0956\",\"identity_public_key_sha256\":\"d879cf0eb48792adec3c7af203ec33da6c0c9a15e356ba95638f6e0b3e5dcab4\",\"device_public_key_sha256\":\"d473c8ceea109a2a3d5db273f75c0956c9880fbe809df8c9bad512bdc301f1f2\"}",
+    "aliceVerificationQr": "phantom-idv1:eyJ2IjoxLCJraW5kIjoiaWRlbnRpdHktZGV2aWNlLXZlcmlmaWNhdGlvbiIsImFjY291bnRfaWQiOiJhY2N0X2FsaWNlX3ZlY3RvciIsImRldmljZV9pZCI6ImRldl9hbGljZV9waG9uZSIsImlkZW50aXR5X3B1YmxpY19rZXkiOiJCQWNoempEVldIY0dYbU1LSV82S3JXNHZOMW5IdGx1OUdJWlVPc1M5Tmticm9iUzh3b3VRYUQ2VG9FaFE2ZjJzVXlrdnMzbTRnQXN1anJaUlVuakhfMkkiLCJkZXZpY2VfcHVibGljX2tleSI6IkJHWThERGNOZzZOdFlCU1VNQzd2RnhmTGJZLXdpVHdPVTViZnZoRVR0WGlBSk9GVldpNEx5WnR0MGltVC1BSmloUmg5dUFZeUVjQm8wcnB0OWRIaFdJUSIsImlkZW50aXR5X2ZpbmdlcnByaW50IjoiRDg3OSBDRjBFIEI0ODcgOTJBRCBFQzNDIDdBRjIgMDNFQyAzM0RBIiwiZGV2aWNlX2ZpbmdlcnByaW50IjoiRDQ3MyBDOENFIEVBMTAgOUEyQSAzRDVEIEIyNzMgRjc1QyAwOTU2IiwiaWRlbnRpdHlfcHVibGljX2tleV9zaGEyNTYiOiJkODc5Y2YwZWI0ODc5MmFkZWMzYzdhZjIwM2VjMzNkYTZjMGM5YTE1ZTM1NmJhOTU2MzhmNmUwYjNlNWRjYWI0IiwiZGV2aWNlX3B1YmxpY19rZXlfc2hhMjU2IjoiZDQ3M2M4Y2VlYTEwOWEyYTNkNWRiMjczZjc1YzA5NTZjOTg4MGZiZTgwOWRmOGM5YmFkNTEyYmRjMzAxZjFmMiJ9",
+    "deviceLinkApprovalJson": "{\"v\":1,\"kind\":\"device-link-approval\",\"account_id\":\"acct_alice_vector\",\"approving_device_id\":\"dev_alice_phone\",\"new_device\":{\"device_id\":\"dev_bob_laptop\",\"identity_public_key\":\"BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I\",\"device_public_key\":\"BGI0PQ_vrvBpjCBPc0-fGUxisjErD_qOWUb4SVrnt-3oBeatpQXpp1YIbs6yBRC29gY1LY5GpAEmoKHsouM6YwM\",\"signing_public_key\":\"BI3xqFTpOaXdxu0ywvSaa5zL6bZS1aF_e9O6uw_Ri8uYCepmz7eNo3uHjR6I5ITwBHuQqLS0guDga6krLKXcW40\"},\"nonce\":\"link_nonce_vector_01\",\"issued_at\":\"2026-05-22T00:00:00.000Z\"}",
+    "deviceRevokeEventJson": "{\"v\":1,\"kind\":\"device-revoke\",\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_bob_laptop\",\"revoked_at\":\"2026-05-22T00:05:00.000Z\",\"reason\":\"user_removed\"}",
+    "deviceLifecycleSigner": {
+      "accountId": "acct_alice_vector",
+      "deviceId": "dev_alice_phone",
+      "signingPublicKey": "BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM",
+      "signingPublicKeySha256": "d310714e3a2366141a18c1a785c0a5fe1af7e634f01ed5011430e58006570bee",
+      "testSigningPrivateJwk": {
+        "key_ops": [
+          "sign"
+        ],
+        "ext": true,
+        "kty": "EC",
+        "x": "LOAEE-rRbLnwMckNrVOBY5GDjmzvI8DSjc7M6suVPgo",
+        "y": "qorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM",
+        "crv": "P-256",
+        "d": "U_EsTfpajfqWpbTJgDsY5tizgH59S9zB2ak3__OpfGo"
+      }
+    },
+    "deviceLinkApprovalSigningMaterial": "{\"v\":1,\"kind\":\"device-lifecycle-signing-material\",\"algorithm\":\"ECDSA-P256-SHA256\",\"signer\":{\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_alice_phone\",\"signing_public_key\":\"BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM\"},\"payload\":{\"v\":1,\"kind\":\"device-link-approval\",\"account_id\":\"acct_alice_vector\",\"approving_device_id\":\"dev_alice_phone\",\"new_device\":{\"device_id\":\"dev_bob_laptop\",\"identity_public_key\":\"BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I\",\"device_public_key\":\"BGI0PQ_vrvBpjCBPc0-fGUxisjErD_qOWUb4SVrnt-3oBeatpQXpp1YIbs6yBRC29gY1LY5GpAEmoKHsouM6YwM\",\"signing_public_key\":\"BI3xqFTpOaXdxu0ywvSaa5zL6bZS1aF_e9O6uw_Ri8uYCepmz7eNo3uHjR6I5ITwBHuQqLS0guDga6krLKXcW40\"},\"nonce\":\"link_nonce_vector_01\",\"issued_at\":\"2026-05-22T00:00:00.000Z\"}}",
+    "deviceLinkApprovalSignature": "apNnEQe1LhMthtiQwfJxJPmRHGzNsGKhDgfQV8vo98zzzhtLnbZqFziA_4Z7S0Fty0axGox4knwnRC0JWHm8UA",
+    "deviceLinkApprovalEnvelopeJson": "{\"v\":1,\"kind\":\"device-lifecycle-signature\",\"algorithm\":\"ECDSA-P256-SHA256\",\"signer\":{\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_alice_phone\",\"signing_public_key\":\"BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM\"},\"payload\":{\"v\":1,\"kind\":\"device-link-approval\",\"account_id\":\"acct_alice_vector\",\"approving_device_id\":\"dev_alice_phone\",\"new_device\":{\"device_id\":\"dev_bob_laptop\",\"identity_public_key\":\"BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I\",\"device_public_key\":\"BGI0PQ_vrvBpjCBPc0-fGUxisjErD_qOWUb4SVrnt-3oBeatpQXpp1YIbs6yBRC29gY1LY5GpAEmoKHsouM6YwM\",\"signing_public_key\":\"BI3xqFTpOaXdxu0ywvSaa5zL6bZS1aF_e9O6uw_Ri8uYCepmz7eNo3uHjR6I5ITwBHuQqLS0guDga6krLKXcW40\"},\"nonce\":\"link_nonce_vector_01\",\"issued_at\":\"2026-05-22T00:00:00.000Z\"},\"signature\":\"apNnEQe1LhMthtiQwfJxJPmRHGzNsGKhDgfQV8vo98zzzhtLnbZqFziA_4Z7S0Fty0axGox4knwnRC0JWHm8UA\"}",
+    "deviceRevokeEventSigningMaterial": "{\"v\":1,\"kind\":\"device-lifecycle-signing-material\",\"algorithm\":\"ECDSA-P256-SHA256\",\"signer\":{\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_alice_phone\",\"signing_public_key\":\"BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM\"},\"payload\":{\"v\":1,\"kind\":\"device-revoke\",\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_bob_laptop\",\"revoked_at\":\"2026-05-22T00:05:00.000Z\",\"reason\":\"user_removed\"}}",
+    "deviceRevokeEventSignature": "m4dpX0pcZG6yVuMXQOkNNMIjs7kt7ft_dEEVDtqjQC60Okuvtb8zTEM6fCvVU03UJ-kgTftFG6HOiV-c2gb4cw",
+    "deviceRevokeEventEnvelopeJson": "{\"v\":1,\"kind\":\"device-lifecycle-signature\",\"algorithm\":\"ECDSA-P256-SHA256\",\"signer\":{\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_alice_phone\",\"signing_public_key\":\"BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM\"},\"payload\":{\"v\":1,\"kind\":\"device-revoke\",\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_bob_laptop\",\"revoked_at\":\"2026-05-22T00:05:00.000Z\",\"reason\":\"user_removed\"},\"signature\":\"m4dpX0pcZG6yVuMXQOkNNMIjs7kt7ft_dEEVDtqjQC60Okuvtb8zTEM6fCvVU03UJ-kgTftFG6HOiV-c2gb4cw\"}"
+  },
+  "deviceLifecycleContactWarning": {
+    "version": 1,
+    "activationEventHash": "0f85c48171134c860a377d696eac38a085c82de38621fb3b4104c188a5dc6d53",
+    "revocationEventHash": "91a2ffbb69ded01e2765117c146d0ab288650cf070782540fcb6cc5bb0f5a346",
+    "activationWarning": {
+      "status": "visible_warning",
+      "warning": "new_device_linked",
+      "severity": "notice",
+      "account_id": "acct_alice_vector",
+      "device_id": "dev_bob_laptop",
+      "trust_action": "require_new_device_verification",
+      "send_action": "block_new_device_until_verified",
+      "requires_contact_notice": true,
+      "requires_contact_reverification": false,
+      "requires_key_rotation_fanout": true,
+      "accepted_lifecycle_mutation": true,
+      "may_silently_update_trust": false
+    },
+    "revocationWarning": {
+      "status": "visible_warning",
+      "warning": "device_revoked",
+      "severity": "warning",
+      "account_id": "acct_alice_vector",
+      "device_id": "dev_bob_laptop",
+      "revoke_reason": "user_removed",
+      "trust_action": "remove_device_trust",
+      "send_action": "block_revoked_device",
+      "requires_contact_notice": true,
+      "requires_contact_reverification": false,
+      "requires_key_rotation_fanout": true,
+      "accepted_lifecycle_mutation": true,
+      "may_silently_update_trust": false
+    },
+    "lostDeviceWarning": {
+      "status": "visible_warning",
+      "warning": "device_lost",
+      "severity": "critical",
+      "account_id": "acct_alice_vector",
+      "device_id": "dev_bob_laptop",
+      "revoke_reason": "lost",
+      "trust_action": "remove_device_trust",
+      "send_action": "block_revoked_device",
+      "requires_contact_notice": true,
+      "requires_contact_reverification": false,
+      "requires_key_rotation_fanout": true,
+      "accepted_lifecycle_mutation": true,
+      "may_silently_update_trust": false
+    },
+    "accountResetWarning": {
+      "status": "visible_warning",
+      "warning": "account_reset",
+      "severity": "critical",
+      "account_id": "acct_alice_vector",
+      "trust_action": "force_account_reverification",
+      "send_action": "block_account_until_reverified",
+      "requires_contact_notice": true,
+      "requires_contact_reverification": true,
+      "requires_key_rotation_fanout": true,
+      "accepted_lifecycle_mutation": true,
+      "may_silently_update_trust": false
+    },
+    "accountResetRequiredWarning": {
+      "status": "visible_warning",
+      "warning": "account_reset_required",
+      "severity": "critical",
+      "account_id": "acct_alice_vector",
+      "device_id": "dev_bob_laptop",
+      "trust_action": "force_account_reverification",
+      "send_action": "block_account_until_reverified",
+      "requires_contact_notice": true,
+      "requires_contact_reverification": true,
+      "requires_key_rotation_fanout": false,
+      "accepted_lifecycle_mutation": false,
+      "may_silently_update_trust": false
+    },
+    "activationSuccessResponse": {
+      "ok": true,
+      "status": "device_activated",
+      "event_hash": "0f85c48171134c860a377d696eac38a085c82de38621fb3b4104c188a5dc6d53",
+      "target_device_id": "dev_bob_laptop",
+      "key_rotation": {
+        "required": true,
+        "reason": "device_linked",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop"
+      },
+      "contact_warning": {
+        "status": "visible_warning",
+        "warning": "new_device_linked",
+        "severity": "notice",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop",
+        "trust_action": "require_new_device_verification",
+        "send_action": "block_new_device_until_verified",
+        "requires_contact_notice": true,
+        "requires_contact_reverification": false,
+        "requires_key_rotation_fanout": true,
+        "accepted_lifecycle_mutation": true,
+        "may_silently_update_trust": false
+      }
+    },
+    "revocationSuccessResponse": {
+      "ok": true,
+      "status": "device_revoked",
+      "event_hash": "91a2ffbb69ded01e2765117c146d0ab288650cf070782540fcb6cc5bb0f5a346",
+      "target_device_id": "dev_bob_laptop",
+      "key_rotation": {
+        "required": true,
+        "reason": "device_revoked",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop"
+      },
+      "contact_warning": {
+        "status": "visible_warning",
+        "warning": "device_revoked",
+        "severity": "warning",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop",
+        "revoke_reason": "user_removed",
+        "trust_action": "remove_device_trust",
+        "send_action": "block_revoked_device",
+        "requires_contact_notice": true,
+        "requires_contact_reverification": false,
+        "requires_key_rotation_fanout": true,
+        "accepted_lifecycle_mutation": true,
+        "may_silently_update_trust": false
+      }
+    },
+    "replaySuccessResponse": {
+      "ok": true,
+      "status": "replay",
+      "event_hash": "0f85c48171134c860a377d696eac38a085c82de38621fb3b4104c188a5dc6d53",
+      "target_device_id": "dev_bob_laptop",
+      "key_rotation": {
+        "required": false
+      }
+    },
+    "activationMissingWarningResponse": {
+      "ok": true,
+      "status": "device_activated",
+      "event_hash": "0f85c48171134c860a377d696eac38a085c82de38621fb3b4104c188a5dc6d53",
+      "target_device_id": "dev_bob_laptop",
+      "key_rotation": {
+        "required": true,
+        "reason": "device_linked",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop"
+      }
+    },
+    "activationMismatchedWarningResponse": {
+      "ok": true,
+      "status": "device_activated",
+      "event_hash": "0f85c48171134c860a377d696eac38a085c82de38621fb3b4104c188a5dc6d53",
+      "target_device_id": "dev_bob_laptop",
+      "key_rotation": {
+        "required": true,
+        "reason": "device_linked",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop"
+      },
+      "contact_warning": {
+        "status": "visible_warning",
+        "warning": "device_revoked",
+        "severity": "warning",
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_bob_laptop",
+        "revoke_reason": "user_removed",
+        "trust_action": "remove_device_trust",
+        "send_action": "block_revoked_device",
+        "requires_contact_notice": true,
+        "requires_contact_reverification": false,
+        "requires_key_rotation_fanout": true,
+        "accepted_lifecycle_mutation": true,
+        "may_silently_update_trust": false
+      }
+    },
+    "activationUiModel": {
+      "surface": "banner",
+      "severity": "notice",
+      "action": "verify_new_device",
+      "trust_action": "require_new_device_verification",
+      "send_action": "block_new_device_until_verified",
+      "blocks_new_device": true,
+      "blocks_revoked_device": false,
+      "blocks_account": false,
+      "requires_contact_reverification": false,
+      "requires_key_rotation_fanout": true,
+      "may_silently_update_trust": false
+    },
+    "revocationUiModel": {
+      "surface": "banner",
+      "severity": "warning",
+      "action": "stop_using_revoked_device",
+      "trust_action": "remove_device_trust",
+      "send_action": "block_revoked_device",
+      "blocks_new_device": false,
+      "blocks_revoked_device": true,
+      "blocks_account": false,
+      "requires_contact_reverification": false,
+      "requires_key_rotation_fanout": true,
+      "may_silently_update_trust": false
+    },
+    "lostDeviceUiModel": {
+      "surface": "banner",
+      "severity": "critical",
+      "action": "review_lost_device",
+      "trust_action": "remove_device_trust",
+      "send_action": "block_revoked_device",
+      "blocks_new_device": false,
+      "blocks_revoked_device": true,
+      "blocks_account": false,
+      "requires_contact_reverification": false,
+      "requires_key_rotation_fanout": true,
+      "may_silently_update_trust": false
+    },
+    "accountResetUiModel": {
+      "surface": "banner",
+      "severity": "critical",
+      "action": "reverify_account",
+      "trust_action": "force_account_reverification",
+      "send_action": "block_account_until_reverified",
+      "blocks_new_device": false,
+      "blocks_revoked_device": false,
+      "blocks_account": true,
+      "requires_contact_reverification": true,
+      "requires_key_rotation_fanout": true,
+      "may_silently_update_trust": false
+    },
+    "accountResetRequiredUiModel": {
+      "surface": "banner",
+      "severity": "critical",
+      "action": "reverify_account",
+      "trust_action": "force_account_reverification",
+      "send_action": "block_account_until_reverified",
+      "blocks_new_device": false,
+      "blocks_revoked_device": false,
+      "blocks_account": true,
+      "requires_contact_reverification": true,
+      "requires_key_rotation_fanout": false,
+      "may_silently_update_trust": false
+    }
+  },
+  "deviceLifecycleTokenDelivery": {
+    "version": 1,
+    "encryption": "ECDH-P256-AES-GCM-SHA256",
+    "hkdf": "HKDF-SHA-256",
+    "context": {
+      "action": "linked-device-token-issue",
+      "account_id": "acct_alice_vector",
+      "requester_device_id": "dev_alice_phone",
+      "target_device_id": "dev_bob_laptop",
+      "target_device_public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+      "challenge": {
+        "id": "challenge_linked_001",
+        "nonce": "challenge_nonce_002"
+      }
+    },
+    "aad": "{\"v\":1,\"kind\":\"device-lifecycle-token-delivery-aad\",\"encryption\":\"ECDH-P256-AES-GCM-SHA256\",\"action\":\"linked-device-token-issue\",\"account_id\":\"acct_alice_vector\",\"requester_device_id\":\"dev_alice_phone\",\"target_device_id\":\"dev_bob_laptop\",\"target_device_public_key\":\"BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4\",\"challenge\":{\"id\":\"challenge_linked_001\",\"nonce\":\"challenge_nonce_002\"}}",
+    "plaintext": {
+      "v": 1,
+      "kind": "device-lifecycle-app-token",
+      "token": "token_vector_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "account_id": "acct_alice_vector",
+      "device_id": "dev_bob_laptop",
+      "issued_at": "2026-05-22T00:02:00.000Z",
+      "expires_at": "2026-05-29T00:02:00.000Z"
+    },
+    "plaintextJson": "{\"v\":1,\"kind\":\"device-lifecycle-app-token\",\"token\":\"token_vector_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\",\"account_id\":\"acct_alice_vector\",\"device_id\":\"dev_bob_laptop\",\"issued_at\":\"2026-05-22T00:02:00.000Z\",\"expires_at\":\"2026-05-29T00:02:00.000Z\"}",
+    "serverEphemeralPublicKey": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+    "targetDevicePublicKey": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+    "iv": "ABEiM0RVZneImaq7",
+    "ciphertext": "K0AUFqMBZvooOCpmEhoEmvK4RcEpw1Qyx_AaiTtL4owK2G6wMxsEmkvR8BG0aEkfSUhTlJYNWiVdx0hKjLf2mr9rRhFdjloNUlf0X6931G2tlqr1cUqs9bQcd-LoVEkMPt7TibvNu6jKsPJKtHerDSwbzTOWAjWUm7Yhy88TXf5pSSp15yid0p0xJAdVd_bAYI7ULsvwhR00R6LQopoFaZb8R5Wo3_C33h4w2ssU56zLTETH8wNP9-0WEdZGtz9abe8JvbqPqAR8wblsnnaSRVwnVGh6mT2Xl9DVkfFdT20pOGpodiu5xUrBzqC0zTSX0W03SMlkjLt3Rw3Q8YTFtER74Yc",
+    "envelope": {
+      "v": 1,
+      "kind": "device-lifecycle-token-delivery",
+      "encryption": "ECDH-P256-AES-GCM-SHA256",
+      "action": "linked-device-token-issue",
+      "account_id": "acct_alice_vector",
+      "requester_device_id": "dev_alice_phone",
+      "target_device_id": "dev_bob_laptop",
+      "target_device_public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+      "challenge": {
+        "id": "challenge_linked_001",
+        "nonce": "challenge_nonce_002"
+      },
+      "ephemeral_public_key": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+      "iv": "ABEiM0RVZneImaq7",
+      "ciphertext": "K0AUFqMBZvooOCpmEhoEmvK4RcEpw1Qyx_AaiTtL4owK2G6wMxsEmkvR8BG0aEkfSUhTlJYNWiVdx0hKjLf2mr9rRhFdjloNUlf0X6931G2tlqr1cUqs9bQcd-LoVEkMPt7TibvNu6jKsPJKtHerDSwbzTOWAjWUm7Yhy88TXf5pSSp15yid0p0xJAdVd_bAYI7ULsvwhR00R6LQopoFaZb8R5Wo3_C33h4w2ssU56zLTETH8wNP9-0WEdZGtz9abe8JvbqPqAR8wblsnnaSRVwnVGh6mT2Xl9DVkfFdT20pOGpodiu5xUrBzqC0zTSX0W03SMlkjLt3Rw3Q8YTFtER74Yc"
+    },
+    "envelopeJson": "{\"v\":1,\"kind\":\"device-lifecycle-token-delivery\",\"encryption\":\"ECDH-P256-AES-GCM-SHA256\",\"action\":\"linked-device-token-issue\",\"account_id\":\"acct_alice_vector\",\"requester_device_id\":\"dev_alice_phone\",\"target_device_id\":\"dev_bob_laptop\",\"target_device_public_key\":\"BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4\",\"challenge\":{\"id\":\"challenge_linked_001\",\"nonce\":\"challenge_nonce_002\"},\"ephemeral_public_key\":\"BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I\",\"iv\":\"ABEiM0RVZneImaq7\",\"ciphertext\":\"K0AUFqMBZvooOCpmEhoEmvK4RcEpw1Qyx_AaiTtL4owK2G6wMxsEmkvR8BG0aEkfSUhTlJYNWiVdx0hKjLf2mr9rRhFdjloNUlf0X6931G2tlqr1cUqs9bQcd-LoVEkMPt7TibvNu6jKsPJKtHerDSwbzTOWAjWUm7Yhy88TXf5pSSp15yid0p0xJAdVd_bAYI7ULsvwhR00R6LQopoFaZb8R5Wo3_C33h4w2ssU56zLTETH8wNP9-0WEdZGtz9abe8JvbqPqAR8wblsnnaSRVwnVGh6mT2Xl9DVkfFdT20pOGpodiu5xUrBzqC0zTSX0W03SMlkjLt3Rw3Q8YTFtER74Yc\"}"
+  },
+  "senderKeyWrap": {
+    "senderKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "senderKeyEpoch": 7,
+    "iv": "EBESExQVFhcYGRob",
+    "wrappedKey": "TxYRt2LIXbC_BeoQJPXqDH2yFiFXKBlmSuhjF8exB8aPF31pBqCDR3uqXVFifisK"
+  },
+  "message": {
+    "senderKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "iv": "ICEiIyQlJicoKSor",
+    "plaintext": "{\"body\":\"hello phantom\",\"attachment\":{\"id\":\"att_vector_001\",\"iv\":\"AQIDBAUGBwgJCgsM\",\"meta\":{\"kind\":\"file\",\"name\":\"note.txt\",\"mime\":\"text/plain\",\"size\":12}}}",
+    "ciphertext": "qRjEHwjhODQ4FCeirXfUibgogujo7UHCTpcYZijpNmQQ4JEmtF4Xs3DfVLA5fWuXlE-P-vVOclH-U10xbtt8_-IEjFrf06fX3i2rUNwXegam2hEolZbjaq5t-FE4d_eyZnYUdK4t8pbrsIZpwpuoMUqz4S3lu4F5KIYlI9fq60VZxke8T4t7xUr_zgtnUT6K9blCT7a64LsCdcBSpKmvHLuyYEokGKoIibAqyQ"
+  },
+  "messagePlaintextV1": {
+    "version": 1,
+    "kind": "message",
+    "text": {
+      "body": "hello phantom",
+      "serialized": "{\"v\":1,\"kind\":\"message\",\"body\":\"hello phantom\"}"
+    },
+    "attachment": {
+      "body": "hello phantom",
+      "id": "att_vector_001",
+      "iv": "AQIDBAUGBwgJCgsM",
+      "meta": {
+        "kind": "file",
+        "name": "note.txt",
+        "mime": "text/plain",
+        "size": 12
+      },
+      "serialized": "{\"v\":1,\"kind\":\"message\",\"body\":\"hello phantom\",\"attachment\":{\"id\":\"att_vector_001\",\"iv\":\"AQIDBAUGBwgJCgsM\",\"meta\":{\"kind\":\"file\",\"name\":\"note.txt\",\"mime\":\"text/plain\",\"size\":12}}}"
+    },
+    "legacyJsonSerialized": "{\"body\":\"hello phantom\",\"attachment\":{\"id\":\"att_vector_001\",\"iv\":\"AQIDBAUGBwgJCgsM\",\"meta\":{\"kind\":\"file\",\"name\":\"note.txt\",\"mime\":\"text/plain\",\"size\":12}}}",
+    "legacyRawSerialized": "legacy raw hello"
+  },
+  "messageCiphertextAadV1": {
+    "sessionId": "sess_vector_001",
+    "messageId": "msg_vector_001",
+    "senderUserId": 1,
+    "aad": "{\"v\":1,\"kind\":\"message-aad\",\"session_id\":\"sess_vector_001\",\"message_id\":\"msg_vector_001\",\"sender_user_id\":1,\"plaintext_v\":1}",
+    "senderKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "iv": "MDEyMzQ1Njc4OTo7",
+    "plaintext": "{\"v\":1,\"kind\":\"message\",\"body\":\"hello phantom\",\"attachment\":{\"id\":\"att_vector_001\",\"iv\":\"AQIDBAUGBwgJCgsM\",\"meta\":{\"kind\":\"file\",\"name\":\"note.txt\",\"mime\":\"text/plain\",\"size\":12}}}",
+    "ciphertext": "yBdH4tNeZiFBWuCIMKMcBflUPDakW2YpBdw-KJGRRBwrBWAIQ-Drz89KZiYX5P8PzzgpKEjZqELDNENuO2o4kHJcnO7g3WhJlXjtORQwTPAN-xwh6rMw5SenavsnEl69jPUhfho7YH4TizdyaZKdcB1eNXs7Lw2MEGqe0DY_Es7fcLN0ziYENZbQJA2S8qFDLjrBeBo3oLXNomRyk5HDNGyjKTbZbYgH1iFtV9K8NeW8l4W-0W_FucQwox8xp7BdwsAL"
+  },
+  "messageCiphertextAadWithEpochV1": {
+    "sessionId": "sess_vector_001",
+    "messageId": "msg_vector_001",
+    "senderUserId": 1,
+    "senderKeyEpoch": 7,
+    "aad": "{\"v\":1,\"kind\":\"message-aad\",\"session_id\":\"sess_vector_001\",\"message_id\":\"msg_vector_001\",\"sender_user_id\":1,\"plaintext_v\":1,\"sender_key_epoch\":7}",
+    "senderKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "iv": "MDEyMzQ1Njc4OTo7",
+    "plaintext": "{\"v\":1,\"kind\":\"message\",\"body\":\"hello phantom\",\"attachment\":{\"id\":\"att_vector_001\",\"iv\":\"AQIDBAUGBwgJCgsM\",\"meta\":{\"kind\":\"file\",\"name\":\"note.txt\",\"mime\":\"text/plain\",\"size\":12}}}",
+    "ciphertext": "yBdH4tNeZiFBWuCIMKMcBflUPDakW2YpBdw-KJGRRBwrBWAIQ-Drz89KZiYX5P8PzzgpKEjZqELDNENuO2o4kHJcnO7g3WhJlXjtORQwTPAN-xwh6rMw5SenavsnEl69jPUhfho7YH4TizdyaZKdcB1eNXs7Lw2MEGqe0DY_Es7fcLN0ziYENZbQJA2S8qFDLjrBeBo3oLXNomRyk5HDNGyjKTbZbYgH1iFtV9K8NeW8l4WEkPQR89NFCAmZafwUM09P"
+  },
+  "attachment": {
+    "plaintextHex": "766f6963652d6279746573",
+    "paddedHex": "0000000b766f6963652d627974657300",
+    "paddedLength": 16,
+    "iv": "MDEyMzQ1Njc4OTo7",
+    "ciphertext": "szUxy58AI2BPHuyVZvxNaDpjV9qEF4mVv6ijuKgb8_4"
+  },
+  "attachmentCiphertextAadV1": {
+    "sessionId": "sess_vector_001",
+    "attachmentId": "att_vector_001",
+    "senderUserId": 1,
+    "aad": "{\"v\":1,\"kind\":\"attachment-aad\",\"session_id\":\"sess_vector_001\",\"attachment_id\":\"att_vector_001\",\"sender_user_id\":1,\"attachment_v\":1}",
+    "senderKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "iv": "MDEyMzQ1Njc4OTo7",
+    "paddedHex": "0000000b766f6963652d627974657300",
+    "ciphertext": "szUxy58AI2BPHuyVZvxNaA-DQEAzwaqvUBLlU7H3qKE"
+  },
+  "attachmentCiphertextAadWithEpochV1": {
+    "sessionId": "sess_vector_001",
+    "attachmentId": "att_vector_001",
+    "senderUserId": 1,
+    "senderKeyEpoch": 7,
+    "aad": "{\"v\":1,\"kind\":\"attachment-aad\",\"session_id\":\"sess_vector_001\",\"attachment_id\":\"att_vector_001\",\"sender_user_id\":1,\"attachment_v\":1,\"sender_key_epoch\":7}",
+    "senderKeyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "iv": "MDEyMzQ1Njc4OTo7",
+    "paddedHex": "0000000b766f6963652d627974657300",
+    "ciphertext": "szUxy58AI2BPHuyVZvxNaGFoSG8bJFvjD4FHBZJGSV8"
+  },
+  "callSas": {
+    "sessionId": "sess_vector_001",
+    "fingerprintA": "00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF",
+    "fingerprintB": "FFEEDDCCBBAA99887766554433221100FFEEDDCCBBAA99887766554433221100",
+    "sas": "395-4515",
+    "sdp": "v=0\r\na=fingerprint:sha-256 00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF\r\n"
+  },
+  "restEnvelopes": {
+    "okOnly": {
+      "ok": true
+    },
+    "sessionCreated": {
+      "ok": true,
+      "session": {
+        "id": "sess_vector_001",
+        "creator_id": 1,
+        "creator_tg_id": 123456789,
+        "invite_code": "invite_vector_001",
+        "participants": [
+          {
+            "user_id": 1,
+            "tg_id": 123456789,
+            "display_name": "Alice",
+            "joined_at": 1770000000,
+            "public_key": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I"
+          }
+        ],
+        "type": "chat",
+        "max_participants": 2,
+        "ttl_sec": 3600,
+        "created_at": 1770000000,
+        "expires_at": 1770003600,
+        "status": "active",
+        "security_mode": "verified_required"
+      }
+    },
+    "sessionsList": {
+      "ok": true,
+      "sessions": [
+        {
+          "id": "sess_vector_001",
+          "creator_id": 1,
+          "creator_tg_id": 123456789,
+          "invite_code": "invite_vector_001",
+          "participants": [
+            {
+              "user_id": 1,
+              "tg_id": 123456789,
+              "display_name": "Alice",
+              "joined_at": 1770000000
+            },
+            {
+              "user_id": 2,
+              "tg_id": 987654321,
+              "display_name": "Bob",
+              "joined_at": 1770000060,
+              "public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4"
+            }
+          ],
+          "type": "chat",
+          "max_participants": 2,
+          "ttl_sec": 3600,
+          "created_at": 1770000000,
+          "expires_at": 1770003600,
+          "status": "active",
+          "security_mode": "verified_required"
+        }
+      ]
+    },
+    "sessionMessages": {
+      "ok": true,
+      "messages": [
+        {
+          "id": "msg_vector_001",
+          "session_id": "sess_vector_001",
+          "from_user_id": 1,
+          "from_display_name": "Alice",
+          "ciphertext": "qRjEHwjhODQ4FCeirXfUibgogujo7UHCTpcYZijpNmQQ4JEmtF4Xs3DfVLA5fWuXlE-P-vVOclH-U10xbtt8_-IEjFrf06fX3i2rUNwXegam2hEolZbjaq5t-FE4d_eyZnYUdK4t8pbrsIZpwpuoMUqz4S3lu4F5KIYlI9fq60VZxke8T4t7xUr_zgtnUT6K9blCT7a64LsCdcBSpKmvHLuyYEokGKoIibAqyQ",
+          "nonce": "ICEiIyQlJicoKSor",
+          "sender_key_epoch": 7,
+          "reply_to": "msg_vector_000",
+          "timestamp": 1770000000123
+        }
+      ]
+    },
+    "attachmentUploaded": {
+      "ok": true,
+      "id": "att_vector_001"
+    },
+    "attachmentDownloaded": {
+      "ok": true,
+      "attachment": {
+        "ciphertext": "szUxy58AI2BPHuyVZvxNaDpjV9qEF4mVv6ijuKgb8_4",
+        "iv": "MDEyMzQ1Njc4OTo7"
+      }
+    },
+    "keysListed": {
+      "ok": true,
+      "keys": {
+        "1": "wrapped-key-for-user-1",
+        "2": "wrapped-key-for-user-2"
+      }
+    },
+    "identityDeviceRegistered": {
+      "ok": true,
+      "device": {
+        "account_id": "acct_alice_vector",
+        "device_id": "dev_alice_phone",
+        "identity_public_key": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+        "device_public_key": "BGY8DDcNg6NtYBSUMC7vFxfLbY-wiTwOU5bfvhETtXiAJOFVWi4LyZtt0imT-AJihRh9uAYyEcBo0rpt9dHhWIQ",
+        "signing_public_key": "BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM",
+        "created_at": "2026-05-21T00:00:00.000Z",
+        "last_seen_at": "2026-05-21T00:00:00.000Z"
+      }
+    },
+    "identityDevicesList": {
+      "ok": true,
+      "devices": [
+        {
+          "account_id": "acct_alice_vector",
+          "device_id": "dev_alice_phone",
+          "identity_public_key": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I",
+          "device_public_key": "BGY8DDcNg6NtYBSUMC7vFxfLbY-wiTwOU5bfvhETtXiAJOFVWi4LyZtt0imT-AJihRh9uAYyEcBo0rpt9dHhWIQ",
+          "signing_public_key": "BCzgBBPq0Wy58DHJDa1TgWORg45s7yPA0o3OzOrLlT4Kqorl_Gugm5FRLO2TzIeIRvPRve1gjbwUO6Tf0c4M3UM",
+          "created_at": "2026-05-21T00:00:00.000Z",
+          "last_seen_at": "2026-05-21T00:00:00.000Z"
+        }
+      ]
+    },
+    "turnCredentials": {
+      "ok": true,
+      "iceServers": [
+        {
+          "urls": "stun:stun.l.google.com:19302"
+        },
+        {
+          "urls": [
+            "turn:turn.example.invalid:3478?transport=udp",
+            "turns:turn.example.invalid:5349?transport=tcp"
+          ],
+          "username": "1770000900:phantom:123456789",
+          "credential": "vector-hmac-sha1"
+        }
+      ],
+      "ttl": 900
+    }
+  },
+  "webSocketServerEnvelopes": {
+    "authOk": {
+      "type": "auth_ok",
+      "user": {
+        "id": 1,
+        "tg_id": 123456789,
+        "display_name": "Alice"
+      }
+    },
+    "pong": {
+      "type": "pong"
+    },
+    "sessionJoined": {
+      "type": "session_joined",
+      "session_id": "sess_vector_001",
+      "session": {
+        "id": "sess_vector_001",
+        "creator_id": 1,
+        "creator_tg_id": 123456789,
+        "invite_code": "invite_vector_001",
+        "participants": [
+          {
+            "user_id": 1,
+            "tg_id": 123456789,
+            "display_name": "Alice",
+            "joined_at": 1770000000,
+            "public_key": "BAchzjDVWHcGXmMKI_6KrW4vN1nHtlu9GIZUOsS9NkbrobS8wouQaD6ToEhQ6f2sUykvs3m4gAsujrZRUnjH_2I"
+          },
+          {
+            "user_id": 2,
+            "tg_id": 987654321,
+            "display_name": "Bob",
+            "joined_at": 1770000060,
+            "public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4"
+          }
+        ],
+        "type": "chat",
+        "max_participants": 2,
+        "ttl_sec": 3600,
+        "created_at": 1770000000,
+        "expires_at": 1770003600,
+        "status": "active",
+        "security_mode": "verified_required"
+      }
+    },
+    "message": {
+      "type": "message",
+      "session_id": "sess_vector_001",
+      "message": {
+        "id": "msg_vector_001",
+        "session_id": "sess_vector_001",
+        "from_user_id": 1,
+        "from_display_name": "Alice",
+        "ciphertext": "qRjEHwjhODQ4FCeirXfUibgogujo7UHCTpcYZijpNmQQ4JEmtF4Xs3DfVLA5fWuXlE-P-vVOclH-U10xbtt8_-IEjFrf06fX3i2rUNwXegam2hEolZbjaq5t-FE4d_eyZnYUdK4t8pbrsIZpwpuoMUqz4S3lu4F5KIYlI9fq60VZxke8T4t7xUr_zgtnUT6K9blCT7a64LsCdcBSpKmvHLuyYEokGKoIibAqyQ",
+        "nonce": "ICEiIyQlJicoKSor",
+        "sender_key_epoch": 7,
+        "timestamp": 1770000000123
+      }
+    },
+    "typing": {
+      "type": "typing",
+      "session_id": "sess_vector_001",
+      "user_id": 2,
+      "display_name": "Bob"
+    },
+    "presence": {
+      "type": "presence",
+      "session_id": "sess_vector_001",
+      "user_id": 2,
+      "display_name": "Bob",
+      "online": true
+    },
+    "participantJoined": {
+      "type": "participant_joined",
+      "session_id": "sess_vector_001",
+      "participant": {
+        "user_id": 2,
+        "tg_id": 987654321,
+        "display_name": "Bob",
+        "joined_at": 1770000060,
+        "public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4"
+      }
+    },
+    "participantLeft": {
+      "type": "participant_left",
+      "session_id": "sess_vector_001",
+      "user_id": 2
+    },
+    "sessionDestroyed": {
+      "type": "session_destroyed",
+      "session_id": "sess_vector_001",
+      "reason": "destroyed"
+    },
+    "keyExchanged": {
+      "type": "key_exchanged",
+      "session_id": "sess_vector_001",
+      "user_id": 2,
+      "display_name": "Bob",
+      "public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+      "identity_device": {
+        "account_id": "acct_bob_vector",
+        "device_id": "dev_bob_laptop",
+        "identity_public_key": "BLJRDZnC0WKm58avMLqjGcU-AWuaPMTdXt7iG68KdUg5DquGIcQN_MyAIaDE2mcbUygOyXdiO2X7MwIWxG4XVA4",
+        "device_public_key": "BGI0PQ_vrvBpjCBPc0-fGUxisjErD_qOWUb4SVrnt-3oBeatpQXpp1YIbs6yBRC29gY1LY5GpAEmoKHsouM6YwM",
+        "signing_public_key": "BI3xqFTpOaXdxu0ywvSaa5zL6bZS1aF_e9O6uw_Ri8uYCepmz7eNo3uHjR6I5ITwBHuQqLS0guDga6krLKXcW40",
+        "created_at": "2026-05-22T00:00:00.000Z",
+        "last_seen_at": "2026-05-22T00:00:00.000Z"
+      }
+    },
+    "senderKey": {
+      "type": "sender_key",
+      "session_id": "sess_vector_001",
+      "from_user_id": 1,
+      "wrapped_key": "TxYRt2LIXbC_BeoQJPXqDH2yFiFXKBlmSuhjF8exB8aPF31pBqCDR3uqXVFifisK",
+      "iv": "EBESExQVFhcYGRob",
+      "sender_key_epoch": 7
+    },
+    "voiceJoined": {
+      "type": "voice_joined",
+      "session_id": "sess_vector_001",
+      "user_id": 1,
+      "peers": [
+        {
+          "user_id": 2,
+          "display_name": "Bob",
+          "muted": false,
+          "video_enabled": true
+        }
+      ]
+    },
+    "voicePeerJoined": {
+      "type": "voice_peer_joined",
+      "session_id": "sess_vector_001",
+      "user_id": 2,
+      "display_name": "Bob"
+    },
+    "voicePeerLeft": {
+      "type": "voice_peer_left",
+      "session_id": "sess_vector_001",
+      "user_id": 2
+    },
+    "speakingState": {
+      "type": "speaking_state",
+      "session_id": "sess_vector_001",
+      "user_id": 2,
+      "speaking": true
+    },
+    "rtcOffer": {
+      "type": "rtc_offer",
+      "session_id": "sess_vector_001",
+      "from_user_id": 1,
+      "sdp": "v=0\r\na=fingerprint:sha-256 00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF\r\n"
+    },
+    "rtcAnswer": {
+      "type": "rtc_answer",
+      "session_id": "sess_vector_001",
+      "from_user_id": 2,
+      "sdp": "v=0\r\na=fingerprint:sha-256 FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00:FF:EE:DD:CC:BB:AA:99:88:77:66:55:44:33:22:11:00\r\n"
+    },
+    "rtcIce": {
+      "type": "rtc_ice",
+      "session_id": "sess_vector_001",
+      "from_user_id": 1,
+      "candidate": {
+        "candidate": "candidate:1 1 udp 2122260223 203.0.113.10 54400 typ srflx raddr 10.0.0.2 rport 54400",
+        "sdpMid": "0",
+        "sdpMLineIndex": 0,
+        "usernameFragment": "ufrag1"
+      }
+    },
+    "rtcMediaState": {
+      "type": "rtc_media_state",
+      "session_id": "sess_vector_001",
+      "user_id": 1,
+      "audio": true,
+      "video": false
+    }
+  }
+}

@@ -1,0 +1,43 @@
+export const NATIVE_REGISTRATION_REQUEST_RESPONSE_CONTRACT = Object.freeze({
+  v: 1,
+  kind: "phantom-native-registration-request-response-contract",
+  phase: "native_phase_a_protocol_compatible_app_shells",
+  status: "disabled_request_response_contract",
+  fixtureRef: "tests/fixtures/native-registration-request-response-contract.v1.json",
+  currentRuntimeState: "unmounted_disabled",
+  futureEndpoint: "POST /api/native/identity-devices/register",
+  currentBridgeEndpoint: "POST /api/me/identity-devices",
+  targetNativeAuth: "Phantom-App-Device-V1 app-owned auth context",
+  requestPolicy: "public_registration_intent_plus_hash_only_auth_context",
+  responsePolicy: "success_without_tokens_and_typed_errors",
+  retryPolicy: "retry_after_metadata_only",
+  diagnosticsPolicy: "redacted_metadata_only",
+  protocolRefs: Object.freeze([
+    "docs/PROTOCOL.md",
+    "docs/SECURITY_MODEL.md",
+    "docs/LIFECYCLE_API_AUTH_AND_RATE_LIMIT.md",
+    "docs/NATIVE_PHASE_A_READINESS.md",
+    "native/shared/app-shell/nativeRegistrationIntentSurface.mjs",
+    "native/shared/app-shell/nativeRegistrationAuthContextSurface.mjs",
+    "native/shared/app-shell/nativeRegistrationTransportAdapter.mjs",
+    "src/services/identityDeviceValidation.ts",
+    "src/services/appAccountService.ts",
+    "src/services/deviceLifecycleAppTokenResolver.ts",
+    "tests/fixtures/protocol-vectors.v1.json",
+  ]),
+  runtimeNetworkAccess: "forbidden",
+  serverRegistrationMutation: "forbidden",
+  telegramAuthDependency: "forbidden",
+  tokenIssuance: "disabled",
+  plaintextTokenReturn: "forbidden",
+  plaintextTokenStorage: "forbidden",
+  privateMaterialAccess: "forbidden",
+  privateKeyExport: "forbidden",
+  rawIdentifierDiagnostics: "forbidden",
+  persistentRegistrationLogs: "forbidden",
+  productionMutation: "forbidden",
+});
+
+export function loadNativeRegistrationRequestResponseContract() {
+  return NATIVE_REGISTRATION_REQUEST_RESPONSE_CONTRACT;
+}

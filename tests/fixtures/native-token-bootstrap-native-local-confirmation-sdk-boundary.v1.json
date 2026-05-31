@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-sdk-boundary-fixtures",
+  "required_native_local_confirmation_reducer_status": "native_local_confirmation_reducer_harness_ready",
+  "required_platform_screen_statuses": {
+    "android": "android_local_confirmation_screen_prototype_ready",
+    "ios": "ios_local_confirmation_screen_prototype_ready",
+    "desktop": "desktop_local_confirmation_screen_prototype_ready"
+  },
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_sdk_actions": [
+    "load_challenge_readonly",
+    "start_platform_local_auth",
+    "reduce_screen_event",
+    "reduce_sdk_event",
+    "build_signed_envelope_local_only",
+    "prepare_encrypted_delivery_preview",
+    "rollback_to_disabled"
+  ],
+  "forbidden_sdk_actions": [
+    "issue_challenge",
+    "submit_signed_envelope",
+    "issue_lifecycle_token",
+    "rotate_lifecycle_token",
+    "persist_lifecycle_token",
+    "network_request"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_sdk_boundary",
+    "shared native token-bootstrap local-confirmation SDK boundary",
+    "Android/iOS/desktop local-confirmation screen prototypes",
+    "typed reducer API",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_sdk_boundary",
+    "npm run check:token-bootstrap-native-local-confirmation-sdk-boundary",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_SDK_BOUNDARY=0",
+    "shared native token-bootstrap local-confirmation SDK boundary",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-android-platform-screen",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "desktop-screen-not-ready",
+      "expected_issue_statuses": [
+        "platform_screen_not_ready"
+      ]
+    },
+    {
+      "name": "forbidden-submit-api-action",
+      "expected_issue_statuses": [
+        "forbidden_sdk_api_action_present"
+      ]
+    },
+    {
+      "name": "reducer-harness-mismatch",
+      "expected_issue_statuses": [
+        "reducer_harness_mismatch"
+      ]
+    },
+    {
+      "name": "missing-sdk-action",
+      "expected_issue_statuses": [
+        "sdk_api_action_missing"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

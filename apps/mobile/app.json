@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Phantom",
+    "slug": "phantom-secure-messenger",
+    "scheme": "phantom",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "space.aeternia.phantom",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "space.aeternia.phantom",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#000000"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Phantom uses the camera to scan verification codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Phantom needs your photos to send encrypted images."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Phantom needs the microphone for encrypted voice messages."
+        }
+      ],
+      "@config-plugins/react-native-webrtc",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#000000",
+          "image": "./assets/icon.png",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#FF6B00"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "60829a71-df42-44e4-a1fa-04db23dd2990"
+      }
+    },
+    "owner": "karras"
+  }
+}

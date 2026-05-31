@@ -1,0 +1,48 @@
+# ── Dependencies & build output ──────────────────────────────
+node_modules/
+dist/
+static/
+apps/mobile/.expo/
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/web-build/
+*.tsbuildinfo
+
+# ── Secrets & environment ────────────────────────────────────
+.env
+.env.*
+.envrc
+!.env.example
+docker-compose.yml
+docker-compose.override.yml
+
+# Firebase / FCM (per-developer; bring your own — see README)
+**/google-services.json
+**/GoogleService-Info.plist
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+
+# Signing material & keys
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# ── Local agent / tooling state ──────────────────────────────
+.claude/
+.codex-tmp/
+.tmp/
+
+# ── Internal development journals (not part of the product) ──
+docs/WORK_LOG_*.md
+
+# ── Runtime data & logs ──────────────────────────────────────
+uploads/
+backups/
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.sql

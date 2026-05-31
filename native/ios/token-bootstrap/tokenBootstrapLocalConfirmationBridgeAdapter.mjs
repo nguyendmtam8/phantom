@@ -1,0 +1,92 @@
+import {
+  TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_RUNTIME_PACKAGE,
+} from "../../shared/token-bootstrap/tokenBootstrapLocalConfirmationRuntimePackage.mjs";
+import {
+  TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_UI_MODULE,
+} from "./tokenBootstrapLocalConfirmationUiModule.mjs";
+
+export const TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_ADAPTER = {
+  v: 1,
+  kind: "device-lifecycle-token-bootstrap-native-local-confirmation-bridge-adapter",
+  platform: "ios",
+  adapterName: "phantom-ios-token-bootstrap-local-confirmation-bridge-adapter",
+  adapterMarker: "native_local_confirmation_bridge_adapter",
+  currentServerState: "challenge_submit_public/disabled",
+  publicTokenIssuance: "disabled",
+  networkAccess: "forbidden",
+  productionMutation: "forbidden",
+  persistentStorageWrites: "forbidden",
+  bridgeTransport: "local_in_process_native_bridge",
+  runtimePackage: TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_RUNTIME_PACKAGE,
+  platformUiModule: TOKEN_BOOTSTRAP_IOS_LOCAL_CONFIRMATION_UI_MODULE,
+  surfaces: [
+    "runtime_package_import",
+    "platform_ui_module_binding",
+    "readonly_challenge_loader_bridge",
+    "platform_local_auth_bridge",
+    "screen_event_bridge",
+    "sdk_event_bridge",
+    "local_only_signed_envelope_preview_bridge",
+    "encrypted_delivery_preview_bridge",
+    "rollback_bridge",
+  ],
+  bridgeCallbacks: [
+    "load_challenge_readonly_bridge",
+    "start_platform_local_auth_bridge",
+    "reduce_screen_event_bridge",
+    "reduce_sdk_event_bridge",
+    "build_signed_envelope_local_only_bridge",
+    "prepare_encrypted_delivery_preview_bridge",
+    "rollback_to_disabled_bridge",
+  ],
+  forbiddenBridgeCallbacks: [
+    "issue_challenge_bridge",
+    "submit_signed_envelope_bridge",
+    "issue_lifecycle_token_bridge",
+    "rotate_lifecycle_token_bridge",
+    "persist_lifecycle_token_bridge",
+    "network_request_bridge",
+    "background_signing_bridge",
+    "auto_approve_bridge",
+  ],
+  sourceFiles: [
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationRuntimePackage.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+  ],
+  bindings: {
+    runtimePackageImport: "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationRuntimePackage.mjs",
+    platformUiModuleImport: "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationUiModule.mjs",
+    nativeBridgeApiRef: "NativeLocalConfirmationBridgeAdapter.swift",
+    localAuthBridgeRef: "LAContext local-only callback bridge",
+    localSignerBridgeRef: "Secure Enclave local signing callback bridge",
+    uiEventBridgeRef: "TokenBootstrapLocalConfirmationModule.swift screen event bridge",
+    telemetryPolicyRef: "redacted-local-confirmation-telemetry",
+    rollbackBridgeRef: "TokenBootstrapRollbackController",
+  },
+  guards: {
+    runtimePackageRequired: true,
+    platformUiModuleRequired: true,
+    bridgeCallbacksLocalOnly: true,
+    challengeReadonly: true,
+    localConfirmationBeforeSigning: true,
+    explicitUserApprovalRequired: true,
+    noSubmitAction: true,
+    noNetworkRequests: true,
+    noProductionMutation: true,
+    noPersistentStorageWrites: true,
+    noTokenIssuance: true,
+    noBackgroundSigning: true,
+    noPlaintextRequesterToken: true,
+    rollbackAlwaysAvailable: true,
+    telemetryRedacted: true,
+  },
+};
+
+export function loadTokenBootstrapNativeLocalConfirmationBridgeAdapter() {
+  return TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_ADAPTER;
+}

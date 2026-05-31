@@ -1,0 +1,16 @@
+import {
+  createContactWarningNativeDiagnosticSinkPlatformAdapterPayloadReplayIdempotencyHarness,
+} from "../../shared/contact-warning/contactWarningNativeDiagnosticSinkPlatformAdapterPayloadReplayIdempotencyHarness.mjs";
+import {
+  CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_FIXTURES,
+} from "./contactWarningNativeDiagnosticSinkPlatformAdapterPayloadFixtures.mjs";
+
+export const CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_REPLAY_IDEMPOTENCY_HARNESS =
+  createContactWarningNativeDiagnosticSinkPlatformAdapterPayloadReplayIdempotencyHarness(
+    "android",
+    CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_FIXTURES,
+  );
+
+export function runContactWarningNativeDiagnosticSinkPlatformAdapterPayloadReplayIdempotencyHarness() {
+  return CONTACT_WARNING_NATIVE_DIAGNOSTIC_SINK_PLATFORM_ADAPTER_PAYLOAD_REPLAY_IDEMPOTENCY_HARNESS;
+}

@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-protocol-package-fixtures",
+  "required_cross_platform_gate_status": "ready",
+  "required_native_ux_harness_status": "native_ux_harness_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_sections": [
+    "signed_lifecycle_events",
+    "token_bootstrap_contract",
+    "token_delivery_aad",
+    "secure_storage_contract",
+    "local_auth_context",
+    "native_ux_harness",
+    "runtime_mount_state"
+  ],
+  "required_protocol_vector_refs": [
+    "tests/fixtures/protocol-vectors.v1.json",
+    "tests/fixtures/native-token-bootstrap-client-contract.v1.json",
+    "tests/fixtures/native-token-bootstrap-cross-platform-gate.v1.json",
+    "tests/fixtures/native-token-bootstrap-native-ux-harness.v1.json",
+    "tests/fixtures/native-token-bootstrap-production-issuance-smoke-plan.v1.json"
+  ],
+  "required_source_module_refs": [
+    "src/services/deviceLifecycleTokenBootstrapNativeClientContract.ts",
+    "src/services/deviceLifecycleTokenBootstrapCrossPlatformGate.ts",
+    "src/services/deviceLifecycleTokenBootstrapNativeUxHarness.ts",
+    "src/services/deviceLifecycleTokenBootstrapApiContract.ts",
+    "src/services/deviceLifecycleTokenDeliveryEnvelope.ts",
+    "mini-app/src/deviceLifecycle.ts"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_protocol_package",
+    "shared native token-bootstrap protocol package",
+    "single importable native protocol package",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_protocol_package",
+    "npm run check:token-bootstrap-native-protocol-package",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_PROTOCOL_PACKAGE=0",
+    "shared native token-bootstrap protocol package",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-ios-platform",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "public-issuance-enabled",
+      "expected_issue_statuses": [
+        "public_issuance_enabled"
+      ]
+    },
+    {
+      "name": "missing-protocol-vector",
+      "expected_issue_statuses": [
+        "protocol_vector_missing"
+      ]
+    },
+    {
+      "name": "dependency-harness-not-ready",
+      "expected_issue_statuses": [
+        "native_ux_harness_not_ready"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

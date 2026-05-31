@@ -1,0 +1,478 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-client-contract-fixtures",
+  "ready_contracts": {
+    "android": {
+      "v": 1,
+      "platform": "android",
+      "secure_storage": {
+        "lifecycle_auth_token": {
+          "secret": "lifecycle_auth_token",
+          "backend": "android-keystore",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "signing_private_key": {
+          "secret": "signing_private_key",
+          "backend": "android-keystore",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "device_private_key": {
+          "secret": "device_private_key",
+          "backend": "android-keystore",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        }
+      },
+      "local_confirmation": {
+        "supported_kinds": [
+          "native-local-auth"
+        ],
+        "max_confirmation_age_ms": 300000,
+        "challenge_bound": true,
+        "confirmation_nonce_signed": true,
+        "confirmed_at_signed": true,
+        "signs_after_confirmation": true,
+        "requires_local_user_presence": true,
+        "uses_platform_local_auth_when_available": true,
+        "rejects_remote_or_background_confirmation": true,
+        "signed_payload_fields": [
+          "payload.action",
+          "payload.account_id",
+          "payload.requester_device_id",
+          "payload.target_device_id",
+          "payload.challenge.id",
+          "payload.challenge.nonce",
+          "payload.delivery",
+          "payload.user_confirmation.kind",
+          "payload.user_confirmation.confirmed_at",
+          "payload.user_confirmation.nonce"
+        ]
+      },
+      "linked_device_delivery": {
+        "encryption": "ECDH-P256-AES-GCM-SHA256",
+        "requester_plaintext_token": "forbidden",
+        "target_plaintext_token": "after_local_decrypt_only",
+        "validates_delivery_context_fields": [
+          "action",
+          "account_id",
+          "requester_device_id",
+          "target_device_id",
+          "target_device_public_key",
+          "challenge.id",
+          "challenge.nonce"
+        ],
+        "target_decrypts_before_token_storage": true,
+        "target_stores_token_in_secure_storage": true,
+        "requester_ui_state": "encrypted_delivery_created",
+        "target_ui_state": "token_ready_after_decrypt"
+      }
+    },
+    "ios": {
+      "v": 1,
+      "platform": "ios",
+      "secure_storage": {
+        "lifecycle_auth_token": {
+          "secret": "lifecycle_auth_token",
+          "backend": "ios-keychain",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "signing_private_key": {
+          "secret": "signing_private_key",
+          "backend": "ios-keychain",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "device_private_key": {
+          "secret": "device_private_key",
+          "backend": "ios-keychain",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        }
+      },
+      "local_confirmation": {
+        "supported_kinds": [
+          "native-local-auth"
+        ],
+        "max_confirmation_age_ms": 300000,
+        "challenge_bound": true,
+        "confirmation_nonce_signed": true,
+        "confirmed_at_signed": true,
+        "signs_after_confirmation": true,
+        "requires_local_user_presence": true,
+        "uses_platform_local_auth_when_available": true,
+        "rejects_remote_or_background_confirmation": true,
+        "signed_payload_fields": [
+          "payload.action",
+          "payload.account_id",
+          "payload.requester_device_id",
+          "payload.target_device_id",
+          "payload.challenge.id",
+          "payload.challenge.nonce",
+          "payload.delivery",
+          "payload.user_confirmation.kind",
+          "payload.user_confirmation.confirmed_at",
+          "payload.user_confirmation.nonce"
+        ]
+      },
+      "linked_device_delivery": {
+        "encryption": "ECDH-P256-AES-GCM-SHA256",
+        "requester_plaintext_token": "forbidden",
+        "target_plaintext_token": "after_local_decrypt_only",
+        "validates_delivery_context_fields": [
+          "action",
+          "account_id",
+          "requester_device_id",
+          "target_device_id",
+          "target_device_public_key",
+          "challenge.id",
+          "challenge.nonce"
+        ],
+        "target_decrypts_before_token_storage": true,
+        "target_stores_token_in_secure_storage": true,
+        "requester_ui_state": "encrypted_delivery_created",
+        "target_ui_state": "token_ready_after_decrypt"
+      }
+    },
+    "desktop": {
+      "v": 1,
+      "platform": "desktop",
+      "secure_storage": {
+        "lifecycle_auth_token": {
+          "secret": "lifecycle_auth_token",
+          "backend": "desktop-os-credential-vault",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "signing_private_key": {
+          "secret": "signing_private_key",
+          "backend": "desktop-os-credential-vault",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "device_private_key": {
+          "secret": "device_private_key",
+          "backend": "desktop-os-credential-vault",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        }
+      },
+      "local_confirmation": {
+        "supported_kinds": [
+          "native-local-auth",
+          "explicit-confirm"
+        ],
+        "max_confirmation_age_ms": 300000,
+        "challenge_bound": true,
+        "confirmation_nonce_signed": true,
+        "confirmed_at_signed": true,
+        "signs_after_confirmation": true,
+        "requires_local_user_presence": true,
+        "uses_platform_local_auth_when_available": true,
+        "rejects_remote_or_background_confirmation": true,
+        "signed_payload_fields": [
+          "payload.action",
+          "payload.account_id",
+          "payload.requester_device_id",
+          "payload.target_device_id",
+          "payload.challenge.id",
+          "payload.challenge.nonce",
+          "payload.delivery",
+          "payload.user_confirmation.kind",
+          "payload.user_confirmation.confirmed_at",
+          "payload.user_confirmation.nonce"
+        ]
+      },
+      "linked_device_delivery": {
+        "encryption": "ECDH-P256-AES-GCM-SHA256",
+        "requester_plaintext_token": "forbidden",
+        "target_plaintext_token": "after_local_decrypt_only",
+        "validates_delivery_context_fields": [
+          "action",
+          "account_id",
+          "requester_device_id",
+          "target_device_id",
+          "target_device_public_key",
+          "challenge.id",
+          "challenge.nonce"
+        ],
+        "target_decrypts_before_token_storage": true,
+        "target_stores_token_in_secure_storage": true,
+        "requester_ui_state": "encrypted_delivery_created",
+        "target_ui_state": "token_ready_after_decrypt"
+      }
+    }
+  },
+  "negative_contracts": [
+    {
+      "name": "telegram-mini-app-weak-storage",
+      "contract": {
+        "v": 1,
+        "platform": "telegram-mini-app",
+        "secure_storage": {
+          "signing_private_key": {
+            "secret": "signing_private_key",
+            "backend": "desktop-os-credential-vault",
+            "plaintext_at_rest": true,
+            "exportable": true,
+            "cloud_sync": true,
+            "system_backup": true,
+            "scoped_to_device_unlock": false
+          },
+          "device_private_key": {
+            "secret": "device_private_key",
+            "backend": "android-keystore",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          }
+        },
+        "local_confirmation": {
+          "supported_kinds": [
+            "native-local-auth"
+          ],
+          "max_confirmation_age_ms": 300000,
+          "challenge_bound": true,
+          "confirmation_nonce_signed": true,
+          "confirmed_at_signed": true,
+          "signs_after_confirmation": true,
+          "requires_local_user_presence": true,
+          "uses_platform_local_auth_when_available": true,
+          "rejects_remote_or_background_confirmation": true,
+          "signed_payload_fields": [
+            "payload.action",
+            "payload.account_id",
+            "payload.requester_device_id",
+            "payload.target_device_id",
+            "payload.challenge.id",
+            "payload.challenge.nonce",
+            "payload.delivery",
+            "payload.user_confirmation.kind",
+            "payload.user_confirmation.confirmed_at",
+            "payload.user_confirmation.nonce"
+          ]
+        },
+        "linked_device_delivery": {
+          "encryption": "ECDH-P256-AES-GCM-SHA256",
+          "requester_plaintext_token": "forbidden",
+          "target_plaintext_token": "after_local_decrypt_only",
+          "validates_delivery_context_fields": [
+            "action",
+            "account_id",
+            "requester_device_id",
+            "target_device_id",
+            "target_device_public_key",
+            "challenge.id",
+            "challenge.nonce"
+          ],
+          "target_decrypts_before_token_storage": true,
+          "target_stores_token_in_secure_storage": true,
+          "requester_ui_state": "encrypted_delivery_created",
+          "target_ui_state": "token_ready_after_decrypt"
+        }
+      },
+      "expected_issue_statuses": [
+        "unsupported_platform",
+        "storage_missing",
+        "secret_plaintext_at_rest",
+        "secret_exportable",
+        "secret_cloud_sync_enabled",
+        "secret_system_backup_enabled",
+        "storage_not_device_unlock_bound",
+        "local_confirmation_unsupported_kind"
+      ]
+    },
+    {
+      "name": "ios-unbound-local-confirmation",
+      "contract": {
+        "v": 1,
+        "platform": "ios",
+        "secure_storage": {
+          "lifecycle_auth_token": {
+            "secret": "lifecycle_auth_token",
+            "backend": "ios-keychain",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          },
+          "signing_private_key": {
+            "secret": "signing_private_key",
+            "backend": "ios-keychain",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          },
+          "device_private_key": {
+            "secret": "device_private_key",
+            "backend": "ios-keychain",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          }
+        },
+        "local_confirmation": {
+          "supported_kinds": [
+            "explicit-confirm"
+          ],
+          "max_confirmation_age_ms": 300001,
+          "challenge_bound": false,
+          "confirmation_nonce_signed": false,
+          "confirmed_at_signed": false,
+          "signs_after_confirmation": false,
+          "requires_local_user_presence": false,
+          "uses_platform_local_auth_when_available": false,
+          "rejects_remote_or_background_confirmation": false,
+          "signed_payload_fields": [
+            "payload.action",
+            "payload.account_id"
+          ]
+        },
+        "linked_device_delivery": {
+          "encryption": "ECDH-P256-AES-GCM-SHA256",
+          "requester_plaintext_token": "forbidden",
+          "target_plaintext_token": "after_local_decrypt_only",
+          "validates_delivery_context_fields": [
+            "action",
+            "account_id",
+            "requester_device_id",
+            "target_device_id",
+            "target_device_public_key",
+            "challenge.id",
+            "challenge.nonce"
+          ],
+          "target_decrypts_before_token_storage": true,
+          "target_stores_token_in_secure_storage": true,
+          "requester_ui_state": "encrypted_delivery_created",
+          "target_ui_state": "token_ready_after_decrypt"
+        }
+      },
+      "expected_issue_statuses": [
+        "local_confirmation_unsupported_kind",
+        "local_confirmation_too_old",
+        "local_confirmation_not_challenge_bound",
+        "local_confirmation_unsigned_fields",
+        "local_confirmation_not_local_user_present",
+        "local_confirmation_signing_order_invalid",
+        "remote_confirmation_allowed"
+      ]
+    },
+    {
+      "name": "desktop-plaintext-linked-device-delivery",
+      "contract": {
+        "v": 1,
+        "platform": "desktop",
+        "secure_storage": {
+          "lifecycle_auth_token": {
+            "secret": "lifecycle_auth_token",
+            "backend": "desktop-os-credential-vault",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          },
+          "signing_private_key": {
+            "secret": "signing_private_key",
+            "backend": "desktop-os-credential-vault",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          },
+          "device_private_key": {
+            "secret": "device_private_key",
+            "backend": "desktop-os-credential-vault",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_sync": false,
+            "system_backup": false,
+            "scoped_to_device_unlock": true
+          }
+        },
+        "local_confirmation": {
+          "supported_kinds": [
+            "native-local-auth",
+            "explicit-confirm"
+          ],
+          "max_confirmation_age_ms": 300000,
+          "challenge_bound": true,
+          "confirmation_nonce_signed": true,
+          "confirmed_at_signed": true,
+          "signs_after_confirmation": true,
+          "requires_local_user_presence": true,
+          "uses_platform_local_auth_when_available": true,
+          "rejects_remote_or_background_confirmation": true,
+          "signed_payload_fields": [
+            "payload.action",
+            "payload.account_id",
+            "payload.requester_device_id",
+            "payload.target_device_id",
+            "payload.challenge.id",
+            "payload.challenge.nonce",
+            "payload.delivery",
+            "payload.user_confirmation.kind",
+            "payload.user_confirmation.confirmed_at",
+            "payload.user_confirmation.nonce"
+          ]
+        },
+        "linked_device_delivery": {
+          "encryption": "ECDH-P256-AES-GCM-SHA256",
+          "requester_plaintext_token": "allowed",
+          "target_plaintext_token": "before_decrypt",
+          "validates_delivery_context_fields": [
+            "action",
+            "account_id"
+          ],
+          "target_decrypts_before_token_storage": false,
+          "target_stores_token_in_secure_storage": false,
+          "requester_ui_state": "encrypted_delivery_created",
+          "target_ui_state": "token_ready_after_decrypt"
+        }
+      },
+      "expected_issue_statuses": [
+        "linked_delivery_plaintext_allowed",
+        "linked_delivery_context_unbound",
+        "linked_delivery_target_decrypt_order_invalid",
+        "linked_delivery_target_storage_missing"
+      ]
+    }
+  ]
+}

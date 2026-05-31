@@ -1,0 +1,51 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-cross-platform-gate-fixtures",
+  "required_fixtures": [
+    {
+      "component": "native-token-bootstrap-client-contract",
+      "fixture_path": "tests/fixtures/native-token-bootstrap-client-contract.v1.json",
+      "fixture_kind": "device-lifecycle-token-bootstrap-native-client-contract-fixtures",
+      "expected_negative_count": 3,
+      "required_before_public_mount": true
+    },
+    {
+      "component": "android-secure-storage",
+      "fixture_path": "tests/fixtures/android-secure-storage-adapter.v1.json",
+      "fixture_kind": "device-lifecycle-android-secure-storage-adapter-fixtures",
+      "expected_negative_count": 3,
+      "required_before_public_mount": true
+    },
+    {
+      "component": "android-local-auth-signing",
+      "fixture_path": "tests/fixtures/android-local-auth-signing-adapter.v1.json",
+      "fixture_kind": "device-lifecycle-android-local-auth-signing-adapter-fixtures",
+      "expected_negative_count": 3,
+      "required_before_public_mount": true
+    },
+    {
+      "component": "ios-secure-storage-local-auth",
+      "fixture_path": "tests/fixtures/ios-secure-storage-local-auth-adapter.v1.json",
+      "fixture_kind": "device-lifecycle-ios-secure-storage-local-auth-adapter-fixtures",
+      "expected_negative_count": 4,
+      "required_before_public_mount": true
+    },
+    {
+      "component": "desktop-secure-storage-local-auth",
+      "fixture_path": "tests/fixtures/desktop-secure-storage-local-auth-adapter.v1.json",
+      "fixture_kind": "device-lifecycle-desktop-secure-storage-local-auth-adapter-fixtures",
+      "expected_negative_count": 5,
+      "required_before_public_mount": true
+    }
+  ],
+  "public_mount_gate": {
+    "route_prefix": "/api/me/device-lifecycle/token-bootstrap",
+    "required_state": "runtime_issuance_unmounted_until_explicit_review",
+    "forbidden_server_references": [
+      "deviceLifecycleTokenBootstrapRuntimeWiring",
+      "deviceLifecycleTokenBootstrapRoutes",
+      "createDeviceLifecycleTokenBootstrapRouter",
+      "createDeviceLifecycleTokenBootstrapRuntimeRouter"
+    ]
+  }
+}

@@ -1,0 +1,2218 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-desktop-secure-storage-local-auth-adapter-fixtures",
+  "ready_adapter": {
+    "v": 1,
+    "platform": "desktop",
+    "native_contract": {
+      "v": 1,
+      "platform": "desktop",
+      "secure_storage": {
+        "lifecycle_auth_token": {
+          "secret": "lifecycle_auth_token",
+          "backend": "desktop-os-credential-vault",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "signing_private_key": {
+          "secret": "signing_private_key",
+          "backend": "desktop-os-credential-vault",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "device_private_key": {
+          "secret": "device_private_key",
+          "backend": "desktop-os-credential-vault",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        }
+      },
+      "local_confirmation": {
+        "supported_kinds": [
+          "native-local-auth",
+          "explicit-confirm"
+        ],
+        "max_confirmation_age_ms": 300000,
+        "challenge_bound": true,
+        "confirmation_nonce_signed": true,
+        "confirmed_at_signed": true,
+        "signs_after_confirmation": true,
+        "requires_local_user_presence": true,
+        "uses_platform_local_auth_when_available": true,
+        "rejects_remote_or_background_confirmation": true,
+        "signed_payload_fields": [
+          "payload.action",
+          "payload.account_id",
+          "payload.requester_device_id",
+          "payload.target_device_id",
+          "payload.challenge.id",
+          "payload.challenge.nonce",
+          "payload.delivery",
+          "payload.user_confirmation.kind",
+          "payload.user_confirmation.confirmed_at",
+          "payload.user_confirmation.nonce"
+        ]
+      },
+      "linked_device_delivery": {
+        "encryption": "ECDH-P256-AES-GCM-SHA256",
+        "requester_plaintext_token": "forbidden",
+        "target_plaintext_token": "after_local_decrypt_only",
+        "validates_delivery_context_fields": [
+          "action",
+          "account_id",
+          "requester_device_id",
+          "target_device_id",
+          "target_device_public_key",
+          "challenge.id",
+          "challenge.nonce"
+        ],
+        "target_decrypts_before_token_storage": true,
+        "target_stores_token_in_secure_storage": true,
+        "requester_ui_state": "encrypted_delivery_created",
+        "target_ui_state": "token_ready_after_decrypt"
+      }
+    },
+    "storage_policy": {
+      "supported_oses": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "windows_credential_manager_required": true,
+      "windows_dpapi_cng_nonexportable_keys_when_available": true,
+      "macos_keychain_required": true,
+      "macos_secure_enclave_when_available": true,
+      "linux_secret_service_libsecret_required": true,
+      "plaintext_file_fallback_forbidden": true,
+      "current_user_scope_required": true,
+      "auto_unlock_without_user_session_forbidden": true
+    },
+    "backup": {
+      "cloud_sync_allowed": false,
+      "roaming_profile_sync_allowed": false,
+      "filesystem_backup_allowed": false
+    },
+    "telemetry": {
+      "logs_secret_material": false,
+      "crash_reports_include_secret_material": false,
+      "clipboard_export_allowed": false,
+      "debug_export_allowed": false
+    },
+    "secrets": {
+      "windows": {
+        "lifecycle_auth_token": {
+          "os": "windows",
+          "secret": "lifecycle_auth_token",
+          "label": "phantom.desktop.windows.lifecycle.auth.token",
+          "backend": "windows-credential-manager",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        },
+        "signing_private_key": {
+          "os": "windows",
+          "secret": "signing_private_key",
+          "label": "phantom.desktop.windows.signing.private.key",
+          "backend": "windows-dpapi-cng-nonexportable-key",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        },
+        "device_private_key": {
+          "os": "windows",
+          "secret": "device_private_key",
+          "label": "phantom.desktop.windows.device.private.key",
+          "backend": "windows-dpapi-cng-nonexportable-key",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        }
+      },
+      "macos": {
+        "lifecycle_auth_token": {
+          "os": "macos",
+          "secret": "lifecycle_auth_token",
+          "label": "phantom.desktop.macos.lifecycle.auth.token",
+          "backend": "macos-keychain",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        },
+        "signing_private_key": {
+          "os": "macos",
+          "secret": "signing_private_key",
+          "label": "phantom.desktop.macos.signing.private.key",
+          "backend": "macos-secure-enclave-when-available",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        },
+        "device_private_key": {
+          "os": "macos",
+          "secret": "device_private_key",
+          "label": "phantom.desktop.macos.device.private.key",
+          "backend": "macos-secure-enclave-when-available",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        }
+      },
+      "linux": {
+        "lifecycle_auth_token": {
+          "os": "linux",
+          "secret": "lifecycle_auth_token",
+          "label": "phantom.desktop.linux.lifecycle.auth.token",
+          "backend": "linux-secret-service-libsecret",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        },
+        "signing_private_key": {
+          "os": "linux",
+          "secret": "signing_private_key",
+          "label": "phantom.desktop.linux.signing.private.key",
+          "backend": "linux-secret-service-libsecret",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        },
+        "device_private_key": {
+          "os": "linux",
+          "secret": "device_private_key",
+          "label": "phantom.desktop.linux.device.private.key",
+          "backend": "linux-secret-service-libsecret",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "logs_plaintext": false,
+          "current_user_scoped": true,
+          "requires_unlocked_user_session": true,
+          "local_confirmation_required_before_use": true
+        }
+      }
+    },
+    "operations": {
+      "token_bootstrap_signing": {
+        "windows": {
+          "os": "windows",
+          "operation": "token_bootstrap_signing",
+          "uses_secret": "signing_private_key",
+          "prompt": "WindowsHelloOrCredentialUI",
+          "user_presence_required": true,
+          "per_use_authentication": true,
+          "auth_reuse_window_sec": 0,
+          "requires_unlocked_user_session": true,
+          "background_use_allowed": false,
+          "remote_approval_allowed": false,
+          "reuses_previous_auth": false,
+          "binds_to_server_challenge": true,
+          "shows_action_account_requester_target": true,
+          "nonce_in_prompt_or_confirmation": true,
+          "signs_only_after_prompt_success": true,
+          "produces_user_confirmation_kind": "native-local-auth"
+        },
+        "macos": {
+          "os": "macos",
+          "operation": "token_bootstrap_signing",
+          "uses_secret": "signing_private_key",
+          "prompt": "LocalAuthentication",
+          "user_presence_required": true,
+          "per_use_authentication": true,
+          "auth_reuse_window_sec": 0,
+          "requires_unlocked_user_session": true,
+          "background_use_allowed": false,
+          "remote_approval_allowed": false,
+          "reuses_previous_auth": false,
+          "binds_to_server_challenge": true,
+          "shows_action_account_requester_target": true,
+          "nonce_in_prompt_or_confirmation": true,
+          "signs_only_after_prompt_success": true,
+          "produces_user_confirmation_kind": "native-local-auth"
+        },
+        "linux": {
+          "os": "linux",
+          "operation": "token_bootstrap_signing",
+          "uses_secret": "signing_private_key",
+          "prompt": "PolkitOrExplicitConfirm",
+          "user_presence_required": true,
+          "per_use_authentication": true,
+          "auth_reuse_window_sec": 0,
+          "requires_unlocked_user_session": true,
+          "background_use_allowed": false,
+          "remote_approval_allowed": false,
+          "reuses_previous_auth": false,
+          "binds_to_server_challenge": true,
+          "shows_action_account_requester_target": true,
+          "nonce_in_prompt_or_confirmation": true,
+          "signs_only_after_prompt_success": true,
+          "produces_user_confirmation_kind": "explicit-confirm"
+        }
+      },
+      "linked_device_token_decrypt": {
+        "windows": {
+          "os": "windows",
+          "operation": "linked_device_token_decrypt",
+          "uses_secret": "device_private_key",
+          "prompt": "WindowsHelloOrCredentialUI",
+          "user_presence_required": true,
+          "per_use_authentication": true,
+          "auth_reuse_window_sec": 0,
+          "requires_unlocked_user_session": true,
+          "background_use_allowed": false,
+          "remote_approval_allowed": false,
+          "reuses_previous_auth": false,
+          "binds_to_server_challenge": true,
+          "shows_action_account_requester_target": true,
+          "nonce_in_prompt_or_confirmation": true,
+          "decrypts_only_after_prompt_success": true,
+          "validates_delivery_context_before_storage": true,
+          "stores_token_after_decrypt_in_secure_storage": true
+        },
+        "macos": {
+          "os": "macos",
+          "operation": "linked_device_token_decrypt",
+          "uses_secret": "device_private_key",
+          "prompt": "LocalAuthentication",
+          "user_presence_required": true,
+          "per_use_authentication": true,
+          "auth_reuse_window_sec": 0,
+          "requires_unlocked_user_session": true,
+          "background_use_allowed": false,
+          "remote_approval_allowed": false,
+          "reuses_previous_auth": false,
+          "binds_to_server_challenge": true,
+          "shows_action_account_requester_target": true,
+          "nonce_in_prompt_or_confirmation": true,
+          "decrypts_only_after_prompt_success": true,
+          "validates_delivery_context_before_storage": true,
+          "stores_token_after_decrypt_in_secure_storage": true
+        },
+        "linux": {
+          "os": "linux",
+          "operation": "linked_device_token_decrypt",
+          "uses_secret": "device_private_key",
+          "prompt": "PolkitOrExplicitConfirm",
+          "user_presence_required": true,
+          "per_use_authentication": true,
+          "auth_reuse_window_sec": 0,
+          "requires_unlocked_user_session": true,
+          "background_use_allowed": false,
+          "remote_approval_allowed": false,
+          "reuses_previous_auth": false,
+          "binds_to_server_challenge": true,
+          "shows_action_account_requester_target": true,
+          "nonce_in_prompt_or_confirmation": true,
+          "decrypts_only_after_prompt_success": true,
+          "validates_delivery_context_before_storage": true,
+          "stores_token_after_decrypt_in_secure_storage": true
+        }
+      }
+    }
+  },
+  "negative_adapters": [
+    {
+      "name": "desktop-windows-plaintext-token-storage",
+      "adapter": {
+        "v": 1,
+        "platform": "desktop",
+        "native_contract": {
+          "v": 1,
+          "platform": "desktop",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth",
+              "explicit-confirm"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "storage_policy": {
+          "supported_oses": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "windows_credential_manager_required": true,
+          "windows_dpapi_cng_nonexportable_keys_when_available": true,
+          "macos_keychain_required": true,
+          "macos_secure_enclave_when_available": true,
+          "linux_secret_service_libsecret_required": true,
+          "plaintext_file_fallback_forbidden": true,
+          "current_user_scope_required": true,
+          "auto_unlock_without_user_session_forbidden": true
+        },
+        "backup": {
+          "cloud_sync_allowed": true,
+          "roaming_profile_sync_allowed": true,
+          "filesystem_backup_allowed": true
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "windows": {
+            "lifecycle_auth_token": {
+              "os": "windows",
+              "secret": "lifecycle_auth_token",
+              "label": "token",
+              "backend": "plaintext-local-file",
+              "plaintext_at_rest": true,
+              "exportable": false,
+              "cloud_sync": true,
+              "system_backup": true,
+              "logs_plaintext": true,
+              "current_user_scoped": false,
+              "requires_unlocked_user_session": false,
+              "local_confirmation_required_before_use": false
+            },
+            "signing_private_key": {
+              "os": "windows",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.windows.signing.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "windows",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.windows.device.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "macos": {
+            "lifecycle_auth_token": {
+              "os": "macos",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.macos.lifecycle.auth.token",
+              "backend": "macos-keychain",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "macos",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.macos.signing.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "macos",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.macos.device.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "linux": {
+            "lifecycle_auth_token": {
+              "os": "linux",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.linux.lifecycle.auth.token",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "linux",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.linux.signing.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "linux",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.linux.device.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          }
+        },
+        "operations": {
+          "token_bootstrap_signing": {
+            "windows": {
+              "os": "windows",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "explicit-confirm"
+            }
+          },
+          "linked_device_token_decrypt": {
+            "windows": {
+              "os": "windows",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            }
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "backup_or_sync_enabled",
+        "secret_label_invalid",
+        "secret_backend_mismatch",
+        "secret_plaintext_at_rest",
+        "secret_sync_enabled",
+        "secret_backup_enabled",
+        "secret_logs_plaintext",
+        "secret_not_current_user_scoped",
+        "secret_not_session_unlock_bound",
+        "secret_local_confirmation_missing"
+      ]
+    },
+    {
+      "name": "desktop-exportable-private-keys",
+      "adapter": {
+        "v": 1,
+        "platform": "desktop",
+        "native_contract": {
+          "v": 1,
+          "platform": "desktop",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth",
+              "explicit-confirm"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "storage_policy": {
+          "supported_oses": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "windows_credential_manager_required": true,
+          "windows_dpapi_cng_nonexportable_keys_when_available": false,
+          "macos_keychain_required": true,
+          "macos_secure_enclave_when_available": false,
+          "linux_secret_service_libsecret_required": true,
+          "plaintext_file_fallback_forbidden": true,
+          "current_user_scope_required": true,
+          "auto_unlock_without_user_session_forbidden": true
+        },
+        "backup": {
+          "cloud_sync_allowed": false,
+          "roaming_profile_sync_allowed": false,
+          "filesystem_backup_allowed": false
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "windows": {
+            "lifecycle_auth_token": {
+              "os": "windows",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.windows.lifecycle.auth.token",
+              "backend": "windows-credential-manager",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "windows",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.windows.signing.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "windows",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.windows.device.private.key",
+              "backend": "windows-credential-manager",
+              "plaintext_at_rest": false,
+              "exportable": true,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "macos": {
+            "lifecycle_auth_token": {
+              "os": "macos",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.macos.lifecycle.auth.token",
+              "backend": "macos-keychain",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "macos",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.macos.signing.private.key",
+              "backend": "macos-keychain",
+              "plaintext_at_rest": false,
+              "exportable": true,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "macos",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.macos.device.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "linux": {
+            "lifecycle_auth_token": {
+              "os": "linux",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.linux.lifecycle.auth.token",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "linux",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.linux.signing.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "linux",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.linux.device.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          }
+        },
+        "operations": {
+          "token_bootstrap_signing": {
+            "windows": {
+              "os": "windows",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "explicit-confirm"
+            }
+          },
+          "linked_device_token_decrypt": {
+            "windows": {
+              "os": "windows",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            }
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "private_key_backend_not_preferred",
+        "secret_backend_mismatch",
+        "secret_exportable",
+        "secret_backend_mismatch",
+        "secret_exportable"
+      ]
+    },
+    {
+      "name": "desktop-silent-bootstrap-signing",
+      "adapter": {
+        "v": 1,
+        "platform": "desktop",
+        "native_contract": {
+          "v": 1,
+          "platform": "desktop",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth",
+              "explicit-confirm"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "storage_policy": {
+          "supported_oses": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "windows_credential_manager_required": true,
+          "windows_dpapi_cng_nonexportable_keys_when_available": true,
+          "macos_keychain_required": true,
+          "macos_secure_enclave_when_available": true,
+          "linux_secret_service_libsecret_required": true,
+          "plaintext_file_fallback_forbidden": true,
+          "current_user_scope_required": true,
+          "auto_unlock_without_user_session_forbidden": true
+        },
+        "backup": {
+          "cloud_sync_allowed": false,
+          "roaming_profile_sync_allowed": false,
+          "filesystem_backup_allowed": false
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "windows": {
+            "lifecycle_auth_token": {
+              "os": "windows",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.windows.lifecycle.auth.token",
+              "backend": "windows-credential-manager",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "windows",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.windows.signing.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "windows",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.windows.device.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "macos": {
+            "lifecycle_auth_token": {
+              "os": "macos",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.macos.lifecycle.auth.token",
+              "backend": "macos-keychain",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "macos",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.macos.signing.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "macos",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.macos.device.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "linux": {
+            "lifecycle_auth_token": {
+              "os": "linux",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.linux.lifecycle.auth.token",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "linux",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.linux.signing.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "linux",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.linux.device.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          }
+        },
+        "operations": {
+          "token_bootstrap_signing": {
+            "windows": {
+              "os": "windows",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "None",
+              "user_presence_required": false,
+              "per_use_authentication": false,
+              "auth_reuse_window_sec": 300,
+              "requires_unlocked_user_session": false,
+              "background_use_allowed": true,
+              "remote_approval_allowed": true,
+              "reuses_previous_auth": true,
+              "binds_to_server_challenge": false,
+              "shows_action_account_requester_target": false,
+              "nonce_in_prompt_or_confirmation": false,
+              "signs_only_after_prompt_success": false,
+              "produces_user_confirmation_kind": "explicit-confirm"
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "explicit-confirm"
+            }
+          },
+          "linked_device_token_decrypt": {
+            "windows": {
+              "os": "windows",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            }
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "local_confirmation_prompt_missing",
+        "user_presence_missing",
+        "per_use_auth_missing",
+        "auth_reuse_allowed",
+        "session_unlock_missing",
+        "background_use_allowed",
+        "remote_approval_allowed",
+        "previous_auth_reused",
+        "challenge_binding_missing",
+        "confirmation_context_missing",
+        "signing_before_prompt_allowed",
+        "confirmation_kind_mismatch"
+      ]
+    },
+    {
+      "name": "desktop-linked-decrypt-without-context-validation",
+      "adapter": {
+        "v": 1,
+        "platform": "desktop",
+        "native_contract": {
+          "v": 1,
+          "platform": "desktop",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth",
+              "explicit-confirm"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "storage_policy": {
+          "supported_oses": [
+            "windows",
+            "macos",
+            "linux"
+          ],
+          "windows_credential_manager_required": true,
+          "windows_dpapi_cng_nonexportable_keys_when_available": true,
+          "macos_keychain_required": true,
+          "macos_secure_enclave_when_available": true,
+          "linux_secret_service_libsecret_required": true,
+          "plaintext_file_fallback_forbidden": true,
+          "current_user_scope_required": true,
+          "auto_unlock_without_user_session_forbidden": true
+        },
+        "backup": {
+          "cloud_sync_allowed": false,
+          "roaming_profile_sync_allowed": false,
+          "filesystem_backup_allowed": false
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "windows": {
+            "lifecycle_auth_token": {
+              "os": "windows",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.windows.lifecycle.auth.token",
+              "backend": "windows-credential-manager",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "windows",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.windows.signing.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "windows",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.windows.device.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "macos": {
+            "lifecycle_auth_token": {
+              "os": "macos",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.macos.lifecycle.auth.token",
+              "backend": "macos-keychain",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "macos",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.macos.signing.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "macos",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.macos.device.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "linux": {
+            "lifecycle_auth_token": {
+              "os": "linux",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.linux.lifecycle.auth.token",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "linux",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.linux.signing.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "linux",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.linux.device.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          }
+        },
+        "operations": {
+          "token_bootstrap_signing": {
+            "windows": {
+              "os": "windows",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "explicit-confirm"
+            }
+          },
+          "linked_device_token_decrypt": {
+            "windows": {
+              "os": "windows",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "signing_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": false,
+              "shows_action_account_requester_target": false,
+              "nonce_in_prompt_or_confirmation": false,
+              "decrypts_only_after_prompt_success": false,
+              "validates_delivery_context_before_storage": false,
+              "stores_token_after_decrypt_in_secure_storage": false
+            }
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "wrong_operation_key",
+        "challenge_binding_missing",
+        "confirmation_context_missing",
+        "decrypt_before_prompt_allowed",
+        "delivery_context_not_validated",
+        "token_storage_after_decrypt_missing"
+      ]
+    },
+    {
+      "name": "desktop-unsupported-platform-policy",
+      "adapter": {
+        "v": 1,
+        "platform": "web",
+        "native_contract": {
+          "v": 1,
+          "platform": "telegram-mini-app",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "desktop-os-credential-vault",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth",
+              "explicit-confirm"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "storage_policy": {
+          "supported_oses": [
+            "windows"
+          ],
+          "windows_credential_manager_required": false,
+          "windows_dpapi_cng_nonexportable_keys_when_available": true,
+          "macos_keychain_required": true,
+          "macos_secure_enclave_when_available": true,
+          "linux_secret_service_libsecret_required": false,
+          "plaintext_file_fallback_forbidden": false,
+          "current_user_scope_required": false,
+          "auto_unlock_without_user_session_forbidden": false
+        },
+        "backup": {
+          "cloud_sync_allowed": false,
+          "roaming_profile_sync_allowed": false,
+          "filesystem_backup_allowed": false
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "windows": {
+            "lifecycle_auth_token": {
+              "os": "windows",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.windows.lifecycle.auth.token",
+              "backend": "windows-credential-manager",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "windows",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.windows.signing.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "windows",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.windows.device.private.key",
+              "backend": "windows-dpapi-cng-nonexportable-key",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "macos": {
+            "lifecycle_auth_token": {
+              "os": "macos",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.macos.lifecycle.auth.token",
+              "backend": "macos-keychain",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "macos",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.macos.signing.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "macos",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.macos.device.private.key",
+              "backend": "macos-secure-enclave-when-available",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          },
+          "linux": {
+            "lifecycle_auth_token": {
+              "os": "linux",
+              "secret": "lifecycle_auth_token",
+              "label": "phantom.desktop.linux.lifecycle.auth.token",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "signing_private_key": {
+              "os": "linux",
+              "secret": "signing_private_key",
+              "label": "phantom.desktop.linux.signing.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            },
+            "device_private_key": {
+              "os": "linux",
+              "secret": "device_private_key",
+              "label": "phantom.desktop.linux.device.private.key",
+              "backend": "linux-secret-service-libsecret",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "logs_plaintext": false,
+              "current_user_scoped": true,
+              "requires_unlocked_user_session": true,
+              "local_confirmation_required_before_use": true
+            }
+          }
+        },
+        "operations": {
+          "token_bootstrap_signing": {
+            "windows": {
+              "os": "windows",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "native-local-auth"
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "token_bootstrap_signing",
+              "uses_secret": "signing_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "signs_only_after_prompt_success": true,
+              "produces_user_confirmation_kind": "explicit-confirm"
+            }
+          },
+          "linked_device_token_decrypt": {
+            "windows": {
+              "os": "windows",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "WindowsHelloOrCredentialUI",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "macos": {
+              "os": "macos",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "LocalAuthentication",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            },
+            "linux": {
+              "os": "linux",
+              "operation": "linked_device_token_decrypt",
+              "uses_secret": "device_private_key",
+              "prompt": "PolkitOrExplicitConfirm",
+              "user_presence_required": true,
+              "per_use_authentication": true,
+              "auth_reuse_window_sec": 0,
+              "requires_unlocked_user_session": true,
+              "background_use_allowed": false,
+              "remote_approval_allowed": false,
+              "reuses_previous_auth": false,
+              "binds_to_server_challenge": true,
+              "shows_action_account_requester_target": true,
+              "nonce_in_prompt_or_confirmation": true,
+              "decrypts_only_after_prompt_success": true,
+              "validates_delivery_context_before_storage": true,
+              "stores_token_after_decrypt_in_secure_storage": true
+            }
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "unsupported_platform",
+        "native_contract_not_ready",
+        "os_support_missing",
+        "os_support_missing",
+        "credential_provider_missing",
+        "plaintext_file_fallback_allowed",
+        "current_user_scope_missing",
+        "auto_unlock_without_user_session_allowed"
+      ]
+    }
+  ]
+}

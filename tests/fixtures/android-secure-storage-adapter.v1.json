@@ -1,0 +1,613 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-android-secure-storage-adapter-fixtures",
+  "ready_adapter": {
+    "v": 1,
+    "platform": "android",
+    "native_contract": {
+      "v": 1,
+      "platform": "android",
+      "secure_storage": {
+        "lifecycle_auth_token": {
+          "secret": "lifecycle_auth_token",
+          "backend": "android-keystore",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "signing_private_key": {
+          "secret": "signing_private_key",
+          "backend": "android-keystore",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        },
+        "device_private_key": {
+          "secret": "device_private_key",
+          "backend": "android-keystore",
+          "plaintext_at_rest": false,
+          "exportable": false,
+          "cloud_sync": false,
+          "system_backup": false,
+          "scoped_to_device_unlock": true
+        }
+      },
+      "local_confirmation": {
+        "supported_kinds": [
+          "native-local-auth"
+        ],
+        "max_confirmation_age_ms": 300000,
+        "challenge_bound": true,
+        "confirmation_nonce_signed": true,
+        "confirmed_at_signed": true,
+        "signs_after_confirmation": true,
+        "requires_local_user_presence": true,
+        "uses_platform_local_auth_when_available": true,
+        "rejects_remote_or_background_confirmation": true,
+        "signed_payload_fields": [
+          "payload.action",
+          "payload.account_id",
+          "payload.requester_device_id",
+          "payload.target_device_id",
+          "payload.challenge.id",
+          "payload.challenge.nonce",
+          "payload.delivery",
+          "payload.user_confirmation.kind",
+          "payload.user_confirmation.confirmed_at",
+          "payload.user_confirmation.nonce"
+        ]
+      },
+      "linked_device_delivery": {
+        "encryption": "ECDH-P256-AES-GCM-SHA256",
+        "requester_plaintext_token": "forbidden",
+        "target_plaintext_token": "after_local_decrypt_only",
+        "validates_delivery_context_fields": [
+          "action",
+          "account_id",
+          "requester_device_id",
+          "target_device_id",
+          "target_device_public_key",
+          "challenge.id",
+          "challenge.nonce"
+        ],
+        "target_decrypts_before_token_storage": true,
+        "target_stores_token_in_secure_storage": true,
+        "requester_ui_state": "encrypted_delivery_created",
+        "target_ui_state": "token_ready_after_decrypt"
+      }
+    },
+    "keystore": {
+      "provider": "AndroidKeyStore",
+      "min_api_level": 23,
+      "use_hardware_backed_when_available": true,
+      "use_strongbox_when_available": true,
+      "private_keys_generated_in_keystore": true,
+      "private_keys_non_exportable": true
+    },
+    "backup": {
+      "android_allow_backup": false,
+      "cloud_backup_excluded": true,
+      "adb_backup_excluded": true
+    },
+    "telemetry": {
+      "logs_secret_material": false,
+      "crash_reports_include_secret_material": false,
+      "clipboard_export_allowed": false,
+      "debug_export_allowed": false
+    },
+    "secrets": {
+      "lifecycle_auth_token": {
+        "secret": "lifecycle_auth_token",
+        "android_keystore_alias": "phantom.lifecycle.lifecycle.auth.token",
+        "storage_mode": "keystore-encrypted-secret",
+        "plaintext_at_rest": false,
+        "exportable": false,
+        "cloud_backup": false,
+        "adb_backup": false,
+        "logs_plaintext": false,
+        "requires_device_unlock": true,
+        "user_auth_required": true,
+        "auth_validity_window_sec": 0,
+        "invalidated_by_biometric_enrollment": true
+      },
+      "signing_private_key": {
+        "secret": "signing_private_key",
+        "android_keystore_alias": "phantom.lifecycle.signing.private.key",
+        "storage_mode": "keystore-generated-private-key",
+        "plaintext_at_rest": false,
+        "exportable": false,
+        "cloud_backup": false,
+        "adb_backup": false,
+        "logs_plaintext": false,
+        "requires_device_unlock": true,
+        "user_auth_required": true,
+        "auth_validity_window_sec": 0,
+        "invalidated_by_biometric_enrollment": true
+      },
+      "device_private_key": {
+        "secret": "device_private_key",
+        "android_keystore_alias": "phantom.lifecycle.device.private.key",
+        "storage_mode": "keystore-generated-private-key",
+        "plaintext_at_rest": false,
+        "exportable": false,
+        "cloud_backup": false,
+        "adb_backup": false,
+        "logs_plaintext": false,
+        "requires_device_unlock": true,
+        "user_auth_required": true,
+        "auth_validity_window_sec": 0,
+        "invalidated_by_biometric_enrollment": true
+      }
+    }
+  },
+  "negative_adapters": [
+    {
+      "name": "android-weak-token-storage",
+      "adapter": {
+        "v": 1,
+        "platform": "android",
+        "native_contract": {
+          "v": 1,
+          "platform": "android",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "keystore": {
+          "provider": "AndroidKeyStore",
+          "min_api_level": 23,
+          "use_hardware_backed_when_available": true,
+          "use_strongbox_when_available": true,
+          "private_keys_generated_in_keystore": true,
+          "private_keys_non_exportable": true
+        },
+        "backup": {
+          "android_allow_backup": false,
+          "cloud_backup_excluded": true,
+          "adb_backup_excluded": true
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "lifecycle_auth_token": {
+            "secret": "lifecycle_auth_token",
+            "android_keystore_alias": "token",
+            "storage_mode": "plaintext-shared-preferences",
+            "plaintext_at_rest": true,
+            "exportable": false,
+            "cloud_backup": true,
+            "adb_backup": false,
+            "logs_plaintext": true,
+            "requires_device_unlock": false,
+            "user_auth_required": false,
+            "auth_validity_window_sec": 900,
+            "invalidated_by_biometric_enrollment": false
+          },
+          "signing_private_key": {
+            "secret": "signing_private_key",
+            "android_keystore_alias": "phantom.lifecycle.signing.private.key",
+            "storage_mode": "keystore-generated-private-key",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          },
+          "device_private_key": {
+            "secret": "device_private_key",
+            "android_keystore_alias": "phantom.lifecycle.device.private.key",
+            "storage_mode": "keystore-generated-private-key",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "secret_alias_invalid",
+        "secret_storage_mode_mismatch",
+        "secret_plaintext_at_rest",
+        "secret_backup_enabled",
+        "secret_logs_plaintext",
+        "secret_not_device_unlock_bound",
+        "secret_user_auth_missing",
+        "secret_auth_window_too_long",
+        "secret_not_invalidated_by_biometric_enrollment"
+      ]
+    },
+    {
+      "name": "android-exportable-private-keys",
+      "adapter": {
+        "v": 1,
+        "platform": "android",
+        "native_contract": {
+          "v": 1,
+          "platform": "android",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "keystore": {
+          "provider": "AndroidKeyStore",
+          "min_api_level": 22,
+          "use_hardware_backed_when_available": false,
+          "use_strongbox_when_available": false,
+          "private_keys_generated_in_keystore": false,
+          "private_keys_non_exportable": false
+        },
+        "backup": {
+          "android_allow_backup": false,
+          "cloud_backup_excluded": true,
+          "adb_backup_excluded": true
+        },
+        "telemetry": {
+          "logs_secret_material": false,
+          "crash_reports_include_secret_material": false,
+          "clipboard_export_allowed": false,
+          "debug_export_allowed": false
+        },
+        "secrets": {
+          "lifecycle_auth_token": {
+            "secret": "lifecycle_auth_token",
+            "android_keystore_alias": "phantom.lifecycle.lifecycle.auth.token",
+            "storage_mode": "keystore-encrypted-secret",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          },
+          "signing_private_key": {
+            "secret": "signing_private_key",
+            "android_keystore_alias": "phantom.lifecycle.signing.private.key",
+            "storage_mode": "keystore-encrypted-secret",
+            "plaintext_at_rest": false,
+            "exportable": true,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          },
+          "device_private_key": {
+            "secret": "device_private_key",
+            "android_keystore_alias": "phantom.lifecycle.device.private.key",
+            "storage_mode": "keystore-encrypted-secret",
+            "plaintext_at_rest": false,
+            "exportable": true,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "min_api_level_too_low",
+        "hardware_backing_not_preferred",
+        "strongbox_not_preferred",
+        "private_keys_not_keystore_generated",
+        "private_keys_exportable",
+        "secret_storage_mode_mismatch",
+        "secret_exportable",
+        "secret_storage_mode_mismatch",
+        "secret_exportable"
+      ]
+    },
+    {
+      "name": "android-backup-and-telemetry-leaks",
+      "adapter": {
+        "v": 1,
+        "platform": "android",
+        "native_contract": {
+          "v": 1,
+          "platform": "android",
+          "secure_storage": {
+            "lifecycle_auth_token": {
+              "secret": "lifecycle_auth_token",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "signing_private_key": {
+              "secret": "signing_private_key",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            },
+            "device_private_key": {
+              "secret": "device_private_key",
+              "backend": "android-keystore",
+              "plaintext_at_rest": false,
+              "exportable": false,
+              "cloud_sync": false,
+              "system_backup": false,
+              "scoped_to_device_unlock": true
+            }
+          },
+          "local_confirmation": {
+            "supported_kinds": [
+              "native-local-auth"
+            ],
+            "max_confirmation_age_ms": 300000,
+            "challenge_bound": true,
+            "confirmation_nonce_signed": true,
+            "confirmed_at_signed": true,
+            "signs_after_confirmation": true,
+            "requires_local_user_presence": true,
+            "uses_platform_local_auth_when_available": true,
+            "rejects_remote_or_background_confirmation": true,
+            "signed_payload_fields": [
+              "payload.action",
+              "payload.account_id",
+              "payload.requester_device_id",
+              "payload.target_device_id",
+              "payload.challenge.id",
+              "payload.challenge.nonce",
+              "payload.delivery",
+              "payload.user_confirmation.kind",
+              "payload.user_confirmation.confirmed_at",
+              "payload.user_confirmation.nonce"
+            ]
+          },
+          "linked_device_delivery": {
+            "encryption": "ECDH-P256-AES-GCM-SHA256",
+            "requester_plaintext_token": "forbidden",
+            "target_plaintext_token": "after_local_decrypt_only",
+            "validates_delivery_context_fields": [
+              "action",
+              "account_id",
+              "requester_device_id",
+              "target_device_id",
+              "target_device_public_key",
+              "challenge.id",
+              "challenge.nonce"
+            ],
+            "target_decrypts_before_token_storage": true,
+            "target_stores_token_in_secure_storage": true,
+            "requester_ui_state": "encrypted_delivery_created",
+            "target_ui_state": "token_ready_after_decrypt"
+          }
+        },
+        "keystore": {
+          "provider": "AndroidKeyStore",
+          "min_api_level": 23,
+          "use_hardware_backed_when_available": true,
+          "use_strongbox_when_available": true,
+          "private_keys_generated_in_keystore": true,
+          "private_keys_non_exportable": true
+        },
+        "backup": {
+          "android_allow_backup": true,
+          "cloud_backup_excluded": false,
+          "adb_backup_excluded": false
+        },
+        "telemetry": {
+          "logs_secret_material": true,
+          "crash_reports_include_secret_material": true,
+          "clipboard_export_allowed": true,
+          "debug_export_allowed": true
+        },
+        "secrets": {
+          "lifecycle_auth_token": {
+            "secret": "lifecycle_auth_token",
+            "android_keystore_alias": "phantom.lifecycle.lifecycle.auth.token",
+            "storage_mode": "keystore-encrypted-secret",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          },
+          "signing_private_key": {
+            "secret": "signing_private_key",
+            "android_keystore_alias": "phantom.lifecycle.signing.private.key",
+            "storage_mode": "keystore-generated-private-key",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          },
+          "device_private_key": {
+            "secret": "device_private_key",
+            "android_keystore_alias": "phantom.lifecycle.device.private.key",
+            "storage_mode": "keystore-generated-private-key",
+            "plaintext_at_rest": false,
+            "exportable": false,
+            "cloud_backup": false,
+            "adb_backup": false,
+            "logs_plaintext": false,
+            "requires_device_unlock": true,
+            "user_auth_required": true,
+            "auth_validity_window_sec": 0,
+            "invalidated_by_biometric_enrollment": true
+          }
+        }
+      },
+      "expected_issue_statuses": [
+        "backup_enabled",
+        "telemetry_leaks_secrets"
+      ]
+    }
+  ]
+}

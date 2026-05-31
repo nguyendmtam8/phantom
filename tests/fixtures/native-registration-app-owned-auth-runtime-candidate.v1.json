@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "kind": "phantom-native-registration-app-owned-auth-runtime-candidate-fixture",
+  "declaration": {
+    "v": 1,
+    "kind": "phantom-native-registration-app-owned-auth-runtime-candidate",
+    "phase": "native_phase_a_protocol_compatible_app_shells",
+    "status": "disabled_app_owned_auth_runtime_candidate",
+    "currentRuntimeState": "unmounted_disabled",
+    "futureEndpoint": "POST /api/native/identity-devices/register",
+    "authScheme": "Phantom-App-Device-V1",
+    "contextPolicy": "app_owned_hash_only_auth_context",
+    "ownershipPolicy": "active_identity_device_and_active_app_account_required",
+    "bindingPolicy": "bind_auth_context_to_registration_intent_hash",
+    "localConfirmationPolicy": "local_confirmation_ref_required_before_runtime_registration",
+    "failurePolicy": "fail_closed_before_registration_mutation",
+    "runtimeNetworkAccess": "forbidden",
+    "nativeRegistrationRouteMount": "forbidden",
+    "serverAuthMutation": "forbidden",
+    "serverRegistrationMutation": "forbidden",
+    "telegramAuthDependency": "forbidden",
+    "tokenIssuance": "disabled",
+    "plaintextTokenReturn": "forbidden",
+    "plaintextTokenStorage": "forbidden",
+    "privateMaterialAccess": "forbidden",
+    "privateKeyExport": "forbidden",
+    "rawIdentifierDiagnostics": "forbidden",
+    "persistentAuthLogs": "forbidden",
+    "productionMutation": "forbidden",
+    "requiredAuthChecks": [
+      "authorization_scheme_phantom_app_device_v1",
+      "hash_only_token_resolution",
+      "active_identity_device_required",
+      "active_app_account_required",
+      "registration_intent_binding_hash_required",
+      "local_confirmation_ref_required",
+      "telegram_artifacts_rejected_before_resolver",
+      "auth_context_redacted_before_registration"
+    ],
+    "requiredFailures": [
+      "auth_required",
+      "auth_invalid",
+      "auth_context_rejected",
+      "account_ownership_conflict",
+      "account_identity_key_mismatch",
+      "device_id_conflict"
+    ],
+    "requiredEvidence": [
+      "app_owned_auth_context_surface_checked",
+      "hash_only_token_resolver_contract_checked",
+      "active_app_account_ownership_checked",
+      "active_identity_device_ownership_checked",
+      "telegram_auth_rejection_checked",
+      "registration_intent_binding_checked",
+      "local_confirmation_reference_checked",
+      "runtime_mount_absent",
+      "verify_wiring_present",
+      "docs_wiring_present"
+    ],
+    "protocolRefs": [
+      "docs/NATIVE_REGISTRATION_APP_OWNED_AUTH_RUNTIME_CANDIDATE.md",
+      "docs/NATIVE_REGISTRATION_ENABLEMENT_GATE.md",
+      "docs/NATIVE_REGISTRATION_REQUEST_RESPONSE_CONTRACT.md",
+      "docs/LIFECYCLE_API_AUTH_AND_RATE_LIMIT.md",
+      "native/shared/app-shell/nativeRegistrationAuthContextSurface.mjs",
+      "native/shared/app-shell/nativeRegistrationAppOwnedAuthRuntimeCandidate.mjs",
+      "src/services/deviceLifecycleAppAuth.ts",
+      "src/services/deviceLifecycleAppTokenResolver.ts",
+      "src/services/appAccountService.ts",
+      "tests/fixtures/native-registration-app-owned-auth-runtime-candidate.v1.json"
+    ],
+    "forbiddenRuntimeMarkers": [
+      "createNativeRegistrationRuntimeRouter(",
+      "mountNativeRegistrationRoute(",
+      "nativeRegistrationAppOwnedAuthRuntime: enabled",
+      "nativeRegistrationRuntimeNetworkAccess: enabled",
+      "nativeRegistrationTelegramAuthDependency: enabled",
+      "nativeRegistrationPlaintextTokenReturn: enabled",
+      "POST /api/native/identity-devices/register mounted"
+    ]
+  },
+  "authContext": {
+    "scheme": "Phantom-App-Device-V1",
+    "account_id_ref": "hashref:acct_alice_vector",
+    "device_id_ref": "hashref:dev_alice_phone",
+    "active_identity_device_ref": "hashref:identity-device-active-vector",
+    "active_app_account_ref": "hashref:app-account-active-vector",
+    "token_hash_ref": "sha256:token-hash-reference-only",
+    "registration_intent_binding_hash": "sha256:registration-intent-binding-vector",
+    "local_confirmation_ref": "local-confirmation:nreg_confirm_vector_01",
+    "telegram_init_data": null,
+    "plaintext_token": null
+  },
+  "successContext": {
+    "ok": true,
+    "status": "auth_context_ready_without_token_exposure",
+    "account_ref": "hashref:acct_alice_vector",
+    "device_ref": "hashref:dev_alice_phone",
+    "token": null,
+    "plaintext_token": null
+  },
+  "failureMappings": {
+    "auth_required": {
+      "http_status": 401,
+      "retryable": false
+    },
+    "auth_invalid": {
+      "http_status": 401,
+      "retryable": false
+    },
+    "auth_context_rejected": {
+      "http_status": 401,
+      "retryable": false
+    },
+    "account_ownership_conflict": {
+      "http_status": 409,
+      "retryable": false
+    },
+    "account_identity_key_mismatch": {
+      "http_status": 409,
+      "retryable": false
+    },
+    "device_id_conflict": {
+      "http_status": 409,
+      "retryable": false
+    }
+  },
+  "evidenceSnapshot": [
+    "app_owned_auth_context_surface_checked",
+    "hash_only_token_resolver_contract_checked",
+    "active_app_account_ownership_checked",
+    "active_identity_device_ownership_checked",
+    "telegram_auth_rejection_checked",
+    "registration_intent_binding_checked",
+    "local_confirmation_reference_checked",
+    "runtime_mount_absent",
+    "verify_wiring_present",
+    "docs_wiring_present"
+  ],
+  "rejectionVectors": {
+    "telegramAuthArtifact": {
+      "header": "X-Init-Data",
+      "expected": "auth_invalid_before_resolver"
+    },
+    "plaintextTokenExposure": {
+      "plaintext_token": "forbidden"
+    },
+    "missingActiveAppAccount": {
+      "active_app_account_ref": null
+    },
+    "missingLocalConfirmation": {
+      "local_confirmation_ref": null
+    },
+    "mountedRuntimeRoute": {
+      "sourceMarker": "mountNativeRegistrationRoute("
+    }
+  }
+}

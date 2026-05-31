@@ -1,0 +1,93 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-ux-harness-fixtures",
+  "required_native_ux_artifacts_status": "native_ux_artifacts_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_categories": [
+    "local_confirmation_ux",
+    "linked_device_decrypt_ux",
+    "recovery_rollback_ux",
+    "release_artifacts"
+  ],
+  "required_platform_signals": {
+    "android": [
+      "Android Keystore",
+      "BiometricPrompt",
+      "native-local-auth"
+    ],
+    "ios": [
+      "iOS Keychain",
+      "LAContext",
+      "Secure Enclave when available"
+    ],
+    "desktop": [
+      "desktop OS credential vault",
+      "Windows Hello",
+      "macOS LocalAuthentication",
+      "Linux explicit local confirmation"
+    ]
+  },
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_ux_harness",
+    "native_token_bootstrap_ux_harness",
+    "runnable Android/iOS/desktop UX harness declarations",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_ux_harness",
+    "npm run check:token-bootstrap-native-ux-harness",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_UX_HARNESS=0",
+    "native_token_bootstrap_ux_harness",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-desktop-harness",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-background-approval",
+      "expected_issue_statuses": [
+        "local_confirmation_requirement_missing"
+      ]
+    },
+    {
+      "name": "ios-public-issuance-enabled",
+      "expected_issue_statuses": [
+        "public_issuance_enabled"
+      ]
+    },
+    {
+      "name": "desktop-network-mutation",
+      "expected_issue_statuses": [
+        "network_or_mutation_allowed"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

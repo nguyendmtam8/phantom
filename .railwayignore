@@ -1,0 +1,35 @@
+# Railway builds the backend with `npm ci && npm run build` and runs
+# `node dist/bot.js`, so only src/, static/, and the package/tsconfig files are
+# needed in the uploaded context. Everything below is rebuilt, irrelevant to the
+# server, or secret.
+
+# Reinstalled / rebuilt on Railway
+node_modules/
+dist/
+
+# Mobile app, native scaffold, mini-app, and tests — not part of the backend
+apps/
+native/
+mini-app/
+tests/
+
+# Repo tooling / docs / local state
+.git/
+.github/
+.claude/
+.codex-tmp/
+.tmp/
+docs/
+
+# Secrets and local config — provided to Railway as service variables instead
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# Logs and archives
+*.log
+*.tar.gz

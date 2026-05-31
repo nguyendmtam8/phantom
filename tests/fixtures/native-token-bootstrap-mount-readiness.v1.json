@@ -1,0 +1,58 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-mount-readiness-fixtures",
+  "current_public_state": "absent",
+  "next_allowed_state": "auth_preflight_only",
+  "route_prefix": "/api/me/device-lifecycle/token-bootstrap",
+  "challenge_path": "/api/me/device-lifecycle/token-bootstrap/challenges",
+  "submit_path": "/api/me/device-lifecycle/token-bootstrap",
+  "required_api_preconditions": [
+    "app_owned_account_session_auth",
+    "telegram_bridge_auth_rejected",
+    "bounded_json_body",
+    "per_account_rate_limit",
+    "canonical_signed_bootstrap_envelope",
+    "trusted_signer_ownership",
+    "one_time_challenge",
+    "fresh_local_confirmation",
+    "transactional_token_issue_or_rotate",
+    "no_plaintext_linked_device_token"
+  ],
+  "required_review_items": [
+    "native_client_release_evidence_reviewed",
+    "platform_secure_storage_tests_reviewed",
+    "platform_local_auth_tests_reviewed",
+    "linked_device_encrypted_delivery_ux_reviewed",
+    "token_issue_transaction_reviewed",
+    "production_mounted_auth_preflight_smoke_planned",
+    "logging_redaction_reviewed",
+    "rollback_plan_documented"
+  ],
+  "required_source_components": [
+    "public-server",
+    "auth-preflight-harness",
+    "route-factory",
+    "runtime-wiring",
+    "smoke-script",
+    "verify-script",
+    "ci-workflow",
+    "deploy-script"
+  ],
+  "forbidden_public_server_references": [
+    "deviceLifecycleTokenBootstrapRoutes",
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "/api/me/device-lifecycle/token-bootstrap/challenges",
+    "/api/me/device-lifecycle/token-bootstrap"
+  ],
+  "forbidden_auth_preflight_harness_references": [
+    "issueChallenge",
+    "submitBootstrap",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransaction",
+    "issueDeviceLifecycleAppToken",
+    "rotateDeviceLifecycleAppToken"
+  ]
+}

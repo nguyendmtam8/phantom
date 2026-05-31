@@ -1,0 +1,83 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-protocol-adapters-fixtures",
+  "required_native_protocol_package_status": "native_protocol_package_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_surfaces": [
+    "protocol_package_import",
+    "bootstrap_intent_builder",
+    "challenge_display_view_model",
+    "local_confirmation_gate",
+    "linked_device_delivery_decoder",
+    "recovery_rollback_view_model"
+  ],
+  "required_contract_markers": [
+    "native_protocol_adapters",
+    "platform-local native token-bootstrap protocol adapters",
+    "adapter declarations consume the shared native protocol package",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_protocol_adapters",
+    "npm run check:token-bootstrap-native-protocol-adapters",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_PROTOCOL_ADAPTERS=0",
+    "platform-local native token-bootstrap protocol adapters",
+    "challenge_submit_public/disabled"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-desktop-adapter",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-shared-package-drift",
+      "expected_issue_statuses": [
+        "shared_package_mismatch"
+      ]
+    },
+    {
+      "name": "ios-public-issuance-enabled",
+      "expected_issue_statuses": [
+        "public_issuance_enabled"
+      ]
+    },
+    {
+      "name": "desktop-persistent-storage-write",
+      "expected_issue_statuses": [
+        "persistent_storage_write_allowed"
+      ]
+    },
+    {
+      "name": "native-protocol-package-not-ready",
+      "expected_issue_statuses": [
+        "native_protocol_package_not_ready"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

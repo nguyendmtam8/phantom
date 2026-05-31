@@ -1,0 +1,242 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-bridge-api-scenario-harness-fixtures",
+  "required_native_local_confirmation_bridge_api_stubs_status": "native_local_confirmation_bridge_api_stubs_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_callback_trace": [
+    {
+      "index": 1,
+      "callback": "load_challenge_readonly_bridge",
+      "phase": "challenge_read",
+      "outcome": "challenge_loaded_readonly",
+      "localOnly": true
+    },
+    {
+      "index": 2,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_review_challenge",
+      "outcome": "platform_local_auth_prompt",
+      "localOnly": true
+    },
+    {
+      "index": 3,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_load_challenge",
+      "outcome": "challenge_loaded_readonly",
+      "localOnly": true
+    },
+    {
+      "index": 4,
+      "callback": "start_platform_local_auth_bridge",
+      "phase": "platform_local_auth",
+      "outcome": "awaiting_local_confirmation",
+      "localOnly": true
+    },
+    {
+      "index": 5,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_local_auth_success",
+      "outcome": "explicit_approve_or_cancel",
+      "localOnly": true
+    },
+    {
+      "index": 6,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_local_auth_success",
+      "outcome": "local_confirmation_approved",
+      "localOnly": true
+    },
+    {
+      "index": 7,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_explicit_approval",
+      "outcome": "signed_envelope_ready_local_only",
+      "localOnly": true
+    },
+    {
+      "index": 8,
+      "callback": "build_signed_envelope_local_only_bridge",
+      "phase": "local_only_signing_preview",
+      "outcome": "signing_envelope_local_only",
+      "localOnly": true
+    },
+    {
+      "index": 9,
+      "callback": "prepare_encrypted_delivery_preview_bridge",
+      "phase": "encrypted_delivery_preview",
+      "outcome": "awaiting_encrypted_delivery",
+      "localOnly": true
+    },
+    {
+      "index": 10,
+      "callback": "rollback_to_disabled_bridge",
+      "phase": "rollback_to_disabled",
+      "outcome": "rollback_to_disabled",
+      "localOnly": true
+    }
+  ],
+  "forbidden_bridge_callbacks": [
+    "issue_challenge_bridge",
+    "submit_signed_envelope_bridge",
+    "issue_lifecycle_token_bridge",
+    "rotate_lifecycle_token_bridge",
+    "persist_lifecycle_token_bridge",
+    "network_request_bridge",
+    "background_signing_bridge",
+    "auto_approve_bridge"
+  ],
+  "required_source_files": [
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiScenarioHarness.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiScenarioHarness.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiScenarioHarness.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiScenarioHarness.mjs",
+    "native/android/token-bootstrap/NativeLocalConfirmationBridgeAdapter.kt",
+    "native/ios/token-bootstrap/NativeLocalConfirmationBridgeAdapter.swift",
+    "native/desktop/token-bootstrap/NativeLocalConfirmationBridgeAdapter.ts",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeAdapter.mjs"
+  ],
+  "required_scenario_source_markers": [
+    "native_local_confirmation_bridge_api_scenario_harness",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_API_SCENARIO_HARNESS",
+    "deterministic_callback_trace",
+    "local_in_process_native_bridge",
+    "challenge_submit_public/disabled",
+    "load_challenge_readonly_bridge",
+    "start_platform_local_auth_bridge",
+    "reduce_screen_event_bridge",
+    "reduce_sdk_event_bridge",
+    "build_signed_envelope_local_only_bridge",
+    "prepare_encrypted_delivery_preview_bridge",
+    "rollback_to_disabled_bridge",
+    "no_network_access",
+    "no_production_mutation",
+    "no_public_token_issuance",
+    "no_submit_action"
+  ],
+  "forbidden_scenario_source_markers": [
+    "submitSignedEnvelope",
+    "issueLifecycleToken",
+    "rotateLifecycleToken",
+    "persistLifecycleToken",
+    "issueChallenge",
+    "networkRequestBridge",
+    "backgroundSigningBridge",
+    "autoApproveBridge",
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket",
+    "axios",
+    "net.request",
+    "URLSession",
+    "HttpURLConnection",
+    "OkHttpClient",
+    "Retrofit",
+    "SharedPreferences",
+    "UserDefaults",
+    "localStorage",
+    "sessionStorage",
+    "indexedDB",
+    "writeFile",
+    "writeFileSync",
+    "mkdirSync",
+    "keytar.setPassword",
+    "safeStorage.encryptString"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_bridge_api_scenario_harness",
+    "deterministic native bridge API scenario harness",
+    "callback trace",
+    "checked bridge API stubs",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance",
+    "no submit action"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_bridge_api_scenario_harness",
+    "npm run check:token-bootstrap-native-local-confirmation-bridge-api-scenario-harness",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_API_SCENARIO_HARNESS=0",
+    "deterministic native bridge API scenario harness",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "bridge-api-stubs-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_bridge_api_stubs_not_ready"
+      ]
+    },
+    {
+      "name": "missing-ios-scenario-harness",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-bridge-api-stub-drift",
+      "expected_issue_statuses": [
+        "bridge_api_stub_mismatch"
+      ]
+    },
+    {
+      "name": "ios-callback-trace-order-drift",
+      "expected_issue_statuses": [
+        "callback_trace_order_mismatch"
+      ]
+    },
+    {
+      "name": "desktop-public-issuance-enabled",
+      "expected_issue_statuses": [
+        "public_issuance_enabled"
+      ]
+    },
+    {
+      "name": "forbidden-submit-callback",
+      "expected_issue_statuses": [
+        "forbidden_bridge_callback_present"
+      ]
+    },
+    {
+      "name": "missing-rollback-callback",
+      "expected_issue_statuses": [
+        "callback_trace_order_mismatch"
+      ]
+    },
+    {
+      "name": "missing-scenario-source-marker",
+      "expected_issue_statuses": [
+        "scenario_source_marker_missing"
+      ]
+    },
+    {
+      "name": "forbidden-scenario-network-client",
+      "expected_issue_statuses": [
+        "scenario_source_forbidden_marker"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

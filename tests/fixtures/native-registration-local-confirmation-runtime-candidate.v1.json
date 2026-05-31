@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "kind": "phantom-native-registration-local-confirmation-runtime-candidate-fixture",
+  "declaration": {
+    "v": 1,
+    "kind": "phantom-native-registration-local-confirmation-runtime-candidate",
+    "phase": "native_phase_a_protocol_compatible_app_shells",
+    "status": "disabled_local_confirmation_runtime_candidate",
+    "currentRuntimeState": "unmounted_disabled",
+    "futureEndpoint": "POST /api/native/identity-devices/register",
+    "confirmationPolicy": "local_user_present_single_use_confirmation",
+    "bindingPolicy": "bind_confirmation_to_registration_intent_and_auth_context",
+    "freshnessPolicy": "fresh_confirmation_window_required",
+    "failurePolicy": "fail_closed_before_registration_mutation",
+    "runtimeNetworkAccess": "forbidden",
+    "nativeRegistrationRouteMount": "forbidden",
+    "serverRegistrationMutation": "forbidden",
+    "telegramAuthDependency": "forbidden",
+    "tokenIssuance": "disabled",
+    "plaintextTokenReturn": "forbidden",
+    "plaintextTokenStorage": "forbidden",
+    "privateMaterialAccess": "forbidden",
+    "privateKeyExport": "forbidden",
+    "rawIdentifierDiagnostics": "forbidden",
+    "persistentConfirmationLogs": "forbidden",
+    "productionMutation": "forbidden",
+    "requiredConfirmationChecks": [
+      "local_user_presence_required",
+      "confirmation_bound_to_registration_intent_hash",
+      "confirmation_bound_to_auth_context_hash",
+      "fresh_confirmation_window_required",
+      "single_use_confirmation_ref",
+      "background_confirmation_forbidden",
+      "remote_confirmation_forbidden",
+      "confirmation_diagnostics_redacted"
+    ],
+    "requiredFailures": [
+      "local_confirmation_required",
+      "local_confirmation_stale",
+      "local_confirmation_mismatch",
+      "local_confirmation_replayed",
+      "local_confirmation_cancelled",
+      "local_confirmation_unavailable"
+    ],
+    "requiredEvidence": [
+      "local_user_presence_checked",
+      "registration_intent_binding_checked",
+      "auth_context_binding_checked",
+      "freshness_window_checked",
+      "single_use_ref_checked",
+      "background_remote_bypass_rejected",
+      "runtime_mount_absent",
+      "verify_wiring_present",
+      "docs_wiring_present"
+    ],
+    "protocolRefs": [
+      "docs/NATIVE_REGISTRATION_LOCAL_CONFIRMATION_RUNTIME_CANDIDATE.md",
+      "docs/NATIVE_REGISTRATION_ENABLEMENT_GATE.md",
+      "docs/NATIVE_REGISTRATION_APP_OWNED_AUTH_RUNTIME_CANDIDATE.md",
+      "native/shared/app-shell/nativeRegistrationLocalConfirmationRuntimeCandidate.mjs",
+      "tests/fixtures/native-registration-local-confirmation-runtime-candidate.v1.json"
+    ],
+    "forbiddenRuntimeMarkers": [
+      "createNativeRegistrationRuntimeRouter(",
+      "mountNativeRegistrationRoute(",
+      "nativeRegistrationLocalConfirmationRuntime: enabled",
+      "nativeRegistrationRuntimeNetworkAccess: enabled",
+      "nativeRegistrationBackgroundConfirmation: enabled",
+      "nativeRegistrationRemoteConfirmation: enabled",
+      "POST /api/native/identity-devices/register mounted"
+    ]
+  },
+  "confirmationContext": {
+    "ref": "local-confirmation:nreg_confirm_vector_01",
+    "user_presence": "local_user_present",
+    "registration_intent_binding_hash": "sha256:registration-intent-binding-vector",
+    "auth_context_binding_hash": "sha256:auth-context-binding-vector",
+    "issued_at_monotonic_ms": 1000,
+    "expires_at_monotonic_ms": 61000,
+    "consumed": false,
+    "remote_confirmation": false,
+    "background_confirmation": false
+  },
+  "successContext": {
+    "ok": true,
+    "status": "local_confirmation_ready_without_token_exposure",
+    "confirmation_ref": "local-confirmation:nreg_confirm_vector_01",
+    "token": null,
+    "plaintext_token": null
+  },
+  "failureMappings": {
+    "local_confirmation_required": {
+      "retryable": false
+    },
+    "local_confirmation_stale": {
+      "retryable": true
+    },
+    "local_confirmation_mismatch": {
+      "retryable": false
+    },
+    "local_confirmation_replayed": {
+      "retryable": false
+    },
+    "local_confirmation_cancelled": {
+      "retryable": true
+    },
+    "local_confirmation_unavailable": {
+      "retryable": true
+    }
+  },
+  "evidenceSnapshot": [
+    "local_user_presence_checked",
+    "registration_intent_binding_checked",
+    "auth_context_binding_checked",
+    "freshness_window_checked",
+    "single_use_ref_checked",
+    "background_remote_bypass_rejected",
+    "runtime_mount_absent",
+    "verify_wiring_present",
+    "docs_wiring_present"
+  ],
+  "rejectionVectors": {
+    "staleConfirmation": {
+      "expires_at_monotonic_ms": 999
+    },
+    "mismatchedIntentBinding": {
+      "registration_intent_binding_hash": "sha256:mismatch"
+    },
+    "replayedConfirmation": {
+      "consumed": true
+    },
+    "backgroundConfirmation": {
+      "background_confirmation": true
+    },
+    "mountedRuntimeRoute": {
+      "sourceMarker": "mountNativeRegistrationRoute("
+    }
+  }
+}

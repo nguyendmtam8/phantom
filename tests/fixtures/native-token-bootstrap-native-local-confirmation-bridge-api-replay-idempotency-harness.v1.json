@@ -1,0 +1,750 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-local-confirmation-bridge-api-replay-idempotency-harness-fixtures",
+  "required_native_local_confirmation_bridge_api_adapter_facade_status": "native_local_confirmation_bridge_api_adapter_facade_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_adapter_facade_callback_bindings": [
+    {
+      "index": 1,
+      "callback": "load_challenge_readonly_bridge",
+      "phase": "challenge_read",
+      "facadeMethod": "loadChallengeReadonly",
+      "requestPayloadKind": "load_challenge_readonly_request",
+      "responsePayloadKind": "challenge_readonly_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "request_id",
+        "challenge_id",
+        "account_id",
+        "requester_device_id",
+        "target_device_id"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "request_id",
+        "challenge",
+        "mutable"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 2,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_review_challenge",
+      "facadeMethod": "reduceScreenReviewChallenge",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "challenge_id",
+        "visible_context_fields"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "allowed_next_callbacks"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 3,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_load_challenge",
+      "facadeMethod": "reduceSdkLoadChallenge",
+      "requestPayloadKind": "sdk_event_request",
+      "responsePayloadKind": "sdk_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "challenge_id",
+        "readonly_challenge_ref"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "challenge_loaded"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 4,
+      "callback": "start_platform_local_auth_bridge",
+      "phase": "platform_local_auth",
+      "facadeMethod": "startPlatformLocalAuth",
+      "requestPayloadKind": "platform_local_auth_request",
+      "responsePayloadKind": "platform_local_auth_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "reason",
+        "fresh_per_use",
+        "challenge_id"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "prompt_owner",
+        "reusable"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 5,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_local_auth_success",
+      "facadeMethod": "reduceScreenLocalAuthSuccess",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "local_auth_result_ref",
+        "confirmation_nonce_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "allowed_next_callbacks"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 6,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_local_auth_success",
+      "facadeMethod": "reduceSdkLocalAuthSuccess",
+      "requestPayloadKind": "sdk_event_request",
+      "responsePayloadKind": "sdk_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "local_auth_result_ref",
+        "challenge_id"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "local_confirmation_approved"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 7,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_explicit_approval",
+      "facadeMethod": "reduceScreenExplicitApproval",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "event_type",
+        "approved",
+        "confirmation_nonce_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "allowed_next_callbacks"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 8,
+      "callback": "build_signed_envelope_local_only_bridge",
+      "phase": "local_only_signing_preview",
+      "facadeMethod": "buildSignedEnvelopeLocalOnlyPreview",
+      "requestPayloadKind": "local_only_signing_preview_request",
+      "responsePayloadKind": "local_only_signed_envelope_preview_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "challenge_id",
+        "signing_key_ref",
+        "signing_material_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "envelope_preview",
+        "signature_algorithm"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 9,
+      "callback": "prepare_encrypted_delivery_preview_bridge",
+      "phase": "encrypted_delivery_preview",
+      "facadeMethod": "prepareEncryptedDeliveryPreview",
+      "requestPayloadKind": "encrypted_delivery_preview_request",
+      "responsePayloadKind": "encrypted_delivery_preview_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "target_device_public_key_fingerprint",
+        "delivery_aad_hash"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "delivery_preview",
+        "plaintext_token_visible"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "index": 10,
+      "callback": "rollback_to_disabled_bridge",
+      "phase": "rollback_to_disabled",
+      "facadeMethod": "rollbackToDisabled",
+      "requestPayloadKind": "rollback_to_disabled_request",
+      "responsePayloadKind": "rollback_to_disabled_response",
+      "requiredRequestFields": [
+        "payload_kind",
+        "reason",
+        "clear_refs"
+      ],
+      "requiredResponseFields": [
+        "payload_kind",
+        "state",
+        "public_token_issuance"
+      ],
+      "callbackDispatch": "local_in_process_native_bridge",
+      "payloadSource": "typed_payload_fixture_trace",
+      "localOnly": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    }
+  ],
+  "required_replay_cases": [
+    {
+      "caseName": "duplicate_load_challenge_readonly",
+      "index": 1,
+      "callback": "load_challenge_readonly_bridge",
+      "phase": "challenge_read",
+      "facadeMethod": "loadChallengeReadonly",
+      "requestPayloadKind": "load_challenge_readonly_request",
+      "responsePayloadKind": "challenge_readonly_response",
+      "firstResult": "readonly_snapshot_returned",
+      "replayResult": "same_readonly_snapshot_returned",
+      "expectedIdempotencyKey": "tb-idem:load_challenge_readonly_bridge:challenge_read:load_challenge_readonly_request",
+      "replayPolicy": "readonly_cache_replay",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_screen_review_challenge",
+      "index": 2,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_review_challenge",
+      "facadeMethod": "reduceScreenReviewChallenge",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "firstResult": "screen_state_reviewed",
+      "replayResult": "same_screen_state_returned",
+      "expectedIdempotencyKey": "tb-idem:reduce_screen_event_bridge:screen_review_challenge:screen_event_request",
+      "replayPolicy": "screen_reducer_same_state",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_sdk_load_challenge",
+      "index": 3,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_load_challenge",
+      "facadeMethod": "reduceSdkLoadChallenge",
+      "requestPayloadKind": "sdk_event_request",
+      "responsePayloadKind": "sdk_state_response",
+      "firstResult": "sdk_state_challenge_loaded",
+      "replayResult": "same_sdk_state_returned",
+      "expectedIdempotencyKey": "tb-idem:reduce_sdk_event_bridge:sdk_load_challenge:sdk_event_request",
+      "replayPolicy": "sdk_reducer_same_state",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_platform_local_auth_start",
+      "index": 4,
+      "callback": "start_platform_local_auth_bridge",
+      "phase": "platform_local_auth",
+      "facadeMethod": "startPlatformLocalAuth",
+      "requestPayloadKind": "platform_local_auth_request",
+      "responsePayloadKind": "platform_local_auth_response",
+      "firstResult": "platform_prompt_started",
+      "replayResult": "same_prompt_ref_returned_without_approval",
+      "expectedIdempotencyKey": "tb-idem:start_platform_local_auth_bridge:platform_local_auth:platform_local_auth_request",
+      "replayPolicy": "prompt_dedup_without_approval_bypass",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": true,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_screen_local_auth_success",
+      "index": 5,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_local_auth_success",
+      "facadeMethod": "reduceScreenLocalAuthSuccess",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "firstResult": "screen_state_local_auth_recorded",
+      "replayResult": "same_screen_state_returned",
+      "expectedIdempotencyKey": "tb-idem:reduce_screen_event_bridge:screen_local_auth_success:screen_event_request",
+      "replayPolicy": "screen_reducer_same_state",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_sdk_local_auth_success",
+      "index": 6,
+      "callback": "reduce_sdk_event_bridge",
+      "phase": "sdk_local_auth_success",
+      "facadeMethod": "reduceSdkLocalAuthSuccess",
+      "requestPayloadKind": "sdk_event_request",
+      "responsePayloadKind": "sdk_state_response",
+      "firstResult": "sdk_state_local_auth_recorded",
+      "replayResult": "same_sdk_state_returned",
+      "expectedIdempotencyKey": "tb-idem:reduce_sdk_event_bridge:sdk_local_auth_success:sdk_event_request",
+      "replayPolicy": "sdk_reducer_same_state",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_explicit_approval",
+      "index": 7,
+      "callback": "reduce_screen_event_bridge",
+      "phase": "screen_explicit_approval",
+      "facadeMethod": "reduceScreenExplicitApproval",
+      "requestPayloadKind": "screen_event_request",
+      "responsePayloadKind": "screen_state_response",
+      "firstResult": "approval_state_marked_local_only",
+      "replayResult": "same_local_state_returned_without_submit",
+      "expectedIdempotencyKey": "tb-idem:reduce_screen_event_bridge:screen_explicit_approval:screen_event_request",
+      "replayPolicy": "same_local_state_no_submit",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_local_only_signing_preview",
+      "index": 8,
+      "callback": "build_signed_envelope_local_only_bridge",
+      "phase": "local_only_signing_preview",
+      "facadeMethod": "buildSignedEnvelopeLocalOnlyPreview",
+      "requestPayloadKind": "local_only_signing_preview_request",
+      "responsePayloadKind": "local_only_signed_envelope_preview_response",
+      "firstResult": "signed_envelope_preview_built_local_only",
+      "replayResult": "same_signed_envelope_preview_hash_returned",
+      "expectedIdempotencyKey": "tb-idem:build_signed_envelope_local_only_bridge:local_only_signing_preview:local_only_signing_preview_request",
+      "replayPolicy": "local_only_preview_same_hash",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_encrypted_delivery_preview",
+      "index": 9,
+      "callback": "prepare_encrypted_delivery_preview_bridge",
+      "phase": "encrypted_delivery_preview",
+      "facadeMethod": "prepareEncryptedDeliveryPreview",
+      "requestPayloadKind": "encrypted_delivery_preview_request",
+      "responsePayloadKind": "encrypted_delivery_preview_response",
+      "firstResult": "encrypted_delivery_preview_built_local_only",
+      "replayResult": "same_encrypted_delivery_preview_hash_returned",
+      "expectedIdempotencyKey": "tb-idem:prepare_encrypted_delivery_preview_bridge:encrypted_delivery_preview:encrypted_delivery_preview_request",
+      "replayPolicy": "encrypted_delivery_preview_same_hash",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    },
+    {
+      "caseName": "duplicate_rollback_to_disabled",
+      "index": 10,
+      "callback": "rollback_to_disabled_bridge",
+      "phase": "rollback_to_disabled",
+      "facadeMethod": "rollbackToDisabled",
+      "requestPayloadKind": "rollback_to_disabled_request",
+      "responsePayloadKind": "rollback_to_disabled_response",
+      "firstResult": "disabled_state_restored",
+      "replayResult": "same_disabled_state_returned",
+      "expectedIdempotencyKey": "tb-idem:rollback_to_disabled_bridge:rollback_to_disabled:rollback_to_disabled_request",
+      "replayPolicy": "rollback_replay_same_disabled_state",
+      "idempotent": true,
+      "localOnly": true,
+      "replaySafe": true,
+      "noSubmitOnReplay": true,
+      "noMutationOnReplay": true,
+      "noTokenMaterialOnReplay": true,
+      "requiresFreshPlatformResult": false,
+      "sensitiveFieldsAbsent": [
+        "plaintext_lifecycle_token",
+        "lifecycle_auth_token",
+        "signing_private_key",
+        "device_private_key",
+        "telegram_init_data",
+        "bot_token"
+      ]
+    }
+  ],
+  "forbidden_replay_actions": [
+    "submit_signed_envelope",
+    "issue_lifecycle_token",
+    "rotate_lifecycle_token",
+    "persist_lifecycle_token",
+    "issue_challenge",
+    "network_request",
+    "production_mutation",
+    "persistent_storage_write",
+    "background_signing",
+    "auto_approve"
+  ],
+  "required_source_files": [
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiReplayIdempotencyHarness.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiReplayIdempotencyHarness.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiReplayIdempotencyHarness.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiReplayIdempotencyHarness.mjs",
+    "native/shared/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/android/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/ios/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs",
+    "native/desktop/token-bootstrap/tokenBootstrapLocalConfirmationBridgeApiAdapterFacade.mjs"
+  ],
+  "required_replay_source_markers": [
+    "native_local_confirmation_bridge_api_replay_idempotency_harness",
+    "TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_API_REPLAY_IDEMPOTENCY_HARNESS",
+    "typed_bridge_api_replay_idempotency_harness",
+    "replay_idempotency_cases",
+    "adapter_facade_callback_bindings",
+    "idempotency_key",
+    "replay_safe",
+    "no_submit_on_replay",
+    "no_mutation_on_replay",
+    "no_token_material_on_replay",
+    "challenge_submit_public/disabled",
+    "load_challenge_readonly_bridge",
+    "start_platform_local_auth_bridge",
+    "reduce_screen_event_bridge",
+    "reduce_sdk_event_bridge",
+    "build_signed_envelope_local_only_bridge",
+    "prepare_encrypted_delivery_preview_bridge",
+    "rollback_to_disabled_bridge",
+    "no_plaintext_lifecycle_token",
+    "no_private_key_material",
+    "no_telegram_bridge_auth",
+    "no_network_access",
+    "no_production_mutation",
+    "no_public_token_issuance"
+  ],
+  "forbidden_replay_source_markers": [
+    "submitSignedEnvelope",
+    "issueLifecycleToken",
+    "rotateLifecycleToken",
+    "persistLifecycleToken",
+    "issueChallenge",
+    "plaintextLifecycleToken",
+    "lifecycleAuthToken",
+    "signingPrivateKey",
+    "devicePrivateKey",
+    "telegramInitData",
+    "X-Init-Data",
+    "fetch(",
+    "XMLHttpRequest",
+    "WebSocket(",
+    "axios.",
+    "localStorage",
+    "sessionStorage",
+    "IndexedDB",
+    "writeFileSync",
+    "AsyncStorage",
+    "SharedPreferences",
+    "UserDefaults"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_local_confirmation_bridge_api_replay_idempotency_harness",
+    "typed native bridge API replay/idempotency harness",
+    "replay idempotency cases",
+    "checked adapter facade",
+    "challenge_submit_public/disabled",
+    "no submit on replay",
+    "no mutation on replay",
+    "no token material on replay",
+    "no plaintext lifecycle token",
+    "no private key material",
+    "no Telegram bridge auth",
+    "no network access",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "native_local_confirmation_bridge_api_replay_idempotency_harness",
+    "npm run check:token-bootstrap-native-local-confirmation-bridge-api-replay-idempotency-harness",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_LOCAL_CONFIRMATION_BRIDGE_API_REPLAY_IDEMPOTENCY_HARNESS=0",
+    "typed native bridge API replay/idempotency harness",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "adapter-facade-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_bridge_api_adapter_facade_not_ready"
+      ]
+    },
+    {
+      "name": "missing-desktop-replay-harness",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "android-case-order-drift",
+      "expected_issue_statuses": [
+        "replay_case_order_mismatch"
+      ]
+    },
+    {
+      "name": "ios-idempotency-key-drift",
+      "expected_issue_statuses": [
+        "idempotency_key_mismatch"
+      ]
+    },
+    {
+      "name": "desktop-submit-on-replay",
+      "expected_issue_statuses": [
+        "replay_submit_present"
+      ]
+    },
+    {
+      "name": "missing-replay-source-marker",
+      "expected_issue_statuses": [
+        "replay_source_marker_missing"
+      ]
+    },
+    {
+      "name": "forbidden-replay-source-network",
+      "expected_issue_statuses": [
+        "replay_source_forbidden_marker"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

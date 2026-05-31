@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="index, follow" />
+<title>Phantom — Privacy Policy &amp; Terms of Service</title>
+<style>
+  :root {
+    --bg: #000000;
+    --panel: #0c0d10;
+    --panel-2: #121419;
+    --border: #23262e;
+    --text: #e7e9ee;
+    --muted: #9aa0ab;
+    --accent: #7c9cff;
+    --accent-soft: #1a2030;
+    --th: #161922;
+    --maxw: 820px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  header.site .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-size: 18px;
+  }
+  .brand .dot { color: var(--accent); }
+  nav.toc { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+  nav.toc a {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--panel-2);
+  }
+  nav.toc a:hover { color: var(--text); border-color: var(--accent); text-decoration: none; }
+
+  main {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px 20px 96px;
+  }
+
+  section.doc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin: 28px 0;
+    scroll-margin-top: 84px;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 21px;
+    margin: 34px 0 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 84px;
+  }
+  section.doc > h2:first-of-type { border-top: none; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: var(--text); }
+  p, li { color: var(--text); }
+  .muted, .effective { color: var(--muted); }
+  .effective {
+    font-size: 14px;
+    margin: 0 0 18px;
+    padding: 8px 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: inline-block;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 0.88em;
+    color: #c8d2ff;
+  }
+  ul, ol { padding-left: 22px; }
+  li { margin: 5px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--th); color: var(--text); font-weight: 600; }
+  td { background: var(--panel-2); color: var(--muted); }
+  td strong { color: var(--text); }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+  }
+  .callout strong { color: var(--text); }
+
+  .backtop {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer.site {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  hr { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+  @media (max-width: 560px) {
+    section.doc { padding: 22px 18px; }
+    h1 { font-size: 25px; }
+    nav.toc { width: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="inner">
+    <span class="brand">Phantom<span class="dot">.</span> Legal</span>
+    <nav class="toc" aria-label="Document sections">
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Service</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- =================== PRIVACY POLICY =================== -->
+  <section class="doc" id="privacy">
+    <h1>Phantom Privacy Policy</h1>
+    <p class="effective"><strong>Effective date: {{EFFECTIVE_DATE}}</strong></p>
+
+    <p>Phantom (&ldquo;Phantom&rdquo;, &ldquo;the app&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) is a secure, end-to-end encrypted messenger for iOS and Android (bundle / package identifier <code>space.aeternia.phantom</code>). This Privacy Policy explains exactly what data the app and its servers do and do not collect, how that data is used, the legal basis for processing it, how long it is kept, and the rights you have over it.</p>
+
+    <div class="callout">We have designed Phantom so that the smallest possible amount of personal data ever reaches our servers. <strong>We cannot read your messages, your attachments, or your calls.</strong> This is not a promise about how we behave &mdash; it is a property of the cryptography described below.</div>
+
+    <h2>1. Who is responsible for your data (Data Controller)</h2>
+    <p>The data controller responsible for the limited personal data Phantom processes is the operator of the Phantom service.</p>
+    <ul>
+      <li><strong>Contact / Data Protection point of contact:</strong> <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a></li>
+    </ul>
+    <p>If you are in the European Economic Area (EEA), the United Kingdom, or another jurisdiction with comparable data-protection law, you may contact us using the address above to exercise any of the rights described in Section 9.</p>
+
+    <h2>2. The short version</h2>
+    <ul>
+      <li><strong>No phone number and no email address are required</strong> to create an account or to use Phantom.</li>
+      <li><strong>No message content, no attachment content, no voice/video call media, and no call recordings are ever stored on, or readable by, our servers.</strong> All of it is end-to-end encrypted on your device.</li>
+      <li>The server only ever <strong>relays encrypted data (&ldquo;ciphertext&rdquo;) in transit</strong> and routes calls. Messages and call sessions are <strong>ephemeral and self-destruct</strong>.</li>
+      <li>Your <strong>private cryptographic keys never leave your device.</strong> They are held in the operating system&rsquo;s secure storage (iOS Keychain / Android Keystore via Expo SecureStore).</li>
+      <li>We do <strong>not</strong> sell your data, we do <strong>not</strong> use it for advertising, and we do <strong>not</strong> track you across other apps or websites.</li>
+      <li>You can <strong>delete your account inside the app at any time</strong>, which erases your server-side records.</li>
+    </ul>
+
+    <h2>3. What we collect and store</h2>
+    <p>The list below is exhaustive for the Phantom service. It is written to map directly onto the Google Play <strong>Data Safety</strong> form and the Apple App Store <strong>privacy nutrition labels</strong>.</p>
+
+    <h3>3.1 Account identity data (stored on our server)</h3>
+    <p>When you register, the app generates a cryptographic identity on your device and registers the <strong>public</strong> parts with the server. The server stores only:</p>
+    <table>
+      <thead><tr><th>Data</th><th>What it is</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Account ID</strong></td><td>A random, app-generated identifier (not derived from any phone number, email, or device hardware ID).</td><td>To identify your account so others can reach you.</td></tr>
+        <tr><td><strong>Device identity / device / signing public keys</strong></td><td>The <strong>public</strong> halves of cryptographic key pairs. The matching <strong>private</strong> keys never leave your device.</td><td>To let your contacts verify they are talking to your device and to authenticate your devices to the service.</td></tr>
+        <tr><td><strong>Display name</strong> (optional)</td><td>A cosmetic, free-text label you choose. It may be left empty. It is not verified and is not used as a trust anchor.</td><td>Shown to people you talk to.</td></tr>
+        <tr><td><strong>Timestamps</strong></td><td>Account/device creation time and a &ldquo;last seen&rdquo; timestamp that is refreshed when your device authenticates.</td><td>Operating the service and managing device lifecycle.</td></tr>
+      </tbody>
+    </table>
+    <p>We do <strong>not</strong> store any private key, any password, any phone number, any email address, your contacts/address book, your real name, your precise or coarse location, or any advertising identifier.</p>
+
+    <h3>3.2 Authentication data (transient)</h3>
+    <p>To log in, your device proves it controls its private signing key by signing a one-time random challenge issued by the server.</p>
+    <ul>
+      <li>These <strong>login challenges</strong> are short-lived random values held in a temporary in-memory store (Redis) with a Time-To-Live of approximately <strong>5 minutes</strong>, and each challenge is <strong>consumed once</strong> and then discarded.</li>
+      <li>After a successful login, the server issues an <strong>opaque session token</strong> to your device. The server stores <strong>only a SHA-256 hash</strong> of that token, never the token itself, together with its expiry. Tokens are time-bounded (typically up to 7 days, capped at 30 days) and are revoked/rotated on re-authentication.</li>
+    </ul>
+
+    <h3>3.3 Message, attachment, and call data (end-to-end encrypted, ephemeral)</h3>
+    <p>This is the core of how Phantom works. <strong>The server never has the keys to read any of it.</strong></p>
+    <ul>
+      <li><strong>Text messages</strong> are encrypted on your device (AES-GCM with per-session keys) before they are sent. The server stores only <strong>ciphertext and a nonce</strong>, in temporary memory (Redis), bound to the session&rsquo;s lifetime, and capped per session. It is automatically purged when the session expires or is destroyed.</li>
+      <li><strong>Attachments</strong> (images, files, voice messages) are encrypted on your device before upload. The server stores <strong>only the ciphertext and an initialization vector (IV)</strong> &mdash; <strong>no filename, no media type, no size, no duration, no &ldquo;kind&rdquo;</strong>. All of that metadata travels <em>inside</em> the encrypted payload and is never visible to the server.</li>
+      <li><strong>Voice and video calls</strong> are peer-to-peer WebRTC media protected by <strong>DTLS-SRTP</strong>. <strong>No call audio, video, or recording is ever stored.</strong> When a direct connection is impossible (for example on restrictive mobile networks), encrypted media may be <strong>relayed</strong> through a TURN server, which forwards encrypted packets without being able to decrypt or store their contents.</li>
+      <li><strong>Sessions</strong> (the conversations/calls themselves) live only in temporary memory (Redis) and are <strong>TTL-bound</strong> &mdash; by default they expire after about one hour and at most 24 hours &mdash; and self-destruct on expiry, when the creator closes them, or when all participants leave. Destruction deletes the session, its messages, its attachments, and its wrapped keys.</li>
+      <li><strong>Wrapped (encrypted) session keys</strong> are briefly relayed through the server so participants can establish a shared key. The server cannot unwrap them.</li>
+    </ul>
+    <p>We <strong>cannot</strong> recover, decrypt, hand over readable copies of, or restore any of this content, because we never hold the keys and never store the plaintext.</p>
+
+    <h3>3.4 IP address (transient, abuse prevention only)</h3>
+    <p>Like any internet service, our servers necessarily receive your device&rsquo;s <strong>IP address</strong> when it connects, because that is how the internet routes traffic. We use the IP address <strong>only transiently</strong> to enforce per-IP rate limits and to prevent abuse, spam, and automated attacks. We do not build advertising or behavioral profiles from it.</p>
+
+    <h3>3.5 Call relay (TURN) credentials</h3>
+    <p>When you place a call, the server issues your device <strong>short-lived TURN credentials</strong> in the form of an HMAC token that <strong>expires after about 15 minutes</strong>. These let your device authenticate to the relay server. The relay never sees decrypted media.</p>
+
+    <h3>3.6 Diagnostic / metadata logging</h3>
+    <p>Operational metadata logging that would include user/session/call identifiers is <strong>disabled by default</strong>. It exists only as a narrowly-scoped, operator-controlled switch for short incident-debugging windows, and production log retention is bounded. In normal operation we do not log who talks to whom.</p>
+
+    <h3>3.7 Device permissions you may grant</h3>
+    <p>The app may ask for these OS permissions; they are used <strong>only on your device</strong> and never to collect data for us:</p>
+    <ul>
+      <li><strong>Camera</strong> &mdash; to scan contact verification (QR) codes.</li>
+      <li><strong>Microphone</strong> &mdash; for encrypted voice messages and calls.</li>
+      <li><strong>Photos / media</strong> &mdash; only the items you choose, to send as encrypted attachments.</li>
+    </ul>
+    <p>You can decline or revoke these in your device settings; related features will simply be unavailable.</p>
+
+    <h2>4. What we do NOT collect</h2>
+    <p>To be explicit (and to support the &ldquo;Data Not Collected&rdquo; declarations in the app-store privacy forms), Phantom does <strong>not</strong> collect or store:</p>
+    <ul>
+      <li>Message, attachment, or call <strong>content</strong> (we cannot read it).</li>
+      <li><strong>Phone numbers</strong> or <strong>email addresses</strong>.</li>
+      <li>Your <strong>contacts / address book</strong>.</li>
+      <li><strong>Location</strong> data (precise or coarse).</li>
+      <li><strong>Advertising identifiers</strong> or cross-app tracking identifiers.</li>
+      <li><strong>Biometric</strong> data (any biometric unlock happens on-device via the OS and is never sent to us).</li>
+      <li><strong>Private keys</strong> of any kind.</li>
+      <li><strong>Health, financial, browsing-history</strong>, or similar sensitive categories.</li>
+    </ul>
+
+    <h2>5. How we use data</h2>
+    <p>We process the limited data in Section 3 strictly to:</p>
+    <ol>
+      <li>Create and operate your account and let your contacts reach you.</li>
+      <li>Authenticate your devices and protect your account.</li>
+      <li>Relay end-to-end encrypted messages and route calls between participants.</li>
+      <li>Maintain availability and security, including rate limiting and abuse prevention.</li>
+    </ol>
+    <p>We do <strong>not</strong> use your data for advertising, profiling, sale, or any machine-learning training.</p>
+
+    <h2>6. Legal bases for processing (GDPR Article 6)</h2>
+    <p>Where the GDPR or comparable law applies, we rely on the following lawful bases:</p>
+    <ul>
+      <li><strong>Performance of a contract (Art. 6(1)(b))</strong> &mdash; to provide the messaging and calling service you asked for (account identity, authentication, relaying ciphertext, routing calls).</li>
+      <li><strong>Legitimate interests (Art. 6(1)(f))</strong> &mdash; to keep the service secure, available, and free from abuse (transient use of IP addresses for rate limiting, short-lived auth challenges and token hashes). Our interest is balanced against your rights, which is why this data is minimal and short-lived.</li>
+      <li><strong>Consent (Art. 6(1)(a))</strong> &mdash; for optional device permissions (camera, microphone, photos), which you grant through the operating system and can withdraw at any time.</li>
+    </ul>
+
+    <h2>7. Data sharing and third parties</h2>
+    <p>We do not sell or rent your data, and we do not share it for advertising.</p>
+    <p>Limited data is handled by infrastructure providers acting as our processors, strictly to run the service:</p>
+    <ul>
+      <li><strong>Hosting / database / cache providers</strong> that run our servers and the temporary (Redis) and persistent (PostgreSQL) stores described above. They process only the minimal data in Section 3, and they too cannot read your end-to-end encrypted content.</li>
+      <li><strong>STUN/TURN relay</strong> infrastructure used to establish and, when necessary, relay encrypted call media. Relays forward encrypted packets only.</li>
+    </ul>
+    <p>We may disclose the limited account data we actually hold (see Section 3.1) <strong>if compelled by valid legal process</strong>, but we <strong>cannot</strong> produce message, attachment, or call content because we never possess the keys or the plaintext. Phantom&rsquo;s service publishes a <strong>warrant canary</strong> statement (served on the public health endpoint) that is <strong>removed</strong>, rather than altered, if we are ever served certain compelled-secrecy demands.</p>
+
+    <h2>8. International data transfers</h2>
+    <p>Our infrastructure providers may process data in countries other than your own. Where data is transferred out of the EEA or the United Kingdom, such transfers are made under appropriate safeguards (for example, the European Commission&rsquo;s Standard Contractual Clauses or an adequacy decision). Because the only personal data that ever leaves your device is the minimal set in Section 3 &mdash; and your message content is end-to-end encrypted &mdash; the privacy impact of any transfer is limited by design.</p>
+
+    <h2>9. Your rights</h2>
+    <p>Subject to your local law (including the GDPR, UK GDPR, and similar regimes), you have the right to:</p>
+    <ul>
+      <li><strong>Access</strong> the personal data we hold about you (the items in Section 3.1).</li>
+      <li><strong>Rectify</strong> inaccurate data &mdash; you can edit your display name in-app.</li>
+      <li><strong>Erase</strong> your data (&ldquo;right to be forgotten&rdquo;) &mdash; see Section 10.</li>
+      <li><strong>Restrict</strong> or <strong>object</strong> to certain processing based on legitimate interests.</li>
+      <li><strong>Data portability</strong> for data you provided to us.</li>
+      <li><strong>Withdraw consent</strong> for device permissions at any time via OS settings.</li>
+      <li><strong>Lodge a complaint</strong> with your local data-protection supervisory authority.</li>
+    </ul>
+    <p>To exercise these rights, contact <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a>. Note that most of your information (your messages, contacts, and keys) lives only on your own device and is therefore directly under your control; we may not hold a server-side copy of it to act upon.</p>
+
+    <h2>10. Data retention and deletion</h2>
+    <ul>
+      <li><strong>Messages, attachments, calls, and sessions:</strong> retained only for the ephemeral lifetime of the session (default ~1 hour, max 24 hours) and then automatically and irrecoverably destroyed. Destroyed sessions wipe their messages, attachments, and wrapped keys.</li>
+      <li><strong>Login challenges:</strong> ~5 minutes, single-use.</li>
+      <li><strong>Session/auth token hashes:</strong> kept until expiry (typically up to 7 days, max 30 days) or until revoked.</li>
+      <li><strong>Account identity records</strong> (account ID, public keys, display name, timestamps): kept while your account exists.</li>
+      <li><strong>IP addresses:</strong> used transiently for rate limiting and not retained as a user profile.</li>
+    </ul>
+    <p><strong>Deleting your account.</strong> You can delete your account from within the app. Deletion <strong>cascades</strong> on the server: your account record and all linked device-key records, lifecycle records, and token hashes are removed. Any ephemeral session data expires on its own.</p>
+    <p><strong>Deletion by request.</strong> You may also request deletion of the account data we hold by emailing <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a>. We will verify the request and process it. This availability of in-app and by-request data deletion is provided in line with <strong>Apple App Store</strong> and <strong>Google Play</strong> account-deletion requirements.</p>
+
+    <h2>11. Security</h2>
+    <ul>
+      <li><strong>End-to-end encryption</strong> of message, attachment, and call content; the server only relays ciphertext.</li>
+      <li><strong>Private keys never leave your device</strong> and are stored in the OS secure enclave / keystore.</li>
+      <li><strong>DTLS-SRTP</strong> for call media.</li>
+      <li><strong>Token hashing</strong> &mdash; only SHA-256 hashes of session tokens are stored, never the tokens themselves.</li>
+      <li><strong>Transport security</strong> (HTTPS/WSS, HSTS, strict content-security headers) and <strong>rate limiting</strong>.</li>
+      <li><strong>Contact verification</strong> via safety numbers / QR codes so you can confirm you are talking to the right device.</li>
+    </ul>
+    <p>No system is perfectly secure, but Phantom is architected so that a compromise of our servers does not expose your message, attachment, or call content.</p>
+
+    <h2>12. Children / age requirement</h2>
+    <p>Phantom is intended for users <strong>aged 17 and over</strong>. Phantom enables unmoderated, encrypted communication between users, and it is not directed to children. We do not knowingly collect personal data from anyone under the applicable minimum age. If you believe a child has provided us data, contact <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a>.</p>
+
+    <h2>13. Changes to this policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we make material changes, we will update the <strong>Effective date</strong> above and, where appropriate, notify you in the app. Continued use of Phantom after an update constitutes acceptance of the revised policy.</p>
+
+    <h2>14. Contact</h2>
+    <p>Questions, requests, or complaints about privacy: <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a></p>
+
+    <a class="backtop" href="#terms">Jump to Terms of Service &darr;</a>
+  </section>
+
+  <!-- =================== TERMS OF SERVICE =================== -->
+  <section class="doc" id="terms">
+    <h1>Phantom Terms of Service</h1>
+    <p class="effective"><strong>Effective date: {{EFFECTIVE_DATE}}</strong></p>
+
+    <p>These Terms of Service (&ldquo;Terms&rdquo;) are a binding agreement between you and the operator of Phantom (&ldquo;Phantom&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) governing your use of the Phantom secure messenger application for iOS and Android (bundle / package identifier <code>space.aeternia.phantom</code>) and its related services (together, the &ldquo;Service&rdquo;).</p>
+    <p>By downloading, installing, accessing, or using Phantom, you agree to these Terms and to our Privacy Policy. <strong>If you do not agree, do not use Phantom.</strong></p>
+
+    <h2>1. Eligibility and age requirement</h2>
+    <p>You must be at least <strong>17 years old</strong> to use Phantom. Phantom enables direct, end-to-end encrypted, <strong>unmoderated</strong> communication between users. By using the Service you represent that you are 17 or older and that you have the legal capacity to enter into these Terms. If you are using Phantom on behalf of an organization, you represent that you are authorized to bind it.</p>
+
+    <h2>2. What Phantom is</h2>
+    <p>Phantom is an end-to-end encrypted messaging and calling app. Messages, attachments, and calls are encrypted on your device, and your private keys never leave your device.</p>
+    <div class="callout"><strong>We cannot read your messages, attachments, or calls.</strong> The Service only relays encrypted data in transit and routes calls; it does not store readable copies of your content, and content is ephemeral and self-destructs. This is a core design property &mdash; see Section 7.</div>
+
+    <h2>3. Your account</h2>
+    <ul>
+      <li>You do <strong>not</strong> need to provide a phone number or email to use Phantom. Your identity is a cryptographic key pair generated on your device.</li>
+      <li>You are responsible for <strong>safeguarding your device and the private keys stored on it</strong>. Because your keys never leave your device, <strong>anyone with access to your unlocked device may be able to access your messages</strong>, and if you lose your device or its keys, we generally <strong>cannot recover your account or your message history</strong> for you.</li>
+      <li>You are responsible for all activity that occurs through your account on your device.</li>
+    </ul>
+
+    <h2>4. Acceptable use and zero tolerance for objectionable content</h2>
+    <p>You agree to use Phantom lawfully and respectfully. Phantom has a <strong>zero-tolerance policy for objectionable content and abusive behavior.</strong> You <strong>must not</strong> use the Service to create, send, request, store, solicit, or share any content or conduct that:</p>
+    <ul>
+      <li>is unlawful, or facilitates or promotes illegal activity;</li>
+      <li>depicts, promotes, or facilitates the <strong>sexual exploitation or abuse of minors</strong> (CSAM) &mdash; this is absolutely prohibited and will be reported to the appropriate authorities where we become aware of it;</li>
+      <li>harasses, bullies, threatens, defames, stalks, or intimidates any person;</li>
+      <li>promotes terrorism, violent extremism, or violence against any person or group, or incites others to do so;</li>
+      <li>promotes hatred or discrimination against people based on race, ethnicity, national origin, religion, disability, gender, age, sexual orientation, or gender identity;</li>
+      <li>infringes the intellectual-property, privacy, or other rights of others;</li>
+      <li>distributes malware, spam, phishing, or fraudulent content;</li>
+      <li>attempts to compromise, overload, reverse-engineer (except where such restriction is prohibited by law), circumvent rate limits or security controls of, or otherwise abuse the Service or its infrastructure;</li>
+      <li>impersonates any person or entity or misrepresents your affiliation; or</li>
+      <li>is otherwise objectionable or harmful.</li>
+    </ul>
+    <p><strong>There is no tolerance for such content or behavior, and no acceptable use of the Service includes it.</strong> You acknowledge that you encounter user-generated content at your own risk.</p>
+    <h3>Reporting and enforcement</h3>
+    <p>Because Phantom is end-to-end encrypted, <strong>we cannot proactively monitor or read the content of your communications.</strong> However, you can stop receiving communications from any user using the in-app tools available to you (such as leaving or destroying a session), and you may report abuse, or content you believe violates these Terms or the law, to <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a>. Where we become aware of a violation, we may take action available to us, including disabling or terminating the offending account (see Section 11), within the limits of what an end-to-end encrypted service technically allows. This acceptable-use framework and reporting mechanism is provided in line with the <strong>Apple App Store</strong> requirements for apps that host user-generated content.</p>
+
+    <h2>5. Lawful use of encryption</h2>
+    <p>Phantom provides strong encryption as a privacy and security feature. <strong>You are solely responsible for ensuring that your use of Phantom &mdash; including the use, import, or export of encryption &mdash; complies with all laws applicable to you,</strong> including any local restrictions on encryption technology and any export-control or sanctions laws. You agree not to use Phantom in or for the benefit of any jurisdiction or party where doing so is prohibited by applicable law.</p>
+
+    <h2>6. Privacy</h2>
+    <p>Your use of Phantom is also governed by our <a href="#privacy">Privacy Policy</a>, which explains the minimal data the Service processes (no message content, no phone number, no email) and your rights over it. By using Phantom you acknowledge the Privacy Policy.</p>
+
+    <h2>7. End-to-end encryption disclaimer (&ldquo;we cannot read your messages&rdquo;)</h2>
+    <p>You understand and agree that:</p>
+    <ul>
+      <li>Phantom encrypts your messages, attachments, and calls <strong>end-to-end</strong>, and the encryption keys are held <strong>only on your and your contacts&rsquo; devices</strong>.</li>
+      <li><strong>We do not have, and cannot obtain, the ability to read, decrypt, recover, moderate, restore, or hand over the readable content of your messages, attachments, or calls.</strong></li>
+      <li>Messages and calls are <strong>ephemeral</strong> and self-destruct; once a session expires or is destroyed, its content is gone and <strong>cannot be recovered by us or by you</strong>.</li>
+      <li>Consequently, the responsibility for the content you send, store on your device, and back up (if you choose to) rests <strong>entirely with you</strong>. We cannot retrieve lost conversations or provide content history.</li>
+    </ul>
+
+    <h2>8. Intellectual property</h2>
+    <p>The Phantom app, its name, logo, and software are owned by us or our licensors and are protected by intellectual-property laws. We grant you a personal, limited, non-exclusive, non-transferable, revocable license to use the app for its intended purpose, subject to these Terms. You retain all rights to the content you create; we claim no ownership of your messages or attachments (which, in any case, we cannot read).</p>
+
+    <h2>9. Third-party app stores</h2>
+    <p>You obtained Phantom through the <strong>Apple App Store</strong> or <strong>Google Play</strong>, and your use is also subject to that store&rsquo;s terms. You agree that:</p>
+    <ul>
+      <li>Apple and Google are <strong>not</strong> parties to these Terms and are <strong>not</strong> responsible for Phantom or its content.</li>
+      <li>To the extent applicable, Apple and its subsidiaries are <strong>third-party beneficiaries</strong> of these Terms and may enforce them against you.</li>
+      <li>Any claims relating to the app (including product-liability, legal-compliance, or consumer-protection claims) are our responsibility and not the app store&rsquo;s, to the extent permitted by law.</li>
+    </ul>
+
+    <h2>10. Service availability; no warranty</h2>
+    <p>The Service is provided <strong>&ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE,&rdquo; without warranties of any kind</strong>, whether express, implied, or statutory, including (to the maximum extent permitted by law) any implied warranties of merchantability, fitness for a particular purpose, title, non-infringement, and any warranties arising from course of dealing or usage of trade.</p>
+    <p>We do not warrant that the Service will be uninterrupted, timely, secure, or error-free, that messages or calls will always be delivered, or that any defects will be corrected. <strong>We do not guarantee the delivery, storage, or retention of any message, attachment, or call</strong>, all of which are ephemeral by design. You use the Service at your own risk.</p>
+    <p>Some jurisdictions do not allow the exclusion of certain warranties, so some of the above exclusions may not apply to you.</p>
+
+    <h2>11. Suspension and termination</h2>
+    <p>You may stop using Phantom and delete your account at any time from within the app (which removes your server-side account records as described in the Privacy Policy).</p>
+    <p>We may suspend, restrict, or terminate your access to the Service, with or without notice, if we reasonably believe you have violated these Terms (including the acceptable-use rules in Section 4), if required by law, or to protect the Service, its users, or third parties. Termination does not entitle you to any refund where the Service is provided free of charge. Sections that by their nature should survive termination (including Sections 4, 5, 7, 8, 10, 12, 13, and 14) will survive.</p>
+
+    <h2>12. Limitation of liability</h2>
+    <p>To the maximum extent permitted by applicable law:</p>
+    <ul>
+      <li>In no event will we be liable for any <strong>indirect, incidental, special, consequential, exemplary, or punitive damages</strong>, or for any loss of profits, revenue, data, goodwill, or other intangible losses, arising out of or related to your use of (or inability to use) the Service &mdash; including any loss or inability to recover messages, attachments, or call content &mdash; even if we have been advised of the possibility of such damages.</li>
+      <li>Our <strong>total aggregate liability</strong> for all claims relating to the Service will not exceed the greater of <strong>(a) the amount you paid us for the Service in the twelve (12) months before the claim</strong> or <strong>(b) USD 100</strong>.</li>
+    </ul>
+    <p>Because Phantom is end-to-end encrypted and content is ephemeral, you acknowledge that we have no technical means to prevent or remedy the loss of your content, and you accept that risk.</p>
+    <p>Some jurisdictions do not allow certain limitations of liability, so some of the above may not apply to you; in that case our liability is limited to the greatest extent permitted by law.</p>
+
+    <h2>13. Indemnification</h2>
+    <p>To the extent permitted by law, you agree to indemnify and hold us harmless from any claims, damages, liabilities, and reasonable expenses (including legal fees) arising out of your misuse of the Service, your violation of these Terms, your violation of any law, or your infringement of the rights of any third party.</p>
+
+    <h2>14. Governing law and disputes</h2>
+    <p>These Terms are governed by the laws of <strong>{{GOVERNING_LAW_JURISDICTION}}</strong>, without regard to its conflict-of-laws rules. Subject to any mandatory consumer protections in your country of residence, you agree that the courts located in <strong>{{GOVERNING_LAW_JURISDICTION}}</strong> will have jurisdiction over any dispute arising out of or relating to these Terms or the Service.</p>
+
+    <h2>15. Changes to these Terms</h2>
+    <p>We may revise these Terms from time to time. When we make material changes, we will update the <strong>Effective date</strong> above and, where appropriate, notify you in the app. Your continued use of Phantom after an update constitutes acceptance of the revised Terms. If you do not agree to the revised Terms, you must stop using Phantom.</p>
+
+    <h2>16. Miscellaneous</h2>
+    <ul>
+      <li><strong>Entire agreement.</strong> These Terms and the Privacy Policy are the entire agreement between you and us regarding the Service.</li>
+      <li><strong>Severability.</strong> If any provision is held unenforceable, the remaining provisions remain in effect.</li>
+      <li><strong>No waiver.</strong> Our failure to enforce any provision is not a waiver of it.</li>
+      <li><strong>Assignment.</strong> You may not assign these Terms; we may assign them in connection with a merger, acquisition, or sale of assets.</li>
+    </ul>
+
+    <h2>17. Contact</h2>
+    <p>Questions about these Terms, or to report abuse: <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a></p>
+
+    <a class="backtop" href="#privacy">&uarr; Back to Privacy Policy</a>
+  </section>
+
+</main>
+
+<footer class="site">
+  <p>Phantom &mdash; secure messenger (<code>space.aeternia.phantom</code>). Contact: <a href="mailto:admin@wedo4u.app">admin@wedo4u.app</a>. Effective date: {{EFFECTIVE_DATE}}.</p>
+</footer>
+
+</body>
+</html>

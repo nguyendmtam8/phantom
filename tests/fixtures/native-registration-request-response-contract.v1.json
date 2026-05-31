@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "kind": "phantom-native-registration-request-response-contract-fixture",
+  "declaration": {
+    "v": 1,
+    "kind": "phantom-native-registration-request-response-contract",
+    "phase": "native_phase_a_protocol_compatible_app_shells",
+    "status": "disabled_request_response_contract",
+    "currentRuntimeState": "unmounted_disabled",
+    "futureEndpoint": "POST /api/native/identity-devices/register",
+    "currentBridgeEndpoint": "POST /api/me/identity-devices",
+    "currentBridgeAuth": "Telegram X-Init-Data only",
+    "targetNativeAuth": "Phantom-App-Device-V1 app-owned auth context",
+    "requestPolicy": "public_registration_intent_plus_hash_only_auth_context",
+    "responsePolicy": "success_without_tokens_and_typed_errors",
+    "retryPolicy": "retry_after_metadata_only",
+    "diagnosticsPolicy": "redacted_metadata_only",
+    "runtimeNetworkAccess": "forbidden",
+    "serverRegistrationMutation": "forbidden",
+    "telegramAuthDependency": "forbidden",
+    "tokenIssuance": "disabled",
+    "plaintextTokenReturn": "forbidden",
+    "plaintextTokenStorage": "forbidden",
+    "privateMaterialAccess": "forbidden",
+    "privateKeyExport": "forbidden",
+    "rawIdentifierDiagnostics": "forbidden",
+    "persistentRegistrationLogs": "forbidden",
+    "productionMutation": "forbidden",
+    "requiredSections": [
+      "public_registration_intent_package",
+      "app_owned_auth_context_reference",
+      "registration_request_envelope",
+      "registration_success_without_tokens",
+      "registration_conflict_errors",
+      "registration_retryable_errors",
+      "redacted_diagnostics",
+      "runtime_enablement_gate"
+    ],
+    "requiredRequestFields": [
+      "v",
+      "kind",
+      "request_id",
+      "registration_intent",
+      "auth_context",
+      "client",
+      "protocol_version"
+    ],
+    "requiredResponseCases": [
+      "registered_without_tokens",
+      "already_registered_idempotent",
+      "account_ownership_conflict",
+      "account_identity_key_mismatch",
+      "device_id_conflict",
+      "invalid_registration_intent",
+      "auth_context_rejected",
+      "rate_limited_retryable",
+      "service_unavailable_retryable"
+    ],
+    "protocolRefs": [
+      "docs/PROTOCOL.md",
+      "docs/SECURITY_MODEL.md",
+      "docs/LIFECYCLE_API_AUTH_AND_RATE_LIMIT.md",
+      "docs/NATIVE_PHASE_A_READINESS.md",
+      "native/shared/app-shell/nativeRegistrationIntentSurface.mjs",
+      "native/shared/app-shell/nativeRegistrationAuthContextSurface.mjs",
+      "native/shared/app-shell/nativeRegistrationTransportAdapter.mjs",
+      "src/services/identityDeviceValidation.ts",
+      "src/services/appAccountService.ts",
+      "src/services/deviceLifecycleAppTokenResolver.ts",
+      "tests/fixtures/protocol-vectors.v1.json",
+      "tests/fixtures/native-registration-request-response-contract.v1.json"
+    ],
+    "forbiddenFields": [
+      "telegram_init_data",
+      "init_data",
+      "token",
+      "plaintext_token",
+      "private_key",
+      "identity_private_key",
+      "device_private_key",
+      "signing_private_key",
+      "raw_user_id",
+      "database_user_id"
+    ]
+  },
+  "requestEnvelope": {
+    "v": 1,
+    "kind": "native_registration_request",
+    "request_id": "nreg_req_vector_01",
+    "registration_intent": {
+      "account_id": "acct_alice_vector",
+      "device_id": "dev_alice_phone",
+      "account_identity_public_key_ref": "sha256:d879cf0eb48792adec3c7af203ec33da6c0c9a15e356ba95638f6e0b3e5dcab4",
+      "device_identity_public_key_ref": "sha256:d473c8ceea109a2a3d5db273f75c0956c9880fbe809df8c9bad512bdc301f1f2",
+      "device_signing_public_key_ref": "sha256:d310714e3a2366141a18c1a785c0a5fe1af7e634f01ed5011430e58006570bee",
+      "safety_number_material_ref": "protocol-vector:identityDevice.safetyMaterial",
+      "qr_verification_material_ref": "protocol-vector:identityDevice.aliceVerificationQr",
+      "client_protocol_version": "phantom-protocol-vectors-v1"
+    },
+    "auth_context": {
+      "scheme": "Phantom-App-Device-V1",
+      "account_id_ref": "hashref:acct_alice_vector",
+      "device_id_ref": "hashref:dev_alice_phone",
+      "active_identity_device_ref": "hashref:identity-device-active-vector",
+      "active_app_account_ref": "hashref:app-account-active-vector",
+      "token_hash_ref": "sha256:token-hash-reference-only",
+      "registration_intent_binding_hash": "sha256:registration-intent-binding-vector",
+      "local_confirmation_ref": "local-confirmation:nreg_confirm_vector_01"
+    },
+    "client": {
+      "platform": "android",
+      "app_shell_phase": "native_phase_a_protocol_compatible_app_shells",
+      "runtime_enablement": "disabled_until_native_registration_enablement_gate"
+    },
+    "protocol_version": "phantom-native-registration-v1"
+  },
+  "successResponses": {
+    "registered_without_tokens": {
+      "ok": true,
+      "status": "registered_without_tokens",
+      "device_ref": "hashref:dev_alice_phone",
+      "account_ref": "hashref:acct_alice_vector",
+      "token": null,
+      "plaintext_token": null,
+      "contact_warning": null
+    },
+    "already_registered_idempotent": {
+      "ok": true,
+      "status": "already_registered_idempotent",
+      "device_ref": "hashref:dev_alice_phone",
+      "account_ref": "hashref:acct_alice_vector",
+      "token": null,
+      "plaintext_token": null
+    }
+  },
+  "errorResponses": {
+    "account_ownership_conflict": {
+      "ok": false,
+      "error": "account_ownership_conflict",
+      "http_status": 409,
+      "retryable": false,
+      "diagnostic_ref": "diag:nreg_conflict_account_ownership"
+    },
+    "account_identity_key_mismatch": {
+      "ok": false,
+      "error": "account_identity_key_mismatch",
+      "http_status": 409,
+      "retryable": false,
+      "diagnostic_ref": "diag:nreg_account_identity_key_mismatch"
+    },
+    "device_id_conflict": {
+      "ok": false,
+      "error": "device_id_conflict",
+      "http_status": 409,
+      "retryable": false,
+      "diagnostic_ref": "diag:nreg_device_id_conflict"
+    },
+    "invalid_registration_intent": {
+      "ok": false,
+      "error": "invalid_registration_intent",
+      "http_status": 400,
+      "retryable": false,
+      "diagnostic_ref": "diag:nreg_invalid_intent"
+    },
+    "auth_context_rejected": {
+      "ok": false,
+      "error": "auth_context_rejected",
+      "http_status": 401,
+      "retryable": false,
+      "diagnostic_ref": "diag:nreg_auth_context_rejected"
+    },
+    "rate_limited_retryable": {
+      "ok": false,
+      "error": "rate_limited",
+      "http_status": 429,
+      "retryable": true,
+      "retry_after_ms": 30000,
+      "diagnostic_ref": "diag:nreg_retry_rate_limited"
+    },
+    "service_unavailable_retryable": {
+      "ok": false,
+      "error": "service_unavailable",
+      "http_status": 503,
+      "retryable": true,
+      "retry_after_ms": 5000,
+      "diagnostic_ref": "diag:nreg_retry_service_unavailable"
+    }
+  },
+  "forbiddenRuntimeMarkers": [
+    "createNativeRegistrationRuntimeRouter(",
+    "mountNativeRegistrationRoute(",
+    "nativeRegistrationRuntimeNetworkAccess: enabled",
+    "telegram_init_data",
+    "plaintext_token",
+    "identity_private_key",
+    "device_private_key",
+    "signing_private_key"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-desktop-local-confirmation-screen-fixtures",
+  "required_native_local_confirmation_reducer_status": "native_local_confirmation_reducer_harness_ready",
+  "required_screen_bindings": [
+    {
+      "screenState": "challenge_context_review",
+      "desktopSurface": "TokenBootstrapChallengeReviewWindow",
+      "reducerEvents": [
+        "review_challenge",
+        "cancel_review"
+      ]
+    },
+    {
+      "screenState": "platform_local_auth_prompt",
+      "desktopSurface": "DesktopLocalAuthPrompt",
+      "reducerEvents": [
+        "local_auth_success",
+        "local_auth_failed"
+      ]
+    },
+    {
+      "screenState": "explicit_approve_or_cancel",
+      "desktopSurface": "TokenBootstrapExplicitApprovalDialog",
+      "reducerEvents": [
+        "approve",
+        "cancel_approval"
+      ]
+    },
+    {
+      "screenState": "signed_envelope_ready_local_only",
+      "desktopSurface": "TokenBootstrapSignedEnvelopePreview",
+      "reducerEvents": [
+        "prepare_encrypted_delivery_preview",
+        "discard_signed_envelope"
+      ]
+    },
+    {
+      "screenState": "encrypted_delivery_preview",
+      "desktopSurface": "TokenBootstrapEncryptedDeliveryPreview",
+      "reducerEvents": [
+        "finish_or_abort"
+      ]
+    },
+    {
+      "screenState": "rollback_to_disabled",
+      "desktopSurface": "TokenBootstrapRollbackWindow",
+      "reducerEvents": []
+    }
+  ],
+  "required_challenge_fields": [
+    "account_id",
+    "approving_device_id",
+    "requester_device_id",
+    "target_device_id",
+    "challenge_fingerprint",
+    "action",
+    "expires_at",
+    "replay_warning"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "desktop_local_confirmation_screen_prototype",
+    "Desktop token-bootstrap local-confirmation screen prototype",
+    "DesktopLocalAuthPrompt",
+    "desktop OS credential vault",
+    "Windows Hello",
+    "macOS LocalAuthentication",
+    "Linux explicit local confirmation",
+    "shared native token-bootstrap local-confirmation reducer/scenario harness",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "desktop_local_confirmation_screen_prototype",
+    "npm run check:token-bootstrap-desktop-local-confirmation-screen",
+    "CHECK_TOKEN_BOOTSTRAP_DESKTOP_LOCAL_CONFIRMATION_SCREEN=0",
+    "Desktop token-bootstrap local-confirmation screen prototype",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-desktop-local-auth",
+      "expected_issue_statuses": [
+        "desktop_local_auth_missing"
+      ]
+    },
+    {
+      "name": "missing-review-screen",
+      "expected_issue_statuses": [
+        "screen_binding_missing"
+      ]
+    },
+    {
+      "name": "missing-challenge-field",
+      "expected_issue_statuses": [
+        "challenge_context_field_missing"
+      ]
+    },
+    {
+      "name": "approval-submit-action",
+      "expected_issue_statuses": [
+        "submit_action_forbidden"
+      ]
+    },
+    {
+      "name": "reducer-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_reducer_not_ready"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

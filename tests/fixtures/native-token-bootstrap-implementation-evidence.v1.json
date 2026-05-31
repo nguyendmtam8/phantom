@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-implementation-evidence-fixtures",
+  "public_guard": {
+    "route_prefix": "/api/me/device-lifecycle/token-bootstrap",
+    "required_state": "token_issuance_blocked_until_implementation_evidence_ready",
+    "forbidden_server_references": [
+      "deviceLifecycleTokenBootstrapRoutes",
+      "deviceLifecycleTokenBootstrapRuntimeWiring",
+      "createDeviceLifecycleTokenBootstrapRouter",
+      "createDeviceLifecycleTokenBootstrapRuntimeRouter"
+    ]
+  },
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_categories": [
+    "secure_storage",
+    "local_auth",
+    "linked_device_decrypt",
+    "release"
+  ],
+  "required_reference_fields": [
+    "implementation_ref",
+    "test_ref",
+    "test_command",
+    "artifact_ref",
+    "reviewed_by",
+    "passed_at"
+  ],
+  "required_secure_storage_flags": [
+    "platform_keystore_used",
+    "no_plaintext_at_rest",
+    "no_cloud_sync",
+    "backup_excluded",
+    "non_exportable_private_keys",
+    "no_secret_logging"
+  ],
+  "required_local_auth_flags": [
+    "fresh_per_use",
+    "no_silent_signing",
+    "no_background_approval",
+    "challenge_context_displayed",
+    "signs_only_after_local_auth"
+  ],
+  "required_linked_device_decrypt_flags": [
+    "target_device_only",
+    "aad_context_verified",
+    "local_auth_before_decrypt",
+    "plaintext_not_exposed_to_requester",
+    "stored_only_in_secure_storage"
+  ],
+  "required_release_flags": [
+    "signed_release",
+    "ci_green",
+    "negative_tests_green",
+    "reviewed"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-ios-release-evidence",
+      "expected_issue_statuses": [
+        "evidence_missing"
+      ]
+    },
+    {
+      "name": "android-blank-references",
+      "expected_issue_statuses": [
+        "evidence_reference_missing",
+        "evidence_reference_missing",
+        "evidence_timestamp_invalid"
+      ]
+    },
+    {
+      "name": "desktop-weak-evidence",
+      "expected_issue_statuses": [
+        "secure_storage_requirement_missing",
+        "secure_storage_requirement_missing",
+        "local_auth_requirement_missing",
+        "linked_device_decrypt_requirement_missing",
+        "release_requirement_missing"
+      ]
+    },
+    {
+      "name": "unsupported-platform",
+      "expected_issue_statuses": [
+        "unsupported_platform",
+        "platform_missing"
+      ]
+    }
+  ]
+}

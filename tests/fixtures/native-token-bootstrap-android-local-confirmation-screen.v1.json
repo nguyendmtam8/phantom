@@ -1,0 +1,128 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-android-local-confirmation-screen-fixtures",
+  "required_native_local_confirmation_reducer_status": "native_local_confirmation_reducer_harness_ready",
+  "required_screen_bindings": [
+    {
+      "screenState": "challenge_context_review",
+      "androidSurface": "TokenBootstrapChallengeReviewScreen",
+      "reducerEvents": [
+        "review_challenge",
+        "cancel_review"
+      ]
+    },
+    {
+      "screenState": "platform_local_auth_prompt",
+      "androidSurface": "BiometricPrompt",
+      "reducerEvents": [
+        "local_auth_success",
+        "local_auth_failed"
+      ]
+    },
+    {
+      "screenState": "explicit_approve_or_cancel",
+      "androidSurface": "TokenBootstrapExplicitApprovalSheet",
+      "reducerEvents": [
+        "approve",
+        "cancel_approval"
+      ]
+    },
+    {
+      "screenState": "signed_envelope_ready_local_only",
+      "androidSurface": "TokenBootstrapSignedEnvelopePreview",
+      "reducerEvents": [
+        "prepare_encrypted_delivery_preview",
+        "discard_signed_envelope"
+      ]
+    },
+    {
+      "screenState": "encrypted_delivery_preview",
+      "androidSurface": "TokenBootstrapEncryptedDeliveryPreview",
+      "reducerEvents": [
+        "finish_or_abort"
+      ]
+    },
+    {
+      "screenState": "rollback_to_disabled",
+      "androidSurface": "TokenBootstrapRollbackScreen",
+      "reducerEvents": []
+    }
+  ],
+  "required_challenge_fields": [
+    "account_id",
+    "approving_device_id",
+    "requester_device_id",
+    "target_device_id",
+    "challenge_fingerprint",
+    "action",
+    "expires_at",
+    "replay_warning"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "android_local_confirmation_screen_prototype",
+    "Android token-bootstrap local-confirmation screen prototype",
+    "BiometricPrompt",
+    "Android Keystore",
+    "shared native token-bootstrap local-confirmation reducer/scenario harness",
+    "challenge_submit_public/disabled",
+    "no network access",
+    "no production mutation",
+    "no public token issuance"
+  ],
+  "required_operations_markers": [
+    "android_local_confirmation_screen_prototype",
+    "npm run check:token-bootstrap-android-local-confirmation-screen",
+    "CHECK_TOKEN_BOOTSTRAP_ANDROID_LOCAL_CONFIRMATION_SCREEN=0",
+    "Android token-bootstrap local-confirmation screen prototype",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-biometric-prompt",
+      "expected_issue_statuses": [
+        "android_biometric_prompt_missing"
+      ]
+    },
+    {
+      "name": "missing-review-screen",
+      "expected_issue_statuses": [
+        "screen_binding_missing"
+      ]
+    },
+    {
+      "name": "missing-challenge-field",
+      "expected_issue_statuses": [
+        "challenge_context_field_missing"
+      ]
+    },
+    {
+      "name": "approval-submit-action",
+      "expected_issue_statuses": [
+        "submit_action_forbidden"
+      ]
+    },
+    {
+      "name": "reducer-not-ready",
+      "expected_issue_statuses": [
+        "native_local_confirmation_reducer_not_ready"
+      ]
+    },
+    {
+      "name": "current-public-runtime-marker",
+      "expected_issue_statuses": [
+        "current_public_issuance_marker_forbidden"
+      ]
+    }
+  ]
+}

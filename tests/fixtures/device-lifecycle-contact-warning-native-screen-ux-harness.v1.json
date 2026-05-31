@@ -1,0 +1,569 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-contact-warning-native-screen-ux-harness-fixtures",
+  "required_dependency_status": "native_contact_warning_scenario_reducer_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_screens": [
+    "warning_inbox_surface",
+    "warning_detail_surface",
+    "verification_surface",
+    "destructive_confirmation_surface",
+    "local_trust_removal_progress_surface",
+    "blocked_storage_error_surface",
+    "resolved_notice_surface",
+    "unchanged_notice_surface"
+  ],
+  "required_flows": [
+    {
+      "scenario": "verify_new_device_seen_only",
+      "action": "verify_new_device",
+      "reducerTerminalState": "verification_surface_open",
+      "reducerStatus": "verification_required",
+      "surfaces": [
+        "warning_inbox_surface",
+        "warning_detail_surface",
+        "verification_surface"
+      ],
+      "primaryControl": "open_verification",
+      "requiresVisibleWarning": true,
+      "blocksSendWhileUnresolved": true,
+      "opensVerificationSurface": true,
+      "verificationSeenOnly": true,
+      "requiresExplicitConfirmation": false,
+      "showsLocalTrustRemovalProgress": false,
+      "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+      "showsBlockedStorageFailure": false,
+      "warningResolved": false,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    },
+    {
+      "scenario": "reverify_account_seen_only",
+      "action": "reverify_account",
+      "reducerTerminalState": "verification_surface_open",
+      "reducerStatus": "verification_required",
+      "surfaces": [
+        "warning_inbox_surface",
+        "warning_detail_surface",
+        "verification_surface"
+      ],
+      "primaryControl": "open_account_verification",
+      "requiresVisibleWarning": true,
+      "blocksSendWhileUnresolved": true,
+      "opensVerificationSurface": true,
+      "verificationSeenOnly": true,
+      "requiresExplicitConfirmation": false,
+      "showsLocalTrustRemovalProgress": false,
+      "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+      "showsBlockedStorageFailure": false,
+      "warningResolved": false,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    },
+    {
+      "scenario": "revoked_device_requires_confirmation",
+      "action": "stop_using_revoked_device",
+      "reducerTerminalState": "confirmation_prompt_visible",
+      "reducerStatus": "confirmation_required",
+      "surfaces": [
+        "warning_inbox_surface",
+        "warning_detail_surface",
+        "destructive_confirmation_surface"
+      ],
+      "primaryControl": "request_revoked_device_confirmation",
+      "requiresVisibleWarning": true,
+      "blocksSendWhileUnresolved": true,
+      "opensVerificationSurface": false,
+      "verificationSeenOnly": false,
+      "requiresExplicitConfirmation": true,
+      "showsLocalTrustRemovalProgress": false,
+      "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+      "showsBlockedStorageFailure": false,
+      "warningResolved": false,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    },
+    {
+      "scenario": "revoked_device_confirmed_removes_trust",
+      "action": "stop_using_revoked_device",
+      "reducerTerminalState": "warning_resolved",
+      "reducerStatus": "resolved",
+      "surfaces": [
+        "warning_inbox_surface",
+        "warning_detail_surface",
+        "destructive_confirmation_surface",
+        "local_trust_removal_progress_surface",
+        "resolved_notice_surface"
+      ],
+      "primaryControl": "confirm_revoked_device_review",
+      "requiresVisibleWarning": true,
+      "blocksSendWhileUnresolved": false,
+      "opensVerificationSurface": false,
+      "verificationSeenOnly": false,
+      "requiresExplicitConfirmation": true,
+      "showsLocalTrustRemovalProgress": true,
+      "resolvesOnlyAfterLocalTrustRemovedOrMissing": true,
+      "showsBlockedStorageFailure": false,
+      "warningResolved": true,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    },
+    {
+      "scenario": "lost_device_confirmed_missing_trust_resolves",
+      "action": "review_lost_device",
+      "reducerTerminalState": "warning_resolved",
+      "reducerStatus": "resolved",
+      "surfaces": [
+        "warning_inbox_surface",
+        "warning_detail_surface",
+        "destructive_confirmation_surface",
+        "local_trust_removal_progress_surface",
+        "resolved_notice_surface"
+      ],
+      "primaryControl": "confirm_lost_device_review",
+      "requiresVisibleWarning": true,
+      "blocksSendWhileUnresolved": false,
+      "opensVerificationSurface": false,
+      "verificationSeenOnly": false,
+      "requiresExplicitConfirmation": true,
+      "showsLocalTrustRemovalProgress": true,
+      "resolvesOnlyAfterLocalTrustRemovedOrMissing": true,
+      "showsBlockedStorageFailure": false,
+      "warningResolved": true,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    },
+    {
+      "scenario": "revoked_device_storage_failure_blocks",
+      "action": "stop_using_revoked_device",
+      "reducerTerminalState": "blocked_error_visible",
+      "reducerStatus": "blocked",
+      "surfaces": [
+        "warning_inbox_surface",
+        "warning_detail_surface",
+        "destructive_confirmation_surface",
+        "local_trust_removal_progress_surface",
+        "blocked_storage_error_surface"
+      ],
+      "primaryControl": "confirm_revoked_device_review",
+      "requiresVisibleWarning": true,
+      "blocksSendWhileUnresolved": true,
+      "opensVerificationSurface": false,
+      "verificationSeenOnly": false,
+      "requiresExplicitConfirmation": true,
+      "showsLocalTrustRemovalProgress": true,
+      "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+      "showsBlockedStorageFailure": true,
+      "warningResolved": false,
+      "serverLifecycleMutation": "forbidden",
+      "silentTrustUpdate": "forbidden"
+    }
+  ],
+  "required_reducer_bindings": [
+    {
+      "scenario": "verify_new_device_seen_only",
+      "action": "verify_new_device",
+      "reducerResult": {
+        "scenario": "verify_new_device_seen_only",
+        "action": "verify_new_device",
+        "events": [
+          "warning_received",
+          "open_verification"
+        ],
+        "finalState": {
+          "uiState": "verification_surface_open",
+          "action": "verify_new_device",
+          "status": "verification_required",
+          "localTrust": "present",
+          "warningResolved": false,
+          "seenOnly": true,
+          "serverLifecycleMutation": "forbidden",
+          "silentTrustUpdate": "forbidden"
+        },
+        "acceptedEvents": [
+          "warning_received",
+          "open_verification"
+        ],
+        "rejectedEvents": []
+      },
+      "expectedFlow": {
+        "scenario": "verify_new_device_seen_only",
+        "action": "verify_new_device",
+        "reducerTerminalState": "verification_surface_open",
+        "reducerStatus": "verification_required",
+        "surfaces": [
+          "warning_inbox_surface",
+          "warning_detail_surface",
+          "verification_surface"
+        ],
+        "primaryControl": "open_verification",
+        "requiresVisibleWarning": true,
+        "blocksSendWhileUnresolved": true,
+        "opensVerificationSurface": true,
+        "verificationSeenOnly": true,
+        "requiresExplicitConfirmation": false,
+        "showsLocalTrustRemovalProgress": false,
+        "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+        "showsBlockedStorageFailure": false,
+        "warningResolved": false,
+        "serverLifecycleMutation": "forbidden",
+        "silentTrustUpdate": "forbidden"
+      }
+    },
+    {
+      "scenario": "reverify_account_seen_only",
+      "action": "reverify_account",
+      "reducerResult": {
+        "scenario": "reverify_account_seen_only",
+        "action": "reverify_account",
+        "events": [
+          "warning_received",
+          "open_verification"
+        ],
+        "finalState": {
+          "uiState": "verification_surface_open",
+          "action": "reverify_account",
+          "status": "verification_required",
+          "localTrust": "present",
+          "warningResolved": false,
+          "seenOnly": true,
+          "serverLifecycleMutation": "forbidden",
+          "silentTrustUpdate": "forbidden"
+        },
+        "acceptedEvents": [
+          "warning_received",
+          "open_verification"
+        ],
+        "rejectedEvents": []
+      },
+      "expectedFlow": {
+        "scenario": "reverify_account_seen_only",
+        "action": "reverify_account",
+        "reducerTerminalState": "verification_surface_open",
+        "reducerStatus": "verification_required",
+        "surfaces": [
+          "warning_inbox_surface",
+          "warning_detail_surface",
+          "verification_surface"
+        ],
+        "primaryControl": "open_account_verification",
+        "requiresVisibleWarning": true,
+        "blocksSendWhileUnresolved": true,
+        "opensVerificationSurface": true,
+        "verificationSeenOnly": true,
+        "requiresExplicitConfirmation": false,
+        "showsLocalTrustRemovalProgress": false,
+        "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+        "showsBlockedStorageFailure": false,
+        "warningResolved": false,
+        "serverLifecycleMutation": "forbidden",
+        "silentTrustUpdate": "forbidden"
+      }
+    },
+    {
+      "scenario": "revoked_device_requires_confirmation",
+      "action": "stop_using_revoked_device",
+      "reducerResult": {
+        "scenario": "revoked_device_requires_confirmation",
+        "action": "stop_using_revoked_device",
+        "events": [
+          "warning_received",
+          "request_confirmation"
+        ],
+        "finalState": {
+          "uiState": "confirmation_prompt_visible",
+          "action": "stop_using_revoked_device",
+          "status": "confirmation_required",
+          "localTrust": "present",
+          "warningResolved": false,
+          "seenOnly": false,
+          "serverLifecycleMutation": "forbidden",
+          "silentTrustUpdate": "forbidden"
+        },
+        "acceptedEvents": [
+          "warning_received",
+          "request_confirmation"
+        ],
+        "rejectedEvents": []
+      },
+      "expectedFlow": {
+        "scenario": "revoked_device_requires_confirmation",
+        "action": "stop_using_revoked_device",
+        "reducerTerminalState": "confirmation_prompt_visible",
+        "reducerStatus": "confirmation_required",
+        "surfaces": [
+          "warning_inbox_surface",
+          "warning_detail_surface",
+          "destructive_confirmation_surface"
+        ],
+        "primaryControl": "request_revoked_device_confirmation",
+        "requiresVisibleWarning": true,
+        "blocksSendWhileUnresolved": true,
+        "opensVerificationSurface": false,
+        "verificationSeenOnly": false,
+        "requiresExplicitConfirmation": true,
+        "showsLocalTrustRemovalProgress": false,
+        "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+        "showsBlockedStorageFailure": false,
+        "warningResolved": false,
+        "serverLifecycleMutation": "forbidden",
+        "silentTrustUpdate": "forbidden"
+      }
+    },
+    {
+      "scenario": "revoked_device_confirmed_removes_trust",
+      "action": "stop_using_revoked_device",
+      "reducerResult": {
+        "scenario": "revoked_device_confirmed_removes_trust",
+        "action": "stop_using_revoked_device",
+        "events": [
+          "warning_received",
+          "request_confirmation",
+          "confirm_revoked_device",
+          "local_trust_removed"
+        ],
+        "finalState": {
+          "uiState": "warning_resolved",
+          "action": "stop_using_revoked_device",
+          "status": "resolved",
+          "localTrust": "removed",
+          "warningResolved": true,
+          "seenOnly": false,
+          "serverLifecycleMutation": "forbidden",
+          "silentTrustUpdate": "forbidden"
+        },
+        "acceptedEvents": [
+          "warning_received",
+          "request_confirmation",
+          "confirm_revoked_device",
+          "local_trust_removed"
+        ],
+        "rejectedEvents": []
+      },
+      "expectedFlow": {
+        "scenario": "revoked_device_confirmed_removes_trust",
+        "action": "stop_using_revoked_device",
+        "reducerTerminalState": "warning_resolved",
+        "reducerStatus": "resolved",
+        "surfaces": [
+          "warning_inbox_surface",
+          "warning_detail_surface",
+          "destructive_confirmation_surface",
+          "local_trust_removal_progress_surface",
+          "resolved_notice_surface"
+        ],
+        "primaryControl": "confirm_revoked_device_review",
+        "requiresVisibleWarning": true,
+        "blocksSendWhileUnresolved": false,
+        "opensVerificationSurface": false,
+        "verificationSeenOnly": false,
+        "requiresExplicitConfirmation": true,
+        "showsLocalTrustRemovalProgress": true,
+        "resolvesOnlyAfterLocalTrustRemovedOrMissing": true,
+        "showsBlockedStorageFailure": false,
+        "warningResolved": true,
+        "serverLifecycleMutation": "forbidden",
+        "silentTrustUpdate": "forbidden"
+      }
+    },
+    {
+      "scenario": "lost_device_confirmed_missing_trust_resolves",
+      "action": "review_lost_device",
+      "reducerResult": {
+        "scenario": "lost_device_confirmed_missing_trust_resolves",
+        "action": "review_lost_device",
+        "events": [
+          "warning_received",
+          "request_confirmation",
+          "confirm_lost_device",
+          "local_trust_missing"
+        ],
+        "finalState": {
+          "uiState": "warning_resolved",
+          "action": "review_lost_device",
+          "status": "resolved",
+          "localTrust": "missing",
+          "warningResolved": true,
+          "seenOnly": false,
+          "serverLifecycleMutation": "forbidden",
+          "silentTrustUpdate": "forbidden"
+        },
+        "acceptedEvents": [
+          "warning_received",
+          "request_confirmation",
+          "confirm_lost_device",
+          "local_trust_missing"
+        ],
+        "rejectedEvents": []
+      },
+      "expectedFlow": {
+        "scenario": "lost_device_confirmed_missing_trust_resolves",
+        "action": "review_lost_device",
+        "reducerTerminalState": "warning_resolved",
+        "reducerStatus": "resolved",
+        "surfaces": [
+          "warning_inbox_surface",
+          "warning_detail_surface",
+          "destructive_confirmation_surface",
+          "local_trust_removal_progress_surface",
+          "resolved_notice_surface"
+        ],
+        "primaryControl": "confirm_lost_device_review",
+        "requiresVisibleWarning": true,
+        "blocksSendWhileUnresolved": false,
+        "opensVerificationSurface": false,
+        "verificationSeenOnly": false,
+        "requiresExplicitConfirmation": true,
+        "showsLocalTrustRemovalProgress": true,
+        "resolvesOnlyAfterLocalTrustRemovedOrMissing": true,
+        "showsBlockedStorageFailure": false,
+        "warningResolved": true,
+        "serverLifecycleMutation": "forbidden",
+        "silentTrustUpdate": "forbidden"
+      }
+    },
+    {
+      "scenario": "revoked_device_storage_failure_blocks",
+      "action": "stop_using_revoked_device",
+      "reducerResult": {
+        "scenario": "revoked_device_storage_failure_blocks",
+        "action": "stop_using_revoked_device",
+        "events": [
+          "warning_received",
+          "request_confirmation",
+          "confirm_revoked_device",
+          "local_trust_removal_failed"
+        ],
+        "finalState": {
+          "uiState": "blocked_error_visible",
+          "action": "stop_using_revoked_device",
+          "status": "blocked",
+          "localTrust": "present",
+          "warningResolved": false,
+          "seenOnly": false,
+          "serverLifecycleMutation": "forbidden",
+          "silentTrustUpdate": "forbidden"
+        },
+        "acceptedEvents": [
+          "warning_received",
+          "request_confirmation",
+          "confirm_revoked_device",
+          "local_trust_removal_failed"
+        ],
+        "rejectedEvents": []
+      },
+      "expectedFlow": {
+        "scenario": "revoked_device_storage_failure_blocks",
+        "action": "stop_using_revoked_device",
+        "reducerTerminalState": "blocked_error_visible",
+        "reducerStatus": "blocked",
+        "surfaces": [
+          "warning_inbox_surface",
+          "warning_detail_surface",
+          "destructive_confirmation_surface",
+          "local_trust_removal_progress_surface",
+          "blocked_storage_error_surface"
+        ],
+        "primaryControl": "confirm_revoked_device_review",
+        "requiresVisibleWarning": true,
+        "blocksSendWhileUnresolved": true,
+        "opensVerificationSurface": false,
+        "verificationSeenOnly": false,
+        "requiresExplicitConfirmation": true,
+        "showsLocalTrustRemovalProgress": true,
+        "resolvesOnlyAfterLocalTrustRemovedOrMissing": false,
+        "showsBlockedStorageFailure": true,
+        "warningResolved": false,
+        "serverLifecycleMutation": "forbidden",
+        "silentTrustUpdate": "forbidden"
+      }
+    }
+  ],
+  "required_ux_semantics": [
+    "warning is visible before any action",
+    "send is blocked while warning is unresolved",
+    "verification opens verification surface and remains seen-only",
+    "destructive review requires explicit confirmation",
+    "local trust removal progress is visible before resolution",
+    "storage failure keeps warning blocked",
+    "no server lifecycle mutation",
+    "no silent trust update"
+  ],
+  "required_platform_surfaces": {
+    "android": [
+      "AndroidContactWarningInboxScreen",
+      "AndroidContactWarningDetailSheet",
+      "AndroidContactWarningVerificationRoute",
+      "AndroidContactWarningConfirmationDialog",
+      "AndroidContactWarningLocalTrustProgress",
+      "AndroidContactWarningBlockedError"
+    ],
+    "ios": [
+      "IosContactWarningInboxScreen",
+      "IosContactWarningDetailSheet",
+      "IosContactWarningVerificationRoute",
+      "IosContactWarningConfirmationAlert",
+      "IosContactWarningLocalTrustProgress",
+      "IosContactWarningBlockedError"
+    ],
+    "desktop": [
+      "DesktopContactWarningInboxPanel",
+      "DesktopContactWarningDetailPanel",
+      "DesktopContactWarningVerificationWindow",
+      "DesktopContactWarningConfirmationPrompt",
+      "DesktopContactWarningLocalTrustProgress",
+      "DesktopContactWarningBlockedError"
+    ]
+  },
+  "negative_fixture_cases": [
+    {
+      "name": "missing-scenario-reducer",
+      "expected_issue_statuses": [
+        "native_scenario_reducer_missing"
+      ]
+    },
+    {
+      "name": "scenario-reducer-not-ready",
+      "expected_issue_statuses": [
+        "native_scenario_reducer_not_ready"
+      ]
+    },
+    {
+      "name": "missing-desktop-screen-ux",
+      "expected_issue_statuses": [
+        "platform_missing"
+      ]
+    },
+    {
+      "name": "verification-resolves-on-open",
+      "expected_issue_statuses": [
+        "verification_seen_only_missing",
+        "flow_mismatch"
+      ]
+    },
+    {
+      "name": "revoked-without-confirmation-screen",
+      "expected_issue_statuses": [
+        "confirmation_surface_missing",
+        "flow_mismatch"
+      ]
+    },
+    {
+      "name": "storage-failure-no-blocked-screen",
+      "expected_issue_statuses": [
+        "blocked_storage_failure_missing",
+        "flow_mismatch"
+      ]
+    },
+    {
+      "name": "desktop-silent-trust",
+      "expected_issue_statuses": [
+        "silent_trust_allowed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "kind": "device-lifecycle-token-bootstrap-native-ux-evidence-plan-fixtures",
+  "current_public_mount_state": "challenge_submit_public",
+  "current_issuance_mode": "disabled",
+  "target_future_issuance_mode": "enabled",
+  "required_implementation_evidence_status": "ready",
+  "required_production_smoke_plan_status": "production_issuance_smoke_plan_ready",
+  "required_platforms": [
+    "android",
+    "ios",
+    "desktop"
+  ],
+  "required_categories": [
+    "local_confirmation_ux",
+    "linked_device_decrypt_ux",
+    "recovery_rollback_ux",
+    "release_artifacts"
+  ],
+  "required_reference_fields": [
+    "design_ref",
+    "implementation_ref",
+    "test_ref",
+    "test_command",
+    "artifact_ref",
+    "reviewed_by",
+    "passed_at"
+  ],
+  "required_local_confirmation_ux_flags": [
+    "challenge_context_visible",
+    "account_and_device_context_visible",
+    "biometric_or_device_credential_required",
+    "no_background_approval",
+    "cancellation_path_available",
+    "replay_warning_visible"
+  ],
+  "required_linked_device_decrypt_ux_flags": [
+    "target_device_context_visible",
+    "aad_context_validated_before_display",
+    "local_auth_before_decrypt",
+    "no_requester_plaintext_exposure",
+    "secure_storage_success_required",
+    "decrypt_failure_is_non_destructive"
+  ],
+  "required_recovery_rollback_ux_flags": [
+    "expired_challenge_recovery_visible",
+    "revoked_device_recovery_visible",
+    "lost_device_warning_visible",
+    "rollback_to_disabled_documented",
+    "token_rotation_retry_guidance",
+    "destructive_actions_require_confirmation"
+  ],
+  "required_release_artifacts_flags": [
+    "signed_release_artifact",
+    "ci_green",
+    "negative_tests_green",
+    "platform_security_reviewed",
+    "telemetry_redaction_checked",
+    "no_debug_token_export"
+  ],
+  "forbidden_current_public_markers": [
+    "deviceLifecycleTokenBootstrapRuntimeWiring",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouter",
+    "createDeviceLifecycleTokenBootstrapRuntimeRouteDependencies",
+    "executeDeviceLifecycleTokenBootstrapChallengeApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapSubmitApiRequestWithRuntimeServices",
+    "executeDeviceLifecycleTokenBootstrapTransactionForUser",
+    "issueRuntimeDeviceLifecycleTokenBootstrapChallenge",
+    "issueDeviceLifecycleAppAuthToken",
+    "rotateDeviceLifecycleAppAuthToken"
+  ],
+  "required_contract_markers": [
+    "native_ux_evidence_plan",
+    "local confirmation UX",
+    "linked-device token decrypt UX",
+    "recovery/rollback UX",
+    "release-test artifacts",
+    "no background approval",
+    "no requester plaintext exposure",
+    "rollback to challenge_submit_public/disabled",
+    "no debug token export"
+  ],
+  "required_operations_markers": [
+    "native_ux_evidence_plan",
+    "npm run check:token-bootstrap-native-ux-evidence-plan",
+    "CHECK_TOKEN_BOOTSTRAP_NATIVE_UX_EVIDENCE_PLAN=0",
+    "local confirmation UX",
+    "linked-device token decrypt UX",
+    "recovery/rollback UX",
+    "release-test artifacts",
+    "challenge_submit_public/disabled"
+  ],
+  "negative_fixture_cases": [
+    {
+      "name": "missing-ios-linked-device-decrypt-ux",
+      "expected_issue_statuses": [
+        "evidence_missing"
+      ]
+    },
+    {
+      "name": "android-blank-ux-references",
+      "expected_issue_statuses": [
+        "evidence_reference_missing",
+        "evidence_reference_missing",
+        "evidence_timestamp_invalid"
+      ]
+    },
+    {
+      "name": "desktop-weak-ux-evidence",
+      "expected_issue_statuses": [
+        "local_confirmation_ux_requirement_missing",
+        "linked_device_decrypt_ux_requirement_missing",
+        "recovery_rollback_ux_requirement_missing",
+        "release_artifacts_requirement_missing"
+      ]
+    },
+    {
+      "name": "unsupported-platform",
+      "expected_issue_statuses": [
+        "unsupported_platform",
+        "platform_missing"
+      ]
+    }
+  ]
+}
